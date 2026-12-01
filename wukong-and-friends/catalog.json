@@ -1,5 +1,71 @@
 [
   {
+    "id": "bull-kings-box-bowling",
+    "title": "Bull King’s Box Bowling",
+    "title_zh": "牛魔王的纸箱保龄球",
+    "series": "wukong",
+    "style": "Children’s crayon doodles",
+    "pages": 18,
+    "core_pages": 16,
+    "booklet_pages": 20,
+    "sheets": 5,
+    "blank_pages": 0,
+    "author": "Peihong Guo",
+    "version": "v1",
+    "revision": "science-cp5-approved",
+    "publication_status": "published",
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "level": "L4",
+    "target_age_months": 66,
+    "focus_vocabulary": [
+      "push",
+      "pull",
+      "hard",
+      "gentle",
+      "faster",
+      "farther",
+      "direction",
+      "roll",
+      "line",
+      "stop",
+      "aim"
+    ],
+    "science_plan_id": "S6",
+    "language_reading_versions": {
+      "en": "bull-kings-box-bowling/v1/en",
+      "zh-Hans": "bull-kings-box-bowling/v1/zh-Hans"
+    },
+    "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v1/bull-kings-box-bowling-v1.pdf",
+    "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v1/bull-kings-box-bowling-v1-booklet.pdf",
+    "cover": "covers/bull-kings-box-bowling-v1.jpg",
+    "translations": {
+      "en": {
+        "title": "Bull King’s Box Bowling",
+        "description": "Bull King pushes with all his might, but the ball goes crooked. Wukong pushes gently, and it stops halfway. So Nezha sticks three blue lines on the ground to try a gentle, a medium and a hard push. Aim first, then push hard: all six boxes tumble down!"
+      },
+      "zh": {
+        "title": "牛魔王的纸箱保龄球",
+        "description": "牛魔王使出全身力气一推，球却滚歪了；悟空轻轻一推，球滚到一半就停了。哪吒在地上贴了三条蓝线，试试轻推、中推和重推。先看准，再用力推，六个纸箱一下子全倒了！"
+      }
+    },
+    "description": "牛魔王使出全身力气一推，球却滚歪了；悟空轻轻一推，球滚到一半就停了。哪吒在地上贴了三条蓝线，试试轻推、中推和重推。先看准，再用力推，六个纸箱一下子全倒了！",
+    "description_en": "Bull King pushes with all his might, but the ball goes crooked. Wukong pushes gently, and it stops halfway. So Nezha sticks three blue lines on the ground to try a gentle, a medium and a hard push. Aim first, then push hard: all six boxes tumble down!",
+    "keywords": "悟空 牛魔王 哪吒 纸箱 保龄球 皮球 推 拉 用力推 轻轻推 力气大小 滚得快 滚得远 改变方向 看准 瞄准 蓝胶带 三条线 公平 科学启蒙 前院 小拉车 Wukong Bull King Nezha cardboard boxes box bowling ball push pull hard push gentle push faster farther direction aim blue tape three lines fair test science front yard little cart",
+    "languages": {
+      "en": {
+        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v1/bull-kings-box-bowling-v1.pdf",
+        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v1/bull-kings-box-bowling-v1-booklet.pdf",
+        "cover": "covers/bull-kings-box-bowling-v1.jpg"
+      },
+      "zh-Hans": {
+        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v1/bull-kings-box-bowling-v1-zh-Hans.pdf",
+        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v1/bull-kings-box-bowling-v1-zh-Hans-booklet.pdf",
+        "cover": "covers/bull-kings-box-bowling-v1-zh-Hans.jpg"
+      }
+    }
+  },
+  {
     "id": "wukongs-bags-of-ten",
     "title": "Wukong’s Bags of Ten",
     "title_zh": "十个装一袋",

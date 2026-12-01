@@ -10,7 +10,19 @@
     <atom:name>Peihong Guo</atom:name>
     <atom:uri>https://phg1024.github.io/wukong-and-friends/</atom:uri>
   </atom:author>
-  <atom:updated>2026-11-19T00:00:00Z</atom:updated>
+  <atom:updated>2026-12-01T00:00:00Z</atom:updated>
+  <atom:entry xml:lang="en">
+    <atom:id>https://phg1024.github.io/wukong-and-friends/books/bull-kings-box-bowling/</atom:id>
+    <atom:title type="text">Bull King’s Box Bowling</atom:title>
+    <atom:link href="https://phg1024.github.io/wukong-and-friends/books/bull-kings-box-bowling/" rel="alternate" type="text/html" hreflang="en" />
+    <atom:published>2026-12-01T00:00:00Z</atom:published>
+    <atom:updated>2026-12-01T00:00:00Z</atom:updated>
+    <atom:author>
+      <atom:name>Peihong Guo</atom:name>
+      <atom:uri>https://phg1024.github.io/wukong-and-friends/</atom:uri>
+    </atom:author>
+    <atom:summary type="html">&lt;p&gt;Bull King pushes with all his might, but the ball goes crooked. Wukong pushes gently, and it stops halfway. So Nezha sticks three blue lines on the ground to try a gentle, a medium and a hard push. Aim first, then push hard: all six boxes tumble down!&lt;/p&gt;&lt;p&gt;&lt;a href="https://phg1024.github.io/wukong-and-friends/covers/bull-kings-box-bowling-v1.jpg"&gt;&lt;img src="https://phg1024.github.io/wukong-and-friends/covers/bull-kings-box-bowling-v1.jpg" alt="Bull King’s Box Bowling" /&gt;&lt;/a&gt;&lt;/p&gt;</atom:summary>
+  </atom:entry>
   <atom:entry xml:lang="en">
     <atom:id>https://phg1024.github.io/wukong-and-friends/books/wukongs-bags-of-ten/</atom:id>
     <atom:title type="text">Wukong’s Bags of Ten</atom:title>

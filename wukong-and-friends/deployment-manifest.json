@@ -5,7 +5,7 @@
     "about.html": "22a3adf43ed045775adb2d3739d5a402f76fdf9ba512b848aa8f1669654afb35",
     "app.js": "59b53a296ff26c5c4c34efc77b15e649ac31d751a1fbcc74c939c58e7069e988",
     "apple-touch-icon.png": "4286b09cf668fd24d3d3266c4705375f33637a39006fa260d6c5c96ed2d30c03",
-    "atom.xml": "74be9a3ad616e0246c6277268c7ac5bcd6a48ee9afa8234a22eb5295a1f0bbae",
+    "atom.xml": "a4143a6d732ce97ec7a6cfec8400bc277db168d9526b8bc443d47b4c1abf1c12",
     "banner-loop-poster.jpg": "4ec7bb8fc059e10c910afb19ac412cef66030bed2eaeab0202dade0ad0ef3534",
     "banner-loop.mp4": "37b8dde4f1833ade03fce8889f7b071e914e5511aade3be9f1674c495c830edc",
     "banner-skating-poster.jpg": "ffed204d676647f27e680e462e5eaf153cd697115aaf03a6bec765993fc57c4c",
@@ -17,6 +17,7 @@
     "books/ao-bings-little-boat/index.html": "5605f9f5c7f17ac0a84e44e3fe109f0fe06358ee237e0b25dfb3a88c03f6205e",
     "books/bears-wobbly-ride/index.html": "4e16792e0c91cb7f7230baa122cce502122547fe6c768985792e0515c5c8b683",
     "books/big-cards-little-numbers/index.html": "19d44b1ced21c27defe46352f37dcaeed1defa6916812e803977d2a6f028d709",
+    "books/bull-kings-box-bowling/index.html": "9debfb9098b40b7cf4ad6ca60adeadd2e4c737819c5d3caa7782e956c55d99d3",
     "books/bumbles-big-bike-ride/index.html": "bba3e69cf8d0155b8ebeaa040ae25daa329d8f40f37b151ce11cc1a624ef04ca",
     "books/iron-fans-pattern-parade/index.html": "9592579e8457f5d40be01d4cd4bcd97c7c0cc57900dfede0f08b4dd7f5536ea0",
     "books/iron-fans-ribbon-parade/index.html": "a44e23f9760eebed4cecdf74ba307b04575c85a940b7bc7d1fde5b466431436b",
@@ -53,7 +54,7 @@
     "books/wukongs-slippy-slide-skates/index.html": "cccc56da22bce736fe5a2739be9953f97eabe03cf90d915002ce3dab3ed17b79",
     "books/wukongs-starry-stage/index.html": "877e9b788f738a73226abebf540255891a3c44aff6b5ff7d0e2f64016d6fed61",
     "books/wukongs-wibble-wobble-ride/index.html": "1a81621e3c39cafc97e0b19f5a9aaa32f00197d9507e97907b5e232bce46f4d8",
-    "catalog.json": "657c858e6d8e54cde7ab3ce6fd4005a75a789527c37829393cd6bd821439fee6",
+    "catalog.json": "b6f60c3855d5be8a6d7f7746eab1a12bc8486650624769faf303eec72fb2191d",
     "characters/index.html": "2f2b9c2e7175b839e725ee7295e2f0bb94a8633889be41fe6f16f23302b4cb0c",
     "characters/portraits/rights-v1/ao-bing.jpg": "f3b7ab41b1055df2a34bbf24b14b05fcd194f9045cc5280500c685541dcac6b3",
     "characters/portraits/rights-v1/bull-king.jpg": "304f1d712bc82f343298d521db3a628ea7e27f79fa44116743020a6dd1934183",
@@ -70,6 +71,8 @@
     "covers/ao-bings-little-boat-v2.jpg": "351235d1e9a7060461a1096f6c03549104f6bbfb186cd9ca481007d6e7e9468b",
     "covers/big-cards-little-numbers-v2-zh-Hans.jpg": "fa973a0ccb13f4dc6985b3fb8aefc4c9cee4bb6def3582de429dd43f83686d92",
     "covers/big-cards-little-numbers-v2.jpg": "fc66c12449c0a3c60bbc862eba9211fe7b39dd64dce02be71b46c6ab98967bbf",
+    "covers/bull-kings-box-bowling-v1-zh-Hans.jpg": "bf65e8d7026fe27abd1147ea311d70f128c6644febf7419ba0df1671260ecd35",
+    "covers/bull-kings-box-bowling-v1.jpg": "b390b391468039047cda4f0ae2e4949ad01abe3bb31aba33acca7ec62f885530",
     "covers/iron-fans-pattern-parade-v2-zh-Hans.jpg": "00edf159a94b806fdb19f0d7600b11b962cfce4a84f8fea0000e9ace0529934f",
     "covers/iron-fans-pattern-parade-v2.jpg": "b2282d1857cb7044a7683f5a93c9e024405dcc598ba1c4d43fb73686fbd09c5f",
     "covers/iron-fans-ribbon-parade-v1-zh-Hans.jpg": "b1a26db95e3869594ec0cc4d697b2041868757b8c780df9237d0ab46fa6815c5",
@@ -144,18 +147,20 @@
     "favicon-32.png": "c86c359b268013bf4827b2f7d4d0a0e0508f5c8cc62765334ab7d951bfd9ddee",
     "favicon.svg": "1ebb16bdf9a11d8282a59f4665dbd4e17cd08bd09c39d08b08f2a10776298187",
     "icon-512.png": "c217bb0044f85904c718bedf2a80d8b672152b0bdb1a6dee4f95a4338d339eac",
-    "index.html": "5ca3ccb7a2c6e0cd5fd9e6e10478da45b7bc6e4b5262158336908caed9fd701d",
+    "index.html": "36ba81a14e5d158948cda8c548ac2d89a7013eb0c143ae18468c7b0c8ba5ff5f",
     "license.html": "44b018d6bf42d57b2308393b7f7fc124bd072948f3fd7f39b8e43646a00df74f",
     "licenses/CC-BY-NC-ND-4.0.txt": "f7f28b8c7a1af76b9874ca6d040e8b1eb6768fd1043106c9d315090ea96754e7",
     "licenses/MIT.txt": "1baa8c93005463abb00e78e336cc6416e2e423352e8d11fe3825b5ea96f01b97",
     "og-image.jpg": "ccc6bb6488de45cadf36c2d739f2fcbfb0e5af1ea596bd777986577e3263c9da",
-    "provenance/manifest.json": "7560e57f436978bf900eae4cc5d5b420eadf08c231a71f267d125b776686f039",
+    "provenance/manifest.json": "be2f66a7c5d092b06cfaa85f9a0f0fcd00401f8b7b8e95a720a6bb2998e38fac",
     "provenance/public-key.pem": "e3a01c706417deb7dc40e36a3af4fecee306646d7c8e18a58a6cb8290495716f",
-    "provenance/signature.json": "2fdff535a322aa43f0607d33d47c7885d25a1b22d00462e33f171027e520c183",
+    "provenance/signature.json": "6c6fd2db456581cc2ea86e59676e3ae3888e3a16aa7ca6c4e5b11d5dcc01cb24",
     "reader/ao-bings-little-boat-v2/rights-v1/manifest.json": "2fc7e5316c7c90956367c4d9c0fbcf3c7c467b24756e88578fb4eca5b2686d07",
     "reader/ao-bings-little-boat-v2-zh-Hans/rights-v1/manifest.json": "8ca6830bf272c50d642f2def0b7d9373255c3cf436e652a257393a22d3654697",
     "reader/big-cards-little-numbers-v2/rights-v1/manifest.json": "92f4dc9c081d497685d22746ed82c1d517b32eba712cc864137ffa855007940b",
     "reader/big-cards-little-numbers-v2-zh-Hans/rights-v1/manifest.json": "58dd0e52defe795e1bc4826cf6258a4f5186a3ee60c9c0479f41a7afc79677b0",
+    "reader/bull-kings-box-bowling-v1/rights-v1/manifest.json": "a2578daec88b91ebdf9d785887dd72402d47f7cd562e61769309a74fbb4e2e71",
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/manifest.json": "239b764f9603bc2fb0f347e5402f3ba4d9f3402f5939acbd11a8789e2bfa448a",
     "reader/iron-fans-pattern-parade-v2/rights-v1/manifest.json": "01ca62f8b0112f6408ee164638ddb47b546880169494a6a1591f3fd2d047ab2f",
     "reader/iron-fans-pattern-parade-v2-zh-Hans/rights-v1/manifest.json": "fc3989a27d4c4386d23ab4a832e24ef496a24ba55ba2587d5eaf28ad76c63c5e",
     "reader/iron-fans-ribbon-parade-v1/rights-v1/manifest.json": "2b912f5901b25f49a4e70813892db2c3283be64399819335aca6262a24f1b50e",
@@ -228,12 +233,14 @@
     "reader/wukongs-wibble-wobble-ride-v8-zh-Hans/rights-v1/manifest.json": "97d7ab33c52cbd17d33b5a7964a996096b58f0d393e401c49c5c4a667724d2e9",
     "reader.js": "08990e135c401fcb312af6d52bce8ddaca969c7b3483310c0b9a589b7480c7ac",
     "robots.txt": "888b72b6d088bf4ddf94f7fcc4be39b180c793bf7f0be485e5591a8a4e6ce9e7",
-    "rss.xml": "f78ea97b8cfc899096b7e4c0e8568cb055c720268991d901e66573486163c81a",
-    "sitemap.xml": "6a26a467bc30916e817944a5bff684b0f6025576192ddd8ef2806bbef54fd185",
+    "rss.xml": "cdddb6da0f6cce89e7afe85f4f6f8dc6c230d21bcdcb2149e967ffbd4524a030",
+    "sitemap.xml": "07351f374cf38616e490b393591afa253f967466af3e3ffa8a20ccbaadb9035d",
     "social/ao-bings-little-boat-zh-Hans.jpg": "20c98b6ca96ab48b8a1501fa3d6188fcfdfff4402a1a7400f912c4b213bb9770",
     "social/ao-bings-little-boat.jpg": "1758c7c45bcddad359367dd09e7cbf63bf6e5e9f59fd257171c56a1cab4274e1",
     "social/big-cards-little-numbers-zh-Hans.jpg": "c3d5c0de1a2689298ae37db240f707b9912e45f2b0c5a81fadf8b8d3c96a949e",
     "social/big-cards-little-numbers.jpg": "3ff8486e882d6b1ae3738b134a2ad81faef9d1d7a780a9ed70645573ef9594cc",
+    "social/bull-kings-box-bowling-zh-Hans.jpg": "7c42077701bcc2b37ca3499ad030e0e6de13bc5ff34c1a770920af6b609fda85",
+    "social/bull-kings-box-bowling.jpg": "1d0debcbc258998cff265026fa1b63e69e43ccdf4a3629a68894f983195b94d1",
     "social/iron-fans-pattern-parade-zh-Hans.jpg": "014e78b8a73536cf91208450bb05ede9a6f21b24d40c65ad677934d7432d84bf",
     "social/iron-fans-pattern-parade.jpg": "2f2551f47e9e4015775f8d5aba69797a40abbc2eba91bd5c7035166a7ac7181d",
     "social/iron-fans-ribbon-parade-zh-Hans.jpg": "ad6831152c8448ec15c5c739760a8e23045d931fd2fbb47cd590618192ee4fc9",
@@ -322,6 +329,10 @@
     "support/big-cards-little-numbers-v2-zh-Hans-booklet.html": "4cf70d8db693ae7ed783871d39c43cf996d902410f8a209489629b876fc26fbd",
     "support/big-cards-little-numbers-v2-zh-Hans.html": "d8e234355aaac6f5e79d166dd64ff8ac5e6c4b59c1ae8806fe70f1a31108c874",
     "support/big-cards-little-numbers-v2.html": "4d7e819931f826b12ffe690319ea31f1a9a93c9b5abba6d83b640627abb736de",
+    "support/bull-kings-box-bowling-v1-booklet.html": "69ae31d0251455a7017c2bab25505b2a8860c46dadc2a8e30f06fbd530357cfe",
+    "support/bull-kings-box-bowling-v1-zh-Hans-booklet.html": "e7a19181a7fb4a7093df6dc18c6feea0ea7a493e7399a9cc4aa021cbde198f20",
+    "support/bull-kings-box-bowling-v1-zh-Hans.html": "4ddf74948fd50894d886346aa77a2e41bbef88766d717a8aeaa09e003a42d035",
+    "support/bull-kings-box-bowling-v1.html": "509d5f7e7a38a8cab4a9cebc710f0b887613117925d7966582a5923026f905ad",
     "support/iron-fans-pattern-parade-v1-booklet.html": "62aeac4aea6aedbbec60b8ba56c314d1b7f75b6232e619babf2809a9c1e04f54",
     "support/iron-fans-pattern-parade-v1-zh-Hans-booklet.html": "84a4d5808d1ce23499b5883f9d2b9526a11d6cf1d220317a4c9c5742d3b1ce71",
     "support/iron-fans-pattern-parade-v1-zh-Hans.html": "b5cd8af7134fa3d67bb5ee6b1cbd7a6e9ff5739db4be9f14cd88193b4071f5c8",
@@ -740,10 +751,11 @@
     "support/wukongs-wibble-wobble-ride-v8.html": "eeac7b9c3d8d91a2b60f6c3dc9f127373c0f15fea38ba3b7502408ce2370f078",
     "verify.html": "60221656b26f57898d2a0e608542ec6400ecd7e1fc97438d2a54e9e9aa597c10",
     "zh/about.html": "ef34dfc1828def828568064ec4f814322910ad30aaada2be20ba277dc087bfc7",
-    "zh/atom.xml": "6a4fa81b020dc316c16f664798184c91edecab4cc6a5413b8a0629d0496e642d",
+    "zh/atom.xml": "1169e455e9bd2502dfd01d37b3ac7a12c63079f5afa34c38034d899decb7bd80",
     "zh/books/ao-bings-little-boat/index.html": "9700dbf6d68dd5ea571a436fa67ba2886a0978774ebe8a54ace5a2fe2dfb62fd",
     "zh/books/bears-wobbly-ride/index.html": "7b8f8365e9bef452dfe37af53e35aab35484f1efca792e94dc33168d44d04aa3",
     "zh/books/big-cards-little-numbers/index.html": "334c9c5ac96b6e77f8c7d6bd1a72a1506383352f52263acb7bd8bc675e2ef9ce",
+    "zh/books/bull-kings-box-bowling/index.html": "711b3c2498303da2fc2949d1b8a59d02f39fa3986f8aebd6db60a2d0aa333650",
     "zh/books/bumbles-big-bike-ride/index.html": "178b4649e9538f82e566f5a4578bf9e818751cdfea0aa066c24457b1e9b51576",
     "zh/books/iron-fans-pattern-parade/index.html": "a0b42bd72b4238a85265f8bb1bfba8022a429b2390f965f5801f31e1b06a6ec3",
     "zh/books/iron-fans-ribbon-parade/index.html": "dd913cb964f070ec0a1bb824a74733c90950b765640e3138a2384ce7f4538931",
@@ -781,9 +793,9 @@
     "zh/books/wukongs-starry-stage/index.html": "4785baecbd83a0afb7f88fafff1176b820b929eaea3140a8ccee5f6f9f5e0373",
     "zh/books/wukongs-wibble-wobble-ride/index.html": "1c91285d79d50a79516d2acdfea84ed13dc7fa40102ee0ff07fc3cdf3aacc352",
     "zh/characters/index.html": "fb45bbef0cbe70a546ead5352080c79ef9eb426853d859e9fb04fbe98ba94564",
-    "zh/index.html": "5aa110b1a72cf4b2f0238e97ad9b36b0afcdf9923f99e4dae2e4d1cd9d220a86",
+    "zh/index.html": "2e55a2a506615f3d0b20cfaabba524716b29bafe72726de1f4182ed21bab7702",
     "zh/license.html": "8a086ca62794877f978f44dda0e3746ecf324b64d2b6293ca622abec830114df",
-    "zh/rss.xml": "7c93727acadbccc05b20c307e0558eabd3a749eb3df956bee5b8734d080b8df0",
+    "zh/rss.xml": "22a01285be14ad5c0bdd4d8f7bd477009de8b22b060fe496538b05b38777a408",
     "zh/subscribe.html": "cbffcfcfbe10435526f4e468c7df1d0642290569ceb77e3000aa60645fca5258",
     "zh/support/ao-bings-little-boat-v1-booklet.html": "884babd0d275f074efb62b874266ac194c6556be2e928938c8257686c02c1027",
     "zh/support/ao-bings-little-boat-v1-zh-Hans-booklet.html": "b6a7ea6e95b8d40cc4ce53f872b7d914f3ffdf56b9a0d067f8ccea45ef039db3",
@@ -801,6 +813,10 @@
     "zh/support/big-cards-little-numbers-v2-zh-Hans-booklet.html": "687d1b3bec0a5db98448ea4337c6b4de4a4f6e026755ecd38efb32722a32e4e0",
     "zh/support/big-cards-little-numbers-v2-zh-Hans.html": "ac4d5a6692660b84673c00988eed6a9021dca0ef1dedf2cbdd4e6e2e05fac06b",
     "zh/support/big-cards-little-numbers-v2.html": "494941e78b0b345ff8525b1f59509f1ef244394fc8c3c4f56855c89c7b51db59",
+    "zh/support/bull-kings-box-bowling-v1-booklet.html": "d25878155a40b518e31a790c270258ddc8cd244dfed6c28c7ecc7f9821c5de41",
+    "zh/support/bull-kings-box-bowling-v1-zh-Hans-booklet.html": "b60704c3c534de48e0740471570a6fdcfda5bbbd1bb9a4e45e4dc91aa3e6107d",
+    "zh/support/bull-kings-box-bowling-v1-zh-Hans.html": "cb358784ba1b742b6bb98c4fc7a544d798d3d79d68862327959f378b18b41621",
+    "zh/support/bull-kings-box-bowling-v1.html": "df2e36c4c7004e750a274f4db426e88ed527e73824983276d7cfa8913e29dc0b",
     "zh/support/iron-fans-pattern-parade-v1-booklet.html": "a33b0998b6daeb9e342f747b7d1c76d4b94013097ef23399f440119679ff6a96",
     "zh/support/iron-fans-pattern-parade-v1-zh-Hans-booklet.html": "d9470d4597bd20a03e5458b75afa0b921b326a72f7f73b1e8a10123e9fef572b",
     "zh/support/iron-fans-pattern-parade-v1-zh-Hans.html": "4ab90f51632a4a1a3f025b0dfc7bac07d8a8af3bda78373944e7e89911867c46",
@@ -1224,7 +1240,7 @@
     "about.html": 6756,
     "app.js": 4924,
     "apple-touch-icon.png": 59283,
-    "atom.xml": 43483,
+    "atom.xml": 44679,
     "banner-loop-poster.jpg": 151991,
     "banner-loop.mp4": 1547059,
     "banner-skating-poster.jpg": 101121,
@@ -1236,6 +1252,7 @@
     "books/ao-bings-little-boat/index.html": 23068,
     "books/bears-wobbly-ride/index.html": 5445,
     "books/big-cards-little-numbers/index.html": 21506,
+    "books/bull-kings-box-bowling/index.html": 23537,
     "books/bumbles-big-bike-ride/index.html": 5469,
     "books/iron-fans-pattern-parade/index.html": 22257,
     "books/iron-fans-ribbon-parade/index.html": 21342,
@@ -1272,7 +1289,7 @@
     "books/wukongs-slippy-slide-skates/index.html": 22751,
     "books/wukongs-starry-stage/index.html": 22126,
     "books/wukongs-wibble-wobble-ride/index.html": 22643,
-    "catalog.json": 117548,
+    "catalog.json": 121266,
     "characters/index.html": 14927,
     "characters/portraits/rights-v1/ao-bing.jpg": 230950,
     "characters/portraits/rights-v1/bull-king.jpg": 237829,
@@ -1289,6 +1306,8 @@
     "covers/ao-bings-little-boat-v2.jpg": 105651,
     "covers/big-cards-little-numbers-v2-zh-Hans.jpg": 120092,
     "covers/big-cards-little-numbers-v2.jpg": 121241,
+    "covers/bull-kings-box-bowling-v1-zh-Hans.jpg": 107078,
+    "covers/bull-kings-box-bowling-v1.jpg": 105137,
     "covers/iron-fans-pattern-parade-v2-zh-Hans.jpg": 103786,
     "covers/iron-fans-pattern-parade-v2.jpg": 103823,
     "covers/iron-fans-ribbon-parade-v1-zh-Hans.jpg": 122715,
@@ -1363,18 +1382,20 @@
     "favicon-32.png": 2402,
     "favicon.svg": 307,
     "icon-512.png": 437545,
-    "index.html": 70125,
+    "index.html": 72094,
     "license.html": 7774,
     "licenses/CC-BY-NC-ND-4.0.txt": 19126,
     "licenses/MIT.txt": 1085,
     "og-image.jpg": 144770,
-    "provenance/manifest.json": 141013,
+    "provenance/manifest.json": 142350,
     "provenance/public-key.pem": 113,
     "provenance/signature.json": 509,
     "reader/ao-bings-little-boat-v2/rights-v1/manifest.json": 8768,
     "reader/ao-bings-little-boat-v2-zh-Hans/rights-v1/manifest.json": 8559,
     "reader/big-cards-little-numbers-v2/rights-v1/manifest.json": 7280,
     "reader/big-cards-little-numbers-v2-zh-Hans/rights-v1/manifest.json": 7417,
+    "reader/bull-kings-box-bowling-v1/rights-v1/manifest.json": 9382,
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/manifest.json": 9249,
     "reader/iron-fans-pattern-parade-v2/rights-v1/manifest.json": 7658,
     "reader/iron-fans-pattern-parade-v2-zh-Hans/rights-v1/manifest.json": 7660,
     "reader/iron-fans-ribbon-parade-v1/rights-v1/manifest.json": 7390,
@@ -1447,12 +1468,14 @@
     "reader/wukongs-wibble-wobble-ride-v8-zh-Hans/rights-v1/manifest.json": 7511,
     "reader.js": 8865,
     "robots.txt": 90,
-    "rss.xml": 33940,
-    "sitemap.xml": 44078,
+    "rss.xml": 34880,
+    "sitemap.xml": 45109,
     "social/ao-bings-little-boat-zh-Hans.jpg": 75813,
     "social/ao-bings-little-boat.jpg": 74340,
     "social/big-cards-little-numbers-zh-Hans.jpg": 84338,
     "social/big-cards-little-numbers.jpg": 85067,
+    "social/bull-kings-box-bowling-zh-Hans.jpg": 76359,
+    "social/bull-kings-box-bowling.jpg": 74886,
     "social/iron-fans-pattern-parade-zh-Hans.jpg": 74162,
     "social/iron-fans-pattern-parade.jpg": 73921,
     "social/iron-fans-ribbon-parade-zh-Hans.jpg": 85973,
@@ -1541,6 +1564,10 @@
     "support/big-cards-little-numbers-v2-zh-Hans-booklet.html": 6963,
     "support/big-cards-little-numbers-v2-zh-Hans.html": 6883,
     "support/big-cards-little-numbers-v2.html": 6827,
+    "support/bull-kings-box-bowling-v1-booklet.html": 6879,
+    "support/bull-kings-box-bowling-v1-zh-Hans-booklet.html": 6935,
+    "support/bull-kings-box-bowling-v1-zh-Hans.html": 6855,
+    "support/bull-kings-box-bowling-v1.html": 6799,
     "support/iron-fans-pattern-parade-v1-booklet.html": 6929,
     "support/iron-fans-pattern-parade-v1-zh-Hans-booklet.html": 6985,
     "support/iron-fans-pattern-parade-v1-zh-Hans.html": 6905,
@@ -1959,10 +1986,11 @@
     "support/wukongs-wibble-wobble-ride-v8.html": 6863,
     "verify.html": 5587,
     "zh/about.html": 6624,
-    "zh/atom.xml": 44101,
+    "zh/atom.xml": 45306,
     "zh/books/ao-bings-little-boat/index.html": 23493,
     "zh/books/bears-wobbly-ride/index.html": 5423,
     "zh/books/big-cards-little-numbers/index.html": 22155,
+    "zh/books/bull-kings-box-bowling/index.html": 23843,
     "zh/books/bumbles-big-bike-ride/index.html": 5447,
     "zh/books/iron-fans-pattern-parade/index.html": 22625,
     "zh/books/iron-fans-ribbon-parade/index.html": 22006,
@@ -2000,9 +2028,9 @@
     "zh/books/wukongs-starry-stage/index.html": 22615,
     "zh/books/wukongs-wibble-wobble-ride/index.html": 23208,
     "zh/characters/index.html": 14972,
-    "zh/index.html": 76702,
+    "zh/index.html": 78849,
     "zh/license.html": 7524,
-    "zh/rss.xml": 34327,
+    "zh/rss.xml": 35270,
     "zh/subscribe.html": 6092,
     "zh/support/ao-bings-little-boat-v1-booklet.html": 6907,
     "zh/support/ao-bings-little-boat-v1-zh-Hans-booklet.html": 6963,
@@ -2020,6 +2048,10 @@
     "zh/support/big-cards-little-numbers-v2-zh-Hans-booklet.html": 7005,
     "zh/support/big-cards-little-numbers-v2-zh-Hans.html": 6925,
     "zh/support/big-cards-little-numbers-v2.html": 6869,
+    "zh/support/bull-kings-box-bowling-v1-booklet.html": 6933,
+    "zh/support/bull-kings-box-bowling-v1-zh-Hans-booklet.html": 6989,
+    "zh/support/bull-kings-box-bowling-v1-zh-Hans.html": 6909,
+    "zh/support/bull-kings-box-bowling-v1.html": 6853,
     "zh/support/iron-fans-pattern-parade-v1-booklet.html": 6989,
     "zh/support/iron-fans-pattern-parade-v1-zh-Hans-booklet.html": 7045,
     "zh/support/iron-fans-pattern-parade-v1-zh-Hans.html": 6965,
@@ -2439,13 +2471,13 @@
     "zh/verify.html": 5614
   },
   "summary": {
-    "file_count": 1217,
+    "file_count": 1233,
     "current_pdf_count": 0,
-    "reader_count": 74,
-    "source_bytes": 10293938688,
-    "export_bytes": 37073359,
-    "external_media_count": 1332,
-    "external_pdf_count": 148
+    "reader_count": 76,
+    "source_bytes": 10354008272,
+    "export_bytes": 37572468,
+    "external_media_count": 1368,
+    "external_pdf_count": 152
   },
   "external_media": {
     "reader/ao-bings-little-boat-v2-zh-Hans/rights-v1/page-01.webp": {
@@ -2807,6 +2839,186 @@
       "sha256": "d16112173eecafa4fe36364e8b8d736c0383bfa2657cf86ba9adc2a995095065",
       "bytes": 148560,
       "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/d16112173eecafa4.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-01.webp": {
+      "sha256": "45bf53e98f83ec8657609d3b2dea6d31d45af79613a558a86082f9b5844944df",
+      "bytes": 427204,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/45bf53e98f83ec86.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-02.webp": {
+      "sha256": "6ef959a6eaeab06a7f6971c58a39b607c76064c3a9ee4163a798afb8a690ce16",
+      "bytes": 358998,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/6ef959a6eaeab06a.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-03.webp": {
+      "sha256": "9b228cb7c988da45da5243714f0b3a3d4bdcfe7ff7789d7f3e9885e762a05ff1",
+      "bytes": 359256,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/9b228cb7c988da45.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-04.webp": {
+      "sha256": "ed33b5ddd05dfed2f2b28d7f11121adfb729a6c91dd0de5970ae004083ba1e67",
+      "bytes": 355462,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/ed33b5ddd05dfed2.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-05.webp": {
+      "sha256": "6ec16d929cc0cd74bc1190cdf936291566df6b8d3f276a2cdcfdc6e0454b62e1",
+      "bytes": 376012,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/6ec16d929cc0cd74.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-06.webp": {
+      "sha256": "977f7a29385c965a3c9eb36738c4776260286309e537087eb838de010b327a08",
+      "bytes": 373554,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/977f7a29385c965a.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-07.webp": {
+      "sha256": "aee8fa8819ab31404374fb135ec33eac11d7ee9cb4815a7ad2bbc32b0238bb87",
+      "bytes": 349700,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/aee8fa8819ab3140.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-08.webp": {
+      "sha256": "47e49e61124f29d42f04784465cdd4902b0a6fb15b45bec941e573724e29af70",
+      "bytes": 396672,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/47e49e61124f29d4.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-09.webp": {
+      "sha256": "6df55d4b522ee43854a8660b3448c76e2bb385aedb1353129d5ded6c6d2f246d",
+      "bytes": 360074,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/6df55d4b522ee438.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-10.webp": {
+      "sha256": "a68616a8504472674a49d9cec58a09b15b8b20bc6ff2823b57c803fb3e496830",
+      "bytes": 355946,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/a68616a850447267.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-11.webp": {
+      "sha256": "0fdeea46b1568019f648159a6b943049ae2a24865bfc32f37583a0ea6f721699",
+      "bytes": 313532,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/0fdeea46b1568019.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-12.webp": {
+      "sha256": "081dcf4a3fdd290809fa5cd8b37124ed9def9f47efe98666ef11a58201c49b90",
+      "bytes": 374340,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/081dcf4a3fdd2908.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-13.webp": {
+      "sha256": "2549d4d3a95e58ed124c17b9d1549ce2ce98d0e5de852f2ccd096f07775f1c6e",
+      "bytes": 356470,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/2549d4d3a95e58ed.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-14.webp": {
+      "sha256": "c932e22eff3620b8d4c88b1a55ab5a35c5d88191cb84f8b82cf14055ba5da65f",
+      "bytes": 390452,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/c932e22eff3620b8.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-15.webp": {
+      "sha256": "3dedc055fda85817e9aaa6705556be2cba3429a9eeab7fce84d5a5f1ddf779e7",
+      "bytes": 379204,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/3dedc055fda85817.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-16.webp": {
+      "sha256": "182b04f8f77b447583c93d7181b2f1a44cff5b83253bb42838188819a8a8189b",
+      "bytes": 348988,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/182b04f8f77b4475.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-17.webp": {
+      "sha256": "ec4df2cb93b7c9510e763d90f22b8a350c71d1d514885ba4d4c68e844fdb41c9",
+      "bytes": 67418,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/ec4df2cb93b7c951.webp"
+    },
+    "reader/bull-kings-box-bowling-v1-zh-Hans/rights-v1/page-18.webp": {
+      "sha256": "01057d7f382f500c73797746a67e36248ca8fe8df2ea470a90d2d63ae64e00c8",
+      "bytes": 299526,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/01057d7f382f500c.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-01.webp": {
+      "sha256": "3d8da68433c1b542c1bbe46a361465992a6c35970da5c6f7acdba892e55c2141",
+      "bytes": 415410,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/3d8da68433c1b542.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-02.webp": {
+      "sha256": "a8e35ffb736a3a5056673f19c8bde9a4e97d56612dc28e91aa7235363cb2485b",
+      "bytes": 348286,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/a8e35ffb736a3a50.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-03.webp": {
+      "sha256": "23f96a8c413ea0a932380bcbe36db86f44b82d4847c9d24da1ae63fcaf644cb9",
+      "bytes": 353278,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/23f96a8c413ea0a9.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-04.webp": {
+      "sha256": "34575c6753fdd9a437bd83a9c193b76749b053aa9917526021a7f7611eac61bc",
+      "bytes": 370120,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/34575c6753fdd9a4.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-05.webp": {
+      "sha256": "2a06ae38b19f6e330bd4e08ba8c6804d233d1a198d0c25c9d0251c57f47dfd77",
+      "bytes": 373018,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/2a06ae38b19f6e33.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-06.webp": {
+      "sha256": "c88f96b70db05264ed6dae6176b892212aa0435f52bac1eb6f1c8c217bb0881b",
+      "bytes": 367458,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/c88f96b70db05264.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-07.webp": {
+      "sha256": "482ffbbb6e901aee088509acef11b25ddae4d155abc7589ecda1f41648550b2e",
+      "bytes": 349068,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/482ffbbb6e901aee.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-08.webp": {
+      "sha256": "9d53a74a5d428769a8aba56233a84e8abc6ab0933b28801ce0b22fcd9a614956",
+      "bytes": 386540,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/9d53a74a5d428769.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-09.webp": {
+      "sha256": "45e0df978f6283bcd65aeac37dcb50f965be7b79f492da6c502f0b20b7cee217",
+      "bytes": 358414,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/45e0df978f6283bc.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-10.webp": {
+      "sha256": "adeaafc50f100f60a9cc6e49b0733b16a5a0763510a73f0f885d9312bb26e954",
+      "bytes": 364002,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/adeaafc50f100f60.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-11.webp": {
+      "sha256": "94c2cc10c04d3fc026469d437e205e810d7992fd9fddbbd5c220e3368ff195e6",
+      "bytes": 314872,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/94c2cc10c04d3fc0.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-12.webp": {
+      "sha256": "84814b47c083aa7e4c02de6fa96d7a4329bdf481f4d391d0f00fd71cada55365",
+      "bytes": 368234,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/84814b47c083aa7e.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-13.webp": {
+      "sha256": "24015ef42265e589eb1fc4b9b42c72324a28cde5e6b082d868bd2c90332e0671",
+      "bytes": 353456,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/24015ef42265e589.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-14.webp": {
+      "sha256": "cb5bafd24b97ec5f888557b2730434d076028b11c55446fda13b0176979a7e13",
+      "bytes": 392030,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/cb5bafd24b97ec5f.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-15.webp": {
+      "sha256": "7bcc2e49efc255c58699f9d0e5075953940222a6fed3542e5360f527a7e50db2",
+      "bytes": 382486,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/7bcc2e49efc255c5.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-16.webp": {
+      "sha256": "e266d6ca133d9f277395bbd29b76a06865f4ca42b2f7d6896299979b58cab63e",
+      "bytes": 350426,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/e266d6ca133d9f27.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-17.webp": {
+      "sha256": "cc57f9806e9e3bcd4ddbc32e908cb2e12b574361756d6b487aac96bfbe18d08e",
+      "bytes": 69602,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/cc57f9806e9e3bcd.webp"
+    },
+    "reader/bull-kings-box-bowling-v1/rights-v1/page-18.webp": {
+      "sha256": "1c11adcee533ab27e0ce50e12fc5ec423f5edda5d0a42a6f1354939a816662ce",
+      "bytes": 293086,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/1c11adcee533ab27.webp"
     },
     "reader/iron-fans-pattern-parade-v2-zh-Hans/rights-v1/page-01.webp": {
       "sha256": "9fca74de3928ecbe5b2362996f6683d84fc2ab09620f8e4ace5f1c5f77c6abc2",

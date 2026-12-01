@@ -9,7 +9,15 @@
     <docs>https://www.rssboard.org/rss-specification</docs>
     <atom:link href="https://phg1024.github.io/wukong-and-friends/zh/rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://phg1024.github.io/wukong-and-friends/zh/atom.xml" rel="alternate" type="application/atom+xml" />
-    <lastBuildDate>Thu, 19 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>牛魔王的纸箱保龄球</title>
+      <link>https://phg1024.github.io/wukong-and-friends/zh/books/bull-kings-box-bowling/</link>
+      <description>&lt;p&gt;牛魔王使出全身力气一推，球却滚歪了；悟空轻轻一推，球滚到一半就停了。哪吒在地上贴了三条蓝线，试试轻推、中推和重推。先看准，再用力推，六个纸箱一下子全倒了！&lt;/p&gt;&lt;p&gt;&lt;a href="https://phg1024.github.io/wukong-and-friends/covers/bull-kings-box-bowling-v1-zh-Hans.jpg"&gt;&lt;img src="https://phg1024.github.io/wukong-and-friends/covers/bull-kings-box-bowling-v1-zh-Hans.jpg" alt="牛魔王的纸箱保龄球" /&gt;&lt;/a&gt;&lt;/p&gt;</description>
+      <dc:creator>Peihong Guo</dc:creator>
+      <guid isPermaLink="false">https://phg1024.github.io/wukong-and-friends/books/bull-kings-box-bowling/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>十个装一袋</title>
       <link>https://phg1024.github.io/wukong-and-friends/zh/books/wukongs-bags-of-ten/</link>

@@ -9,7 +9,15 @@
     <docs>https://www.rssboard.org/rss-specification</docs>
     <atom:link href="https://phg1024.github.io/wukong-and-friends/rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://phg1024.github.io/wukong-and-friends/atom.xml" rel="alternate" type="application/atom+xml" />
-    <lastBuildDate>Thu, 19 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Bull King’s Box Bowling</title>
+      <link>https://phg1024.github.io/wukong-and-friends/books/bull-kings-box-bowling/</link>
+      <description>&lt;p&gt;Bull King pushes with all his might, but the ball goes crooked. Wukong pushes gently, and it stops halfway. So Nezha sticks three blue lines on the ground to try a gentle, a medium and a hard push. Aim first, then push hard: all six boxes tumble down!&lt;/p&gt;&lt;p&gt;&lt;a href="https://phg1024.github.io/wukong-and-friends/covers/bull-kings-box-bowling-v1.jpg"&gt;&lt;img src="https://phg1024.github.io/wukong-and-friends/covers/bull-kings-box-bowling-v1.jpg" alt="Bull King’s Box Bowling" /&gt;&lt;/a&gt;&lt;/p&gt;</description>
+      <dc:creator>Peihong Guo</dc:creator>
+      <guid isPermaLink="false">https://phg1024.github.io/wukong-and-friends/books/bull-kings-box-bowling/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Wukong’s Bags of Ten</title>
       <link>https://phg1024.github.io/wukong-and-friends/books/wukongs-bags-of-ten/</link>
