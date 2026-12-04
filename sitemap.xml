@@ -157,6 +157,10 @@
     <lastmod>2026-11-29</lastmod>
   </url>
   <url>
+    <loc>https://phg1024.github.io/blog/ai/cadabra-windows/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
     <loc>https://phg1024.github.io/about/</loc>
   </url>
   <url>
@@ -202,10 +206,10 @@
     <loc>https://phg1024.github.io/tag/home-lab/</loc>
   </url>
   <url>
-    <loc>https://phg1024.github.io/tag/web/</loc>
+    <loc>https://phg1024.github.io/tag/local-inference/</loc>
   </url>
   <url>
-    <loc>https://phg1024.github.io/tag/local-inference/</loc>
+    <loc>https://phg1024.github.io/tag/web/</loc>
   </url>
   <url>
     <loc>https://phg1024.github.io/tag/agents/</loc>
