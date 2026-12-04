@@ -77,11 +77,11 @@
     "sheets": 5,
     "blank_pages": 0,
     "author": "Peihong Guo",
-    "version": "v1",
-    "revision": "math-cp5-approved",
+    "version": "v2",
+    "revision": "p09-sandy-headband",
     "publication_status": "published",
     "published": "2026-11-19",
-    "updated": "2026-11-19",
+    "updated": "2026-12-03",
     "level": "L4",
     "target_age_months": 66,
     "focus_vocabulary": [
@@ -98,12 +98,12 @@
     ],
     "math_plan_id": "M12",
     "language_reading_versions": {
-      "en": "wukongs-bags-of-ten/v1/en",
-      "zh-Hans": "wukongs-bags-of-ten/v1/zh-Hans"
+      "en": "wukongs-bags-of-ten/v2/en",
+      "zh-Hans": "wukongs-bags-of-ten/v2/zh-Hans"
     },
-    "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/wukongs-bags-of-ten-v1/wukongs-bags-of-ten-v1.pdf",
-    "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/wukongs-bags-of-ten-v1/wukongs-bags-of-ten-v1-booklet.pdf",
-    "cover": "covers/wukongs-bags-of-ten-v1.jpg",
+    "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/wukongs-bags-of-ten-v2/wukongs-bags-of-ten-v2.pdf",
+    "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/wukongs-bags-of-ten-v2/wukongs-bags-of-ten-v2-booklet.pdf",
+    "cover": "covers/wukongs-bags-of-ten-v2.jpg",
     "translations": {
       "en": {
         "title": "Wukong’s Bags of Ten",
@@ -119,14 +119,14 @@
     "keywords": "悟空 牛魔王 沙僧 八戒 桃子 纸袋 十个一袋 十个十个地数 几个十和几个一 三十四 四十 数数 数位 分享 邻居 Wukong Bull King Sandy Pigsy peaches paper bags bags of ten count by tens tens and ones place value thirty-four forty counting sharing neighbors",
     "languages": {
       "en": {
-        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/wukongs-bags-of-ten-v1/wukongs-bags-of-ten-v1.pdf",
-        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/wukongs-bags-of-ten-v1/wukongs-bags-of-ten-v1-booklet.pdf",
-        "cover": "covers/wukongs-bags-of-ten-v1.jpg"
+        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/wukongs-bags-of-ten-v2/wukongs-bags-of-ten-v2.pdf",
+        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/wukongs-bags-of-ten-v2/wukongs-bags-of-ten-v2-booklet.pdf",
+        "cover": "covers/wukongs-bags-of-ten-v2.jpg"
       },
       "zh-Hans": {
-        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/wukongs-bags-of-ten-v1/wukongs-bags-of-ten-v1-zh-Hans.pdf",
-        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/wukongs-bags-of-ten-v1/wukongs-bags-of-ten-v1-zh-Hans-booklet.pdf",
-        "cover": "covers/wukongs-bags-of-ten-v1-zh-Hans.jpg"
+        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/wukongs-bags-of-ten-v2/wukongs-bags-of-ten-v2-zh-Hans.pdf",
+        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/wukongs-bags-of-ten-v2/wukongs-bags-of-ten-v2-zh-Hans-booklet.pdf",
+        "cover": "covers/wukongs-bags-of-ten-v2-zh-Hans.jpg"
       }
     }
   },

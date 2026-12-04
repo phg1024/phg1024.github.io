@@ -1832,6 +1832,36 @@
       "bytes": 8946488
     },
     {
+      "path": "docs/downloads/wukongs-bags-of-ten-v2-booklet.pdf",
+      "sha256": "29368a1c5ec29a7725bc7f377145f63a02c582e08f89b91a7761a18468640d43",
+      "bytes": 8996055
+    },
+    {
+      "path": "docs/downloads/wukongs-bags-of-ten-v2-core-en.pdf",
+      "sha256": "2690dfeb122d8c601bd8e0638d99626598388f2bf869fe7101d3dc0581a4d039",
+      "bytes": 8357571
+    },
+    {
+      "path": "docs/downloads/wukongs-bags-of-ten-v2-core-zh-Hans.pdf",
+      "sha256": "b9fa3c1750f3851c57644e3fb9594fb155f29b0406d28371a5c18c31ad94f480",
+      "bytes": 8424596
+    },
+    {
+      "path": "docs/downloads/wukongs-bags-of-ten-v2-zh-Hans-booklet.pdf",
+      "sha256": "b45a2bff588eefe5c381a6d3809501c0fb7815c2851347c73139dc00512627e9",
+      "bytes": 9076129
+    },
+    {
+      "path": "docs/downloads/wukongs-bags-of-ten-v2-zh-Hans.pdf",
+      "sha256": "5f20c4f4cb2ef743dec878b3402ce1d6c7f76d7019680d257d79c6403faecf8c",
+      "bytes": 9065947
+    },
+    {
+      "path": "docs/downloads/wukongs-bags-of-ten-v2.pdf",
+      "sha256": "2847755966b6d556591f61cd3bf6564e715620323dbbaf6de0e169906d195f5e",
+      "bytes": 8976715
+    },
+    {
       "path": "docs/downloads/wukongs-brick-building-day-v1-booklet.pdf",
       "sha256": "d207f638d7281d99ea0354892e50aa941e1b80f3c0db2cfa8bfbab3af4892de3",
       "bytes": 24495445
@@ -3405,6 +3435,11 @@
       "path": "stories/wukongs-bags-of-ten/editions/v1/prompts.txt",
       "sha256": "20c2eed6458d809f80941aa5bf6fcdb2c8f0083b2de20e47303988cc43d53629",
       "bytes": 4501553
+    },
+    {
+      "path": "stories/wukongs-bags-of-ten/editions/v2/prompts.txt",
+      "sha256": "950b0b40a07dcf3ace6e5bb61623d49c78761124be0d3ffb9391dba8852f0559",
+      "bytes": 4512981
     },
     {
       "path": "stories/wukongs-brick-building-day/editions/v1/prompts.txt",
