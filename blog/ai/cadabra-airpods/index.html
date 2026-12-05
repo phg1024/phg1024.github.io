@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link rel="expect" href="#scripts-ready" blocking="render">
+ <style>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+ </style>
+ <script>
+  // The transition is for the hop into or out of the gallery, where the panel changes size
+  // (792px to 1148px wide); between two ordinary pages it is skipped, here on the way out.
+  // Only start a transition towards a page that will accept it. The standalone demos under
+  // /projects/<demo>/ and the redirect shims have no opt-in, and Chrome then rejects the
+  // transition inside the destination page, where nothing can catch it. Skip it here, on the
+  // way out, unless the destination is one of the pages built from this layout (the list is
+  // generated at build time). Any other cancellation (a navigation interrupting a running
+  // transition) rejects promises nobody awaits; mark those handled on both sides.
+  (function () {
+    var animated = ["/test/2013/12/04/Migrating.html","/image/processing/2014/01/04/ImageProcJS1.html","/image/processing/2014/01/05/ImageProcJS2.html","/image/processing/2014/02/24/ImageProcJS3.html","/image/processing/2014/02/26/ImageProcJS4.html","/boost/2015/11/05/BoostGraph.html","/bread/basic-bread/","/blog/ai/dreamfusion/","/bread/potato-bread/","/bread/banana-bread/","/bread/toast-bread/","/bread/rye-bread/","/bread/banana-bun/","/blog/programming/async/","/blog/ai/3d_gaussian_splitting/","/blog/ai/facial-keypoint-diffusion/","/programming/2026/04/22/site-redesign.html","/blog/programming/aos-agent-os/","/blog/programming/raytracer-refactor/","/blog/programming/raytracer-caustics/","/blog/ai/jarvis-architecture/","/blog/ai/qwen-intel-arc-vllm/","/blog/programming/home-automation/","/blog/ai/wukong-and-friends/","/blog/ai/qwen38-27b-arc-b70/","/blog/ai/strata-b70-page-reclaim/","/blog/ai/wukong-and-friends-update/","/blog/ai/quota-float/","/blog/programming/print-color-proxy/","/blog/programming/pynq-kvm/","/blog/programming/pynq-kvm-fpga/","/blog/ai/mywisper/","/blog/ai/mywisper-correction/","/blog/programming/ender-klipper/","/blog/ai/cadabra/","/blog/ai/cadabra-jarvis/","/blog/ai/agent-keypad/","/blog/ai/agent-keypad-case/","/blog/ai/agent-keypad-plugged-in/","/blog/ai/cadabra-windows/","/blog/ai/cadabra-airpods/","/about/","/bread/","/gallery/","/gallery/alaska/","/gallery/california/","/gallery/texas/","/gallery/uk/","/","/privacy/","/projects/","/tag/ai/","/tag/graphics/","/tag/doodling/","/tag/home-lab/","/tag/local-inference/","/tag/web/","/tag/agents/","/tag/hardware/","/tag/image-processing/","/tag/ml-research/","/tag/rendering/","/tag/wukong-and-friends/","/writing/","/"];
+    function handled(event) {
+      var vt = event.viewTransition;
+      if (!vt) return;
+      [vt.ready, vt.updateCallbackDone, vt.finished].forEach(function (p) {
+        if (p && p.catch) p.catch(function () {});
+      });
+    }
+    window.addEventListener('pageswap', function (event) {
+      handled(event);
+      if (!event.viewTransition) return;
+      var entry = event.activation && event.activation.entry;
+      var to = entry && entry.url ? new URL(entry.url) : null;
+      var path = to && to.origin === location.origin ? to.pathname.replace(/index\.html$/, '') : null;
+      var gallery = function (p) { return p.indexOf('/gallery/') === 0; };
+      if (!path || animated.indexOf(path) < 0 || gallery(path) === gallery(location.pathname)) {
+        event.viewTransition.skipTransition();
+      }
+    });
+    window.addEventListener('pagereveal', handled);
+
+    // One container that resizes (proto-extra.css). On both sides of the hop, give the panel's
+    // on-screen children their own nested groups; on the new page, hand the panel's look to
+    // the transition group, which draws the container while it changes size.
+    var nested = window.CSS && CSS.supports && CSS.supports('view-transition-group: nearest');
+    function panel() {
+      return document.querySelector('.site-main > .content-page, .site-main > .blog-content');
+    }
+    function markVisibleChildren(card) {
+      var marked = [];
+      var h = window.innerHeight;
+      Array.prototype.forEach.call(card.children, function (child) {
+        var r = child.getBoundingClientRect();
+        if (r.height > 0 && r.bottom > 0 && r.top < h) {
+          child.classList.add('vt-card-item');
+          marked.push(child);
+        }
+      });
+      return marked;
+    }
+    function lendPanelLook(card) {
+      var s = getComputedStyle(card);
+      var rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--vt-card-bg-color', s.backgroundColor);
+      rootStyle.setProperty('--vt-card-bg-image', s.backgroundImage);
+      rootStyle.setProperty('--vt-card-border', s.borderTopWidth + ' ' + s.borderTopStyle + ' ' + s.borderTopColor);
+      rootStyle.setProperty('--vt-card-radius', s.borderTopLeftRadius);
+      rootStyle.setProperty('--vt-card-shadow', s.boxShadow);
+      rootStyle.setProperty('--vt-card-backdrop', s.backdropFilter || 'none');
+    }
+    window.addEventListener('pageswap', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (card) markVisibleChildren(card);
+    });
+    window.addEventListener('pagereveal', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (!card) return;
+      var marked = markVisibleChildren(card);
+      lendPanelLook(card);
+      event.viewTransition.finished.finally(function () {
+        marked.forEach(function (el) { el.classList.remove('vt-card-item'); });
+      });
+    });
+  })();
+ </script>
+ <script>
+  (function () {
+     var savedTheme = localStorage.getItem('site-theme') || 'minimalist';
+     document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+ </script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+ <title>Hiding the Hitch | Peihong Guo</title>
+ <meta name="description" content="AirPods are two devices sharing one pair of earbuds: headphones for music and a headset for calls. Dictating with them means switching between the two…">
+ <meta name="google-site-verification" content="3k8_xv-LO6SEP4WByxUQi_u4AAJXbmzHqbrOnKQ-xg4">
+ <link rel="canonical" href="https://phg1024.github.io/blog/ai/cadabra-airpods/">
+ <meta property="og:site_name" content="Peihong Guo">
+ <meta property="og:type" content="article">
+ <meta property="og:title" content="Hiding the Hitch | Peihong Guo">
+ <meta property="og:description" content="AirPods are two devices sharing one pair of earbuds: headphones for music and a headset for calls. Dictating with them means switching between the two…">
+ <meta property="og:url" content="https://phg1024.github.io/blog/ai/cadabra-airpods/">
+ <meta property="og:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="Hiding the Hitch | Peihong Guo">
+ <meta name="twitter:description" content="AirPods are two devices sharing one pair of earbuds: headphones for music and a headset for calls. Dictating with them means switching between the two…">
+ <meta name="twitter:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta property="article:published_time" content="2026-12-05T00:00:00.000Z">
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+ <link rel="stylesheet" href="/styles/proto.css">
+ 
+<script async src="/js/ga.js" data-ga-id="G-D20F5RT2LN"></script>
+
+</head><body class="proto">
+<canvas class="theme-backdrop" aria-hidden="true"></canvas>
+<canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
+<a class="skip-to-content" href="#main-content">Skip to content</a>
+<div class="site-shell">
+ <header class="site-header">
+  <div class="site-header__inner">
+   <a class="site-brand" href="/">
+    <span class="site-brand__name">Peihong Guo</span>
+    <span class="site-brand__tag">AI · Graphics · Doodling</span>
+   </a>
+   <nav class="site-nav" aria-label="Primary navigation">
+    <a class="site-nav__link is-active" href="/writing/">Writing</a>
+    <a class="site-nav__link" href="/projects/">Projects</a>
+    <a class="site-nav__link" href="/gallery/">Photos</a>
+    <a class="site-nav__link" href="/about/">About</a>
+   </nav><ul class="proto-rail__tags" aria-label="Browse by area">
+    <li><a class="proto-rail__tag" href="/tag/ai/">AI <span class="proto-rail__count">20</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/graphics/">Graphics <span class="proto-rail__count">6</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/doodling/">Doodling <span class="proto-rail__count">9</span></a></li>
+   </ul>
+   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic">
+    <li><a class="proto-rail__tag" href="/tag/home-lab/">Home lab <span class="proto-rail__count">11</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/local-inference/">Local inference <span class="proto-rail__count">10</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/web/">Web <span class="proto-rail__count">9</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/agents/">Agents <span class="proto-rail__count">7</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/hardware/">Hardware <span class="proto-rail__count">7</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/image-processing/">Image processing <span class="proto-rail__count">5</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/ml-research/">ML research <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/rendering/">Rendering <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/">Wukong &amp; Friends <span class="proto-rail__count">2</span></a></li>
+   </ul><div class="proto-rail__theme">
+     <label class="theme-toggle" for="theme-toggle">
+       <span class="theme-toggle__label">Theme</span>
+       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
+     <option value="minimalist">Minimalist</option>
+     <option value="cyberpunk">Cyberpunk</option>
+     <option value="matrix">Matrix</option>
+     <option value="industrial">Industrial</option>
+     <option value="win31">Windows 3.1</option>
+     </select>
+     </label>
+   </div>
+  </div>
+ </header>
+
+ <main class="site-main" id="main-content" role="main">
+  
+<div class="blog-content">
+      <style>
+         .comparison-container {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+         }
+         .comparison-item {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+         }
+         .comparison-image {
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+         }
+         .comparison-label {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+         }
+         @media (max-width: 767px) {
+            .comparison-container {
+               flex-direction: column;
+            }
+         }
+      </style>
+      <div class="blog-content__inner"><h1>Hiding the Hitch</h1><p class="blog-post__date">Dec 5, 2026</p>
+<p>This is how I dictate most of the time: MacBook closed on a stand, AirPods in, music on. Hold a key, talk, let go, and <a href="/blog/ai/cadabra/">Cadabra</a> types what I said.</p>
+<p>With the lid closed, the Mac's own microphone records pure silence, so the AirPods are the only microphone there is. And with AirPods, three things kept going wrong. Cadabra didn't pick their microphone on its own. The music stayed loud while I talked. And the first word often went missing.</p>
+<p>They looked like three bugs. They turned out to be one fact: <strong>AirPods are two devices.</strong> For music they're headphones, with high-quality stereo at 48 kHz. The moment anything opens their microphone, they become a headset, a call at 24 kHz with a different volume. Every press of the dictation key flips them from one to the other, and every release flips them back. Each of the three complaints lived somewhere in that flip.</p>
+<p>None of this is a secret. <a href="https://support.apple.com/102217">Apple's own support page</a> explains that Bluetooth headphones have one mode for listening and another for talking, and that sound stays worse until the microphone is released. The usual advice that follows is simple: don't use the AirPods microphone. With the lid closed, I don't have another one.</p>
+<h2>One moment to hang everything on</h2>
+<p>Before touching any of it, the key handling had to be put in order. It became a single state machine, idle, arming and recording, shared by the Mac and Windows versions and checked by one table of 25 key sequences that both test suites run. That was 1.5.4.</p>
+<p>It sounds like housekeeping, but every fix below needed an exact moment to hang on. &quot;The music is paused exactly while recording.&quot; &quot;The mic closes again if the press turns out to be a shortcut.&quot; Without one place that knows what the key is doing, &quot;exactly&quot; isn't something you can promise.</p>
+<h2>Getting the microphone at all</h2>
+<p>Cadabra's Automatic microphone setting used to skip Bluetooth on purpose, because a headset microphone sounds worse. With the lid closed, that left nothing. So Automatic now follows whatever the system picks, AirPods included.</p>
+<p>The first try froze the keyboard. Opening the AirPods microphone while they were playing music once took 8.4 seconds: that's how long the flip to call mode can take. The call that opens the mic doesn't return until it's done, and it was running on the same thread that listens to the keyboard. Now the mic opens in the background, and the recording bar says &quot;opening the microphone&quot; until the first sound arrives.</p>
+<h2>The volume nobody can touch</h2>
+<p>The music was the next problem. The obvious fix was to turn the volume down to 15% while I talk and put it back afterwards.</p>
+<p>It didn't work, and the reason is the flip again. Cadabra turned the volume down on the headphones, and then the AirPods became a headset, which has a volume of its own. Setting that one just returns an error. To make it worse, one time the volume never came back up, and my music sat at 7% until I noticed.</p>
+<p>So the music pauses instead, and that ran into a different wall: macOS no longer tells apps what's playing. The private interface Cadabra could have asked said nothing was playing while Music was playing. So Cadabra asks Music and Spotify themselves, only if they're open and playing, pauses them when the key goes down, and remembers their volume.</p>
+<p>I'm not the only one who reached for this. Wispr Flow, a commercial dictation app, <a href="https://docs.wisprflow.ai/articles/7231650589-auto-mute-music-while-dictating-on-macos-how-audio-detection-works">mutes the whole output</a> when it hears something playing at the start of a dictation, with pausing as an experimental option. Pausing is the easy half, though. The hard half is the way back.</p>
+<h2>Listening to the switch</h2>
+<p>Pausing worked. Resuming didn't: the music never came back. Cadabra was waiting for the AirPods to go back into music mode, and it was watching for that by their device number, assuming the headset and the headphones had different ones. Sometimes they share one.</p>
+<p>At that point there was no more guessing to do, so we measured. The first probe played silence through the AirPods and timestamped every time the system asked it for sound, so that a gap in those timestamps is a moment when nothing can be heard. It found one stall after each take, half a second or a bit more, and the reliable sign of the switch wasn't the device number but the sample rate: 24 kHz becomes 48 kHz again.</p>
+<p>That was almost right. The second probe did exactly what Cadabra does: pause Music, open the AirPods microphone for anywhere from 1 to 8 seconds, then start Music again the instant the mic closes, and record every 5 ms whether the output is running. With real music playing, the stall turned out to be two.</p>
+<p><img src="/images/blog/cadabra-airpods/hitch.svg" alt="Sixteen runs with Apple Music as the player, lined up at the key release. Each stays in call mode for 2.2 to 2.6 seconds, then the sound stops twice: a first stall of 335 to 823 milliseconds, about a tenth of a second of sound, and a second stall of 295 to 825 milliseconds. Sound is steady from 3.2 to 3.9 seconds. Cadabra starts raising the volume once the sound has run without a break for 0.4 seconds, which in every run is after both stalls. Above, the music volume for a typical run: paused while I talk, back at about 6 percent the moment I let go, and up to full over 1.5 seconds starting at about 3.9 seconds."></p>
+<p>After the mic closes, the AirPods stay a headset for another 2.2 to 2.6 seconds. Then the sound stops for about half a second, comes back for about a tenth of a second, and stops again for another half second. After that it's steady, somewhere between 3.2 and 3.9 seconds after I let go. Every one of sixteen runs looks like this, whether the mic was open for 1 second or 8. That blip between the stalls is the hitch: the music isn't just interrupted, it stutters.</p>
+<p>Plenty of people have complained about the switch into call mode. I couldn't find anyone who had timed the way back out.</p>
+<p>There was a seventeenth run, which I had to throw out. In the middle of it I dictated a message, the AirPods became a headset again a tenth of a second after they'd stopped being one, and stayed that way. Two devices, and whoever opens the mic decides which one you get. It isn't only me: in <a href="https://forums.macrumors.com/threads/audio-cutting-out-on-m5-pro-macbook-pro-using-airpods-pro-2.2483973/">a MacRumors thread</a> this June, one reply traced someone's cutting-out AirPods to an app briefly asking for the microphone, after which they never switched back.</p>
+<p>The stalls are the AirPods' own. No app can remove them. On an iPhone, iOS 26 gives apps <a href="https://developer.apple.com/videos/play/wwdc2025/251/">a way to record from AirPods in high quality</a> instead of as a phone call; in the Mac's SDK, that same option is marked unavailable.</p>
+<h2>Hiding the hitch</h2>
+<p>Since the hitch can't go, the question became how not to hear it. My idea was to resume right away, but quietly, and fade up, so the switch happens under music too soft to notice.</p>
+<p>The first curve went from 15% to full over 4.5 seconds. It was better, but the hitch was still easy to hear, because by the time the stalls came, about 2.5 seconds in, the music was already back to about 70%. A fade only hides the hitch if it's still quiet when the hitch arrives.</p>
+<p>So the music now comes back at about 6%, barely there, and waits. The question is what to wait for. The sample rate was the obvious signal, but the second probe showed it flips to 48 kHz at the <em>start</em> of the first stall: a fade keyed to it would rise straight into the stutter. What marks the end is sound that keeps going. Cadabra checks every 50 ms and starts the fade once the output has been in music mode and running without a break for a set time.</p>
+<p>The blip decided how long. Replaying all seventeen runs against different waits:</p>
+<ul>
+<li>0.1 s of unbroken sound: in 13 of 17 runs the fade starts, and then a stall arrives.</li>
+<li>0.2 s: one run still fails, the one with the longest blip, 222 ms.</li>
+<li>0.3 s: none fail, but the margin over that blip is only 78 ms.</li>
+<li>0.4 s: none fail, with more than twice the margin, for 0.1 s more waiting.</li>
+</ul>
+<p>So it's 0.4 s, and then up to the player's own volume over 1.5 s. Every stall now lands at 6%, and the music is fully back about 5 to 6 seconds after I let go. To my ears it sounds natural: the music just comes back.</p>
+<h2>The one that wasn't the AirPods</h2>
+<p>That left the missing first word, and I'd assumed it was Bluetooth too: surely the headset takes a moment to wake up. So does everyone else. Wispr Flow <a href="https://wisprflow.ai/mics">doesn't recommend AirPods for dictation</a> because they can be slow to connect and may clip the first word, and its <a href="https://docs.wisprflow.ai/articles/3566082841">help page on missing first words</a> suggests pausing briefly before speaking. The measurement said otherwise. The AirPods microphone delivers sound from its very first millisecond.</p>
+<p>The lost time was Cadabra's own. From the key going down to the first recorded sample took about 0.3 seconds: 0.12 seconds of deliberate waiting, to tell a dictation from a keyboard shortcut that starts with the same key, plus about 0.17 seconds to open the mic. Start talking the moment you press, and your first word lands in that gap.</p>
+<p>Now the mic opens the instant the key goes down, and the state machine gained one more step: if the press turns out to be a shortcut after all, the mic closes again and nothing is recorded. This is where the work from the start paid off. Adding that step was one new row in a table both apps already test.</p>
+<h2>What 1.5.5 does</h2>
+<p>With AirPods in, Automatic uses their microphone. The mic opens as soon as the key goes down, so the first word stays. Music and Spotify pause while I talk, come back quietly at once, and fade up once the sound has settled. That's a setting, and macOS asks once per player before Cadabra may control it. All of this is on the Mac only; the Windows version got just the new key rules, which both apps test with the same 25 key sequences.</p>
+<p>None of this makes AirPods into one device. Every time I let go of the key they still stop, stutter and stop again, about a second in all, while they turn back into headphones. I just don't hear it anymore.</p>
+<p><a href="https://github.com/phg1024/Cadabra/releases/tag/v1.5.5">Cadabra 1.5.5 is on GitHub</a>, for the Mac and Windows.</p>
+
+      <footer class="post-meta">
+        <p class="post-box post-meta__tags">Filed under <a href="/tag/ai/">AI</a> · <a href="/tag/local-inference/">Local inference</a></p>
+        <div class="post-box post-meta__related">
+          <p class="post-meta__label">Related</p>
+          <ul class="post-related">
+            <li><a href="/blog/ai/cadabra-jarvis/">Hold a Key and Talk to Jarvis</a><span class="post-related__when">Nov 19, 2026</span></li>
+            <li><a href="/blog/ai/cadabra/">Abracadabra, It Learns My Words</a><span class="post-related__when">Nov 18, 2026</span></li>
+            <li><a href="/blog/ai/mywisper-correction/">My Dictation App Now Fixes What It Mishears</a><span class="post-related__when">Nov 12, 2026</span></li>
+          </ul>
+        </div>
+        <nav class="post-box post-pager post-meta__chrono" aria-label="Older and newer posts"><a class="post-pager__prev" href="/blog/ai/cadabra-windows/"><span class="post-pager__label">← Older</span>Cadabra Learns Windows</a>
+        </nav>
+      </footer></div>
+</div>
+
+<div id="disqus_thread"></div>
+<script>
+     var disqus_config = function () {
+        this.page.identifier = "/blog/ai/cadabra-airpods/";
+      };
+
+      (function () {
+        var d = document, s = d.createElement('script');
+        s.src = 'https://pgh1024.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+         (d.head || d.body).appendChild(s);
+      })();
+</script>
+<noscript>
+    Please enable JavaScript to view the
+     <a href="https://disqus.com/?ref_noscript" rel="nofollow">
+        comments powered by Disqus.
+     </a>
+</noscript>
+
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+         },
+        svg: {
+            fontCache: 'global'
+         }
+     };
+</script>
+
+ </main>
+
+ <footer class="site-footer">
+  <div class="site-footer__inner">
+   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2026</span> Peihong Guo</p>
+   <nav class="site-footer__links" aria-label="Footer navigation">
+    <a class="site-footer__link" href="mailto:admin@phg1024.net">admin@phg1024.net</a>
+    <a class="site-footer__link" href="/privacy/">Privacy</a>
+   </nav>
+  </div>
+ </footer>
+</div>
+
+
+<script src="/js/main.js"></script>
+<span id="scripts-ready" hidden></span>
+
+</body>
+</html>
