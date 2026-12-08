@@ -1,36 +1,53 @@
-/* ── Minimalist Theme ── */
+/* ── Ink Theme (id: minimalist) ── */
 
 [data-theme="minimalist"] {
-   --bg: #f3efe9;
-    --bg-accent: #ece6de;
-    --surface: rgba(255, 252, 248, 0.9);
-    --surface-strong: rgba(255, 255, 255, 0.94);
-    --border: rgba(58, 52, 46, 0.12);
-    --text: #201b17;
-    --muted: #73685e;
-    --soft: #9b8f85;
-    --accent: #6a7c8c;
-    --accent-secondary: #b8c2ca;
-    --accent-tertiary: #8a958f;
-    --accent-glow: rgba(184, 194, 202, 0.18);
-    --accent-glow-pink: rgba(184, 194, 202, 0.08);
-    --accent-strong: #201b17;
-    --shadow: 0 18px 42px rgba(37, 28, 18, 0.08);
+    /* Ink (水墨): black ink in its five tones on warm white xuan paper; the only colour
+       is the vermilion of a seal. */
+    --bg: #f6f3ec;
+    --bg-accent: #ece8de;
+    --surface: rgba(246, 243, 236, 0.92);
+    --surface-strong: rgba(248, 246, 240, 0.96);
+    --border: rgba(20, 19, 17, 0.14);
+    --text: #1b1a18;          /* 浓墨 */
+    --muted: #46433e;         /* 重墨 */
+    --soft: #8a867e;          /* 淡墨 */
+    --accent: #a8352b;        /* 朱砂 */
+    --accent-secondary: #b9b4aa;  /* 清墨 */
+    --accent-tertiary: #6d6a63;
+    --accent-glow: transparent;
+    --accent-glow-pink: transparent;
+    --accent-strong: #0f0e0d; /* 焦墨 */
+    --shadow: none;
     --shadow-cyber: none;
-    --radius-lg: 1.1rem;
-    --radius-md: 0.75rem;
-    --button-radius: 0.55rem;
-    --button-radius-tight: 0.45rem;
-    --sans: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
-    --serif: "Outfit", "Helvetica Neue", sans-serif;
+    --radius-lg: 0;
+    --radius-md: 0;
+    --button-radius: 2px;
+    --button-radius-tight: 2px;
+    --sans: "Klee One", "Kaiti SC", "STKaiti", "Songti SC", Georgia, serif;
+    --serif: "Klee One", "Kaiti SC", "STKaiti", "Songti SC", Georgia, serif;
+    --brush: "Ma Shan Zheng", "Kaiti SC", "STKaiti", serif;
+}
+
+
+[data-theme="minimalist"] {
+  /* Warm white xuan paper with a fine grain, nothing more: the ink does the rest. */
+  --ink-paper:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .22 0 0 0 -.28 .16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") fixed,
+    #f6f3ec;
 }
 
 [data-theme="minimalist"] body {
-  background:
-    radial-gradient(circle at 18% 10%, rgba(255, 255, 255, 0.7), transparent 24%),
-    linear-gradient(180deg, #f7f3ee 0%, #f3efe9 52%, #ece6de 100%);
+  background: var(--ink-paper);
   color: var(--text);
 }
+
+/* The main column is its own group (view transitions), so it carries the paper too:
+   the pictures' multiply blend needs paper underneath it inside the group. */
+[data-theme="minimalist"] .proto .site-main {
+  background: var(--ink-paper);
+}
+
+
 
 [data-theme="minimalist"] .theme-backdrop {
   opacity: 0;
@@ -51,7 +68,11 @@
 [data-theme="minimalist"] .about-panel,
 [data-theme="minimalist"] .gallery-tabs-content,
 [data-theme="minimalist"] .caption-overlay {
-  background: linear-gradient(180deg, rgba(255, 252, 248, 0.5), rgba(248, 244, 238, 0.44));
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 [data-theme="minimalist"] .project-button,
@@ -368,4 +389,314 @@
 [data-theme="minimalist"] input,
 [data-theme="minimalist"] textarea {
   font-family: inherit;
+}
+
+
+/* ── Ink (水墨) ──
+   What makes it read as ink painting rather than "beige minimal": brush-written headings,
+   a seal beside the name, one pale sweep of wash behind each page title, dry-brush strokes
+   (飞白) where other themes draw hairlines, pictures that bleed into the paper, and a lot
+   of empty paper (留白). The brush marks are drawn by scripts/ink-assets.py. */
+
+[data-theme="minimalist"] body {
+  font-size: 1.06rem;
+  line-height: 1.8;
+}
+
+[data-theme="minimalist"] ::selection {
+  background: rgba(168, 53, 43, 0.16);
+}
+
+[data-theme="minimalist"] a {
+  text-decoration-color: rgba(27, 26, 24, 0.28);
+  text-underline-offset: 0.2em;
+}
+
+[data-theme="minimalist"] a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+/* Headings in the same kai-script hand as the text, a step heavier; the short page titles
+   (below) are brush-written. */
+[data-theme="minimalist"] .hero__title,
+[data-theme="minimalist"] .section-heading__title,
+[data-theme="minimalist"] .journal-section__title,
+[data-theme="minimalist"] .blog-content h1,
+[data-theme="minimalist"] .blog-content h2,
+[data-theme="minimalist"] .blog-content h3,
+[data-theme="minimalist"] .writing-item__title,
+[data-theme="minimalist"] .card-title,
+[data-theme="minimalist"] .proto-subheading {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.28;
+  text-shadow: none;
+  color: var(--accent-strong);
+}
+
+[data-theme="minimalist"] .section-heading__title {
+  font-family: var(--brush);
+  font-size: clamp(2.8rem, 5.4vw, 4.3rem);
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+[data-theme="minimalist"] .blog-content h1 {
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  line-height: 1.22;
+}
+
+[data-theme="minimalist"] .writing-item__title,
+[data-theme="minimalist"] .card-title {
+  font-size: 1.32rem;
+}
+
+/* One sweep of pale wash behind the page title, as if laid down before the writing. */
+[data-theme="minimalist"] .section-heading__title,
+[data-theme="minimalist"] .blog-content__inner > h1:first-child {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-theme="minimalist"] .section-heading__title::before,
+[data-theme="minimalist"] .blog-content__inner > h1:first-child::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -2.2rem;
+  top: -0.2em;
+  width: min(46rem, 112%);
+  height: 1.9em;
+  background: url(/images/ink/wash.webp) left center / 100% 100% no-repeat;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* The name in brush script with a small vermilion seal (闲章, "涂鸦": doodling). */
+[data-theme="minimalist"] .site-brand {
+  position: relative;
+}
+
+[data-theme="minimalist"] .site-brand__name,
+[data-theme="minimalist"] .proto .site-brand__name {
+  font-family: var(--brush);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 2.3rem;
+  line-height: 1;
+  text-shadow: none;
+  color: var(--accent-strong);
+}
+
+[data-theme="minimalist"] .site-brand__name::after {
+  content: "涂鸦" / "";
+  display: inline-block;
+  vertical-align: top;
+  margin: 0.12rem 0 0 0.45rem;
+  writing-mode: vertical-rl;
+  font-family: var(--brush);
+  font-size: 0.8rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  padding: 0.26rem 0.15rem;
+  color: #f6f3ec;
+  background: #ad3428;
+  transform: rotate(3deg);
+  -webkit-mask: url(/images/ink/seal-mask.png) center / 100% 100%;
+  mask: url(/images/ink/seal-mask.png) center / 100% 100%;
+}
+
+
+[data-theme="minimalist"] .site-brand__tag {
+  color: var(--soft);
+  letter-spacing: 0.2em;
+}
+
+/* The page you are on is marked by one stroke of the brush laid under it. */
+[data-theme="minimalist"] .proto .site-nav__link {
+  letter-spacing: 0.16em;
+  width: fit-content;
+}
+
+[data-theme="minimalist"] .proto .site-nav__link::before {
+  display: none;
+}
+
+[data-theme="minimalist"] .proto .site-nav__link.is-active,
+[data-theme="minimalist"] .proto .proto-rail__tag[aria-current="page"] {
+  color: var(--accent-strong);
+  background: url(/images/ink/mark.png) left center / 100% 100% no-repeat;
+}
+
+/* In the side rail (wide screens) the stroke starts a little before the word. */
+@media (min-width: 960px) {
+  [data-theme="minimalist"] .proto .site-nav__link.is-active {
+    padding-right: 1.6rem;
+    margin-left: -0.5rem;
+    padding-left: calc(1.05rem + 0.5rem);
+  }
+
+  [data-theme="minimalist"] .proto .proto-rail__tag {
+    width: fit-content;
+  }
+
+  [data-theme="minimalist"] .proto .proto-rail__tag[aria-current="page"] {
+    padding-left: calc(1.05rem + 0.5rem);
+    padding-right: 1.4rem;
+    margin-left: -0.5rem;
+  }
+}
+
+@media (max-width: 959px) {
+  [data-theme="minimalist"] .proto .site-nav {
+    background: none;
+  }
+
+  [data-theme="minimalist"] .proto .site-nav__link.is-active {
+    padding-left: 0.4rem;
+    padding-right: 0.9rem;
+    margin-left: -0.4rem;
+  }
+}
+
+[data-theme="minimalist"] .proto .proto-rail__tag[aria-current="page"]::before {
+  display: none;
+}
+
+/* Small labels in pale ink; dates and years in the brush serif. */
+[data-theme="minimalist"] .section-heading__eyebrow,
+[data-theme="minimalist"] .hero__eyebrow {
+  color: var(--soft);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+}
+
+[data-theme="minimalist"] .writing-year {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  color: var(--soft);
+}
+
+/* Dry-brush strokes where the other themes draw hairlines. */
+[data-theme="minimalist"] .writing-year,
+[data-theme="minimalist"] .proto .writing-item {
+  border-bottom: none;
+  background: url(/images/ink/stroke-light.png) left bottom / 100% 7px no-repeat;
+}
+
+[data-theme="minimalist"] .proto .writing-item:nth-child(even) {
+  background-image: url(/images/ink/stroke-dry-light.png);
+}
+
+[data-theme="minimalist"] .proto .site-nav,
+[data-theme="minimalist"] .proto .proto-rail__theme {
+  border-top: none;
+  background: url(/images/ink/stroke-dry-light.png) left top / 100% 6px no-repeat;
+}
+
+[data-theme="minimalist"] .site-footer {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+}
+
+[data-theme="minimalist"] .site-footer__inner {
+  border-top: none;
+  box-shadow: none;
+  background: url(/images/ink/stroke-light.png) left top / 100% 6px no-repeat;
+}
+
+[data-theme="minimalist"] .blog-content hr {
+  border: none;
+  height: 14px;
+  background: url(/images/ink/stroke.png) center / 60% 100% no-repeat;
+}
+
+/* Pictures bleed into the paper instead of sitting in a frame. */
+[data-theme="minimalist"] .cover-art,
+[data-theme="minimalist"] .writing-item__thumb.cover-art {
+  border: none;
+  border-radius: 0;
+  mix-blend-mode: multiply;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+
+[data-theme="minimalist"] .card {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-theme="minimalist"] .card .personal-project-image {
+  border-radius: 0;
+}
+
+/* Chips and controls: thin ink outlines, square corners. */
+[data-theme="minimalist"] .tag-chip {
+  border-radius: 0;
+  border-color: rgba(27, 26, 24, 0.22);
+}
+
+[data-theme="minimalist"] .tag-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+[data-theme="minimalist"] .theme-toggle__select {
+  background: transparent;
+  border: 1px solid rgba(27, 26, 24, 0.3);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-theme="minimalist"] .project-button {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--bg);
+}
+
+[data-theme="minimalist"] .project-button:hover,
+[data-theme="minimalist"] .project-button:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+[data-theme="minimalist"] .blog-content blockquote {
+  border-left: 3px solid rgba(27, 26, 24, 0.5);
+  color: var(--muted);
+}
+
+[data-theme="minimalist"] .site-nav__link::after {
+  display: none;
+}
+
+/* The covers' paper is a touch darker than the page: lift it so the blend leaves no box. */
+[data-theme="minimalist"] .cover-art {
+  filter: brightness(1.02);
+}
+
+/* Small screens: the header sits on the same paper, closed by a dry stroke. */
+@media (max-width: 991px) {
+  [data-theme="minimalist"] .proto .site-header {
+    background: var(--ink-paper);
+    backdrop-filter: none;
+  }
+
+  [data-theme="minimalist"] .proto .site-header__inner {
+    border-bottom: none;
+    box-shadow: none;
+    padding-bottom: 0.9rem;
+    background: url(/images/ink/stroke-dry-light.png) left bottom / 100% 6px no-repeat;
+  }
 }
