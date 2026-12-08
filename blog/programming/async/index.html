@@ -100,11 +100,11 @@
  <meta property="og:title" content="Programming Async (1): Wrapping Functions with Callbacks as Promises | Peihong Guo">
  <meta property="og:description" content="Some notes on writing async programs.">
  <meta property="og:url" content="https://phg1024.github.io/blog/programming/async/">
- <meta property="og:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta property="og:image" content="https://phg1024.github.io/images/covers/async.jpg">
  <meta name="twitter:card" content="summary_large_image">
  <meta name="twitter:title" content="Programming Async (1): Wrapping Functions with Callbacks as Promises | Peihong Guo">
  <meta name="twitter:description" content="Some notes on writing async programs.">
- <meta name="twitter:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta name="twitter:image" content="https://phg1024.github.io/images/covers/async.jpg">
  <meta property="article:published_time" content="2024-01-10T00:00:00.000Z">
  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
  <link rel="stylesheet" href="/styles/proto.css">
@@ -146,7 +146,7 @@
      <label class="theme-toggle" for="theme-toggle">
        <span class="theme-toggle__label">Theme</span>
        <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
-     <option value="minimalist">Minimalist</option>
+     <option value="minimalist">Ink</option>
      <option value="cyberpunk">Cyberpunk</option>
      <option value="matrix">Matrix</option>
      <option value="industrial">Industrial</option>
@@ -190,7 +190,7 @@
             }
          }
       </style>
-      <div class="blog-content__inner"><h1>Programming Async (1): Wrapping Functions with Callbacks as Promises</h1><p class="blog-post__date">Jan 10, 2024</p>
+      <div class="blog-content__inner"><h1>Programming Async (1): Wrapping Functions with Callbacks as Promises</h1><p class="blog-post__date">Jan 10, 2024</p><div class="post-cover cover-art" style="--cover: url(/images/covers/async.jpg); --cover-cyberpunk: url(/images/covers/cyberpunk/async.jpg); --cover-matrix: url(/images/covers/matrix/async.jpg); --cover-industrial: url(/images/covers/industrial/async.jpg); --cover-win31: url(/images/covers/win31/async.jpg)" aria-hidden="true"></div>
 <p>TL;DR This is a series of unsorted notes to record my learnings when writing async programs.</p>
 <p>Many functions in JavaScript take callbacks to &quot;pass&quot; the outputs to the consumers. In fact, people could easily encounter <a href="http://callbackhell.com/">callback hell</a> if they are not careful enough. There are several ways to work around it, but still in some cases we may want to simply treat such functions as async function and have the consumers <code>await</code> them instead of passing in callbacks.</p>
 <p>For example, the <code>readFile</code> function in the <a href="https://nodejs.org/api/fs.html"><code>fs</code></a> module takes a callback to handle the file reading results:</p>

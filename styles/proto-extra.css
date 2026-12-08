@@ -882,3 +882,62 @@ html:not([data-theme="win31"]) .proto .about-panel:hover {
     animation-delay: 0s;
   }
 }
+
+/* Post covers (front matter `cover:`): full width under the title on the post,
+   a thumbnail beside each row in the writing lists. Each theme has its own painting
+   (see coverVars in eleventy.config.js); the element carries one custom property per
+   theme and shows the one for the current theme, else the ink one. Thumbnails are one
+   fixed size per list so the rows line up: 176x110 on /writing/, 288x180 on the
+   home page, 112x70 on phones. Thumb files are cropped to the subject so a small
+   subject doesn't drown in blank paper. */
+.cover-art {
+  background: var(--cover) center / cover no-repeat;
+}
+[data-theme="cyberpunk"] .cover-art { background-image: var(--cover-cyberpunk, var(--cover)); }
+[data-theme="matrix"] .cover-art { background-image: var(--cover-matrix, var(--cover)); }
+[data-theme="industrial"] .cover-art { background-image: var(--cover-industrial, var(--cover)); }
+[data-theme="win31"] .cover-art { background-image: var(--cover-win31, var(--cover)); }
+[data-theme="win31"] .cover-art { image-rendering: pixelated; }
+.post-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 0.6rem 0 1.6rem;
+  border-radius: var(--radius-md, 10px);
+}
+.writing-item--cover {
+  display: grid;
+  grid-template-columns: 176px 1fr;
+  column-gap: 1.1rem;
+  align-items: start;
+}
+.writing-item--cover .writing-item__thumb {
+  grid-row: span 2;
+  display: block;
+  width: 176px;
+  height: 110px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.writing-item--cover .writing-item__when { grid-column: 2; }
+.writing-list--home .writing-item--cover { grid-template-columns: 288px 1fr; }
+.writing-list--home .writing-item--cover .writing-item__thumb {
+  width: 288px;
+  height: 180px;
+}
+@media (max-width: 760px) {
+  .writing-list--home .writing-item--cover { grid-template-columns: 176px 1fr; }
+  .writing-list--home .writing-item--cover .writing-item__thumb {
+    width: 176px;
+    height: 110px;
+  }
+}
+@media (max-width: 560px) {
+  .writing-item--cover,
+  .writing-list--home .writing-item--cover { grid-template-columns: 112px 1fr; }
+  .writing-item--cover .writing-item__thumb,
+  .writing-list--home .writing-item--cover .writing-item__thumb {
+    width: 112px;
+    height: 70px;
+  }
+}

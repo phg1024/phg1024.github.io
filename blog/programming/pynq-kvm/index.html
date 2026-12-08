@@ -100,11 +100,11 @@
  <meta property="og:title" content="A KVM From the Spare-Board Drawer | Peihong Guo">
  <meta property="og:description" content="My home server has no monitor and no keyboard, and the one time it needed both, I was on the floor beside it. So I turned an FPGA board with an HDMI input…">
  <meta property="og:url" content="https://phg1024.github.io/blog/programming/pynq-kvm/">
- <meta property="og:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta property="og:image" content="https://phg1024.github.io/images/covers/pynq-kvm.jpg">
  <meta name="twitter:card" content="summary_large_image">
  <meta name="twitter:title" content="A KVM From the Spare-Board Drawer | Peihong Guo">
  <meta name="twitter:description" content="My home server has no monitor and no keyboard, and the one time it needed both, I was on the floor beside it. So I turned an FPGA board with an HDMI input…">
- <meta name="twitter:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta name="twitter:image" content="https://phg1024.github.io/images/covers/pynq-kvm.jpg">
  <meta property="article:published_time" content="2026-11-02T00:00:00.000Z">
  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
  <link rel="stylesheet" href="/styles/proto.css">
@@ -146,7 +146,7 @@
      <label class="theme-toggle" for="theme-toggle">
        <span class="theme-toggle__label">Theme</span>
        <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
-     <option value="minimalist">Minimalist</option>
+     <option value="minimalist">Ink</option>
      <option value="cyberpunk">Cyberpunk</option>
      <option value="matrix">Matrix</option>
      <option value="industrial">Industrial</option>
@@ -190,7 +190,7 @@
             }
          }
       </style>
-      <div class="blog-content__inner"><h1>A KVM From the Spare-Board Drawer</h1><p class="blog-post__date">Nov 2, 2026</p>
+      <div class="blog-content__inner"><h1>A KVM From the Spare-Board Drawer</h1><p class="blog-post__date">Nov 2, 2026</p><div class="post-cover cover-art" style="--cover: url(/images/covers/pynq-kvm.jpg); --cover-cyberpunk: url(/images/covers/cyberpunk/pynq-kvm.jpg); --cover-matrix: url(/images/covers/matrix/pynq-kvm.jpg); --cover-industrial: url(/images/covers/industrial/pynq-kvm.jpg); --cover-win31: url(/images/covers/win31/pynq-kvm.jpg)" aria-hidden="true"></div>
 <p>My home server lives under a desk with no monitor and no keyboard. That's fine until it won't boot. The night before this project, its system disk died. Fixing it meant dragging over a monitor and a keyboard and booting it from a USB stick, on the floor.</p>
 <p>A KVM fixes that: it captures the screen and fakes a keyboard and mouse, so you can work the console from another computer, BIOS included. You can buy one, or build a PiKVM. But I already had the parts in a drawer: a <strong>PYNQ-Z2</strong>, an FPGA board with an HDMI <em>input</em>, and a <strong>Pi Zero 2 W</strong>. The same day I'd 3D-printed cases for both, so they needed a job.</p>
 <p><img src="/images/blog/pynq-kvm/kvm-path.svg" alt="The KVM: the server's HDMI goes into the PYNQ-Z2, where the FPGA writes frames into RAM, the two CPU cores encode them as JPEG, and a small web server streams them to the browser. Keys and clicks from the browser go back to the PYNQ, over Wi-Fi to a Pi Zero 2 W, which acts as a USB keyboard and mouse on one cable into the server."></p>

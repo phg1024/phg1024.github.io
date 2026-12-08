@@ -100,11 +100,11 @@
  <meta property="og:title" content="Teaching an Old Ender 3 New Speeds | Peihong Guo">
  <meta property="og:description" content="My Ender 3 V2 took almost three hours for a part the new printer makes in eighty minutes. One evening I moved it from its stock firmware to Klipper: a…">
  <meta property="og:url" content="https://phg1024.github.io/blog/programming/ender-klipper/">
- <meta property="og:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta property="og:image" content="https://phg1024.github.io/images/covers/ender-klipper.jpg">
  <meta name="twitter:card" content="summary_large_image">
  <meta name="twitter:title" content="Teaching an Old Ender 3 New Speeds | Peihong Guo">
  <meta name="twitter:description" content="My Ender 3 V2 took almost three hours for a part the new printer makes in eighty minutes. One evening I moved it from its stock firmware to Klipper: a…">
- <meta name="twitter:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta name="twitter:image" content="https://phg1024.github.io/images/covers/ender-klipper.jpg">
  <meta property="article:published_time" content="2026-11-12T00:00:00.000Z">
  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
  <link rel="stylesheet" href="/styles/proto.css">
@@ -146,7 +146,7 @@
      <label class="theme-toggle" for="theme-toggle">
        <span class="theme-toggle__label">Theme</span>
        <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
-     <option value="minimalist">Minimalist</option>
+     <option value="minimalist">Ink</option>
      <option value="cyberpunk">Cyberpunk</option>
      <option value="matrix">Matrix</option>
      <option value="industrial">Industrial</option>
@@ -190,7 +190,7 @@
             }
          }
       </style>
-      <div class="blog-content__inner"><h1>Teaching an Old Ender 3 New Speeds</h1><p class="blog-post__date">Nov 12, 2026</p>
+      <div class="blog-content__inner"><h1>Teaching an Old Ender 3 New Speeds</h1><p class="blog-post__date">Nov 12, 2026</p><div class="post-cover cover-art" style="--cover: url(/images/covers/ender-klipper.jpg); --cover-cyberpunk: url(/images/covers/cyberpunk/ender-klipper.jpg); --cover-matrix: url(/images/covers/matrix/ender-klipper.jpg); --cover-industrial: url(/images/covers/industrial/ender-klipper.jpg); --cover-win31: url(/images/covers/win31/ender-klipper.jpg)" aria-hidden="true"></div>
 <p>My first 3D printer is an Ender 3 V2. Since a Bambu P2S arrived, the Ender has been the slow second printer: it makes the parts the P2S doesn't have time for, at about half the speed. A month ago I looked at moving it to <a href="https://www.klipper3d.org/">Klipper</a>, decided to sort out its leveling and extrusion first, then bought the P2S and forgot about it. This week I finally did it, in one evening, with a Claude Code session writing the scripts and configuration and me doing everything that needed sudo or hands.</p>
 <h2>Why it was slow</h2>
 <p>The Ender ran Creality's stock Marlin firmware, and the slicer profile was just as cautious: 500 mm/s² acceleration and outer walls at 25 mm/s. Most of a print is short moves, and at that acceleration the print head never gets near its top speed.</p>

@@ -100,11 +100,11 @@
  <meta property="og:title" content="The FPGA Finally Earns Its Keep | Peihong Guo">
  <meta property="og:description" content="My home-built KVM ran at 15 fps because two small ARM cores were encoding JPEG in software. So I wrote a JPEG encoder in C++ for the FPGA sitting right…">
  <meta property="og:url" content="https://phg1024.github.io/blog/programming/pynq-kvm-fpga/">
- <meta property="og:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta property="og:image" content="https://phg1024.github.io/images/covers/pynq-kvm-fpga.jpg">
  <meta name="twitter:card" content="summary_large_image">
  <meta name="twitter:title" content="The FPGA Finally Earns Its Keep | Peihong Guo">
  <meta name="twitter:description" content="My home-built KVM ran at 15 fps because two small ARM cores were encoding JPEG in software. So I wrote a JPEG encoder in C++ for the FPGA sitting right…">
- <meta name="twitter:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta name="twitter:image" content="https://phg1024.github.io/images/covers/pynq-kvm-fpga.jpg">
  <meta property="article:published_time" content="2026-11-03T00:00:00.000Z">
  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
  <link rel="stylesheet" href="/styles/proto.css">
@@ -146,7 +146,7 @@
      <label class="theme-toggle" for="theme-toggle">
        <span class="theme-toggle__label">Theme</span>
        <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
-     <option value="minimalist">Minimalist</option>
+     <option value="minimalist">Ink</option>
      <option value="cyberpunk">Cyberpunk</option>
      <option value="matrix">Matrix</option>
      <option value="industrial">Industrial</option>
@@ -190,7 +190,7 @@
             }
          }
       </style>
-      <div class="blog-content__inner"><h1>The FPGA Finally Earns Its Keep</h1><p class="blog-post__date">Nov 3, 2026</p>
+      <div class="blog-content__inner"><h1>The FPGA Finally Earns Its Keep</h1><p class="blog-post__date">Nov 3, 2026</p><div class="post-cover cover-art" style="--cover: url(/images/covers/pynq-kvm-fpga.jpg); --cover-cyberpunk: url(/images/covers/cyberpunk/pynq-kvm-fpga.jpg); --cover-matrix: url(/images/covers/matrix/pynq-kvm-fpga.jpg); --cover-industrial: url(/images/covers/industrial/pynq-kvm-fpga.jpg); --cover-win31: url(/images/covers/win31/pynq-kvm-fpga.jpg)" aria-hidden="true"></div>
 <p><a href="/blog/programming/pynq-kvm/">The first version of my KVM</a> worked, but it ended on an awkward note. It ran on a PYNQ-Z2, a board with an FPGA and two 650 MHz ARM cores, and the FPGA did almost nothing. It copied each HDMI frame into memory; the CPU then spent 80 ms per 720p frame encoding JPEG, and that capped the picture at 15 frames a second. At 1080p, software managed about 5.</p>
 <p>There was a cheaper fix: an HDMI-to-camera bridge on a Raspberry Pi, running PiKVM, would do 1080p at 30 for $20–30. But I had the FPGA right there, so I asked the obvious question: would JPEG be faster in the fabric? The estimate was &quot;much faster, and a few days of work&quot;. It took one evening. The target was 1080p. As with the first post, Claude did most of the legwork: it wrote the encoder, ran the builds and tested it on the board. I typed the passwords.</p>
 <h2>Why the FPGA can do it</h2>

@@ -100,11 +100,11 @@
  <meta property="og:title" content="A Local-Only Garage Door Opener for Apple Home | Peihong Guo">
  <meta property="og:description" content="Two ESP8266 boards, one Homebridge accessory plugin and no vendor cloud: how the pieces fit together, and how many of the design decisions were forced by…">
  <meta property="og:url" content="https://phg1024.github.io/blog/programming/home-automation/">
- <meta property="og:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta property="og:image" content="https://phg1024.github.io/images/covers/home-automation.jpg">
  <meta name="twitter:card" content="summary_large_image">
  <meta name="twitter:title" content="A Local-Only Garage Door Opener for Apple Home | Peihong Guo">
  <meta name="twitter:description" content="Two ESP8266 boards, one Homebridge accessory plugin and no vendor cloud: how the pieces fit together, and how many of the design decisions were forced by…">
- <meta name="twitter:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta name="twitter:image" content="https://phg1024.github.io/images/covers/home-automation.jpg">
  <meta property="article:published_time" content="2026-10-18T00:00:00.000Z">
  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
  <link rel="stylesheet" href="/styles/proto.css">
@@ -146,7 +146,7 @@
      <label class="theme-toggle" for="theme-toggle">
        <span class="theme-toggle__label">Theme</span>
        <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
-     <option value="minimalist">Minimalist</option>
+     <option value="minimalist">Ink</option>
      <option value="cyberpunk">Cyberpunk</option>
      <option value="matrix">Matrix</option>
      <option value="industrial">Industrial</option>
@@ -190,7 +190,7 @@
             }
          }
       </style>
-      <div class="blog-content__inner"><h1>A Local-Only Garage Door Opener for Apple Home</h1><p class="blog-post__date">Oct 18, 2026</p>
+      <div class="blog-content__inner"><h1>A Local-Only Garage Door Opener for Apple Home</h1><p class="blog-post__date">Oct 18, 2026</p><div class="post-cover cover-art" style="--cover: url(/images/covers/home-automation.jpg); --cover-cyberpunk: url(/images/covers/cyberpunk/home-automation.jpg); --cover-matrix: url(/images/covers/matrix/home-automation.jpg); --cover-industrial: url(/images/covers/industrial/home-automation.jpg); --cover-win31: url(/images/covers/win31/home-automation.jpg)" aria-hidden="true"></div>
 <p>My garage door opener was the one door in the house I couldn't close from my phone without installing a vendor's app, making a vendor's account, and letting a vendor's cloud poll my opener's status every few seconds. That's a strange dependency for a device whose entire interface is two screw terminals.</p>
 <p>So I built the missing piece myself: two ESP8266 boards and a Homebridge accessory plugin, all of it local. Neither board ever opens a connection to anything — they join the WLAN, answer HTTP on port 80, reply to mDNS, and stop there. No vendor account, no cloud polling the opener, no broker to keep alive. Inside the house the whole path is on the LAN; the only way anything leaves it is Apple's own encrypted relay when you operate the door from outside the house. The interesting part isn't that it works — it's how few parts the honest version needs, and how much of the design is forced by an interface with exactly one input.</p>
 <p><img src="/images/blog/home-automation/architecture.svg" alt="System overview: Apple Home over HomeKit to a Homebridge accessory plugin, which sends HTTP commands to an ESP8266 relay board and polls an ESP8266 reed-switch board for state."></p>
