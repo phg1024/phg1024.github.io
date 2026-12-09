@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link rel="expect" href="#scripts-ready" blocking="render">
+ <style>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+ </style>
+ <script>
+  // The transition is for the hop into or out of the gallery, where the panel changes size
+  // (792px to 1148px wide); between two ordinary pages it is skipped, here on the way out.
+  // Only start a transition towards a page that will accept it. The standalone demos under
+  // /projects/<demo>/ and the redirect shims have no opt-in, and Chrome then rejects the
+  // transition inside the destination page, where nothing can catch it. Skip it here, on the
+  // way out, unless the destination is one of the pages built from this layout (the list is
+  // generated at build time). Any other cancellation (a navigation interrupting a running
+  // transition) rejects promises nobody awaits; mark those handled on both sides.
+  (function () {
+    var animated = ["/test/2013/12/04/Migrating.html","/image/processing/2014/01/04/ImageProcJS1.html","/image/processing/2014/01/05/ImageProcJS2.html","/image/processing/2014/02/24/ImageProcJS3.html","/image/processing/2014/02/26/ImageProcJS4.html","/boost/2015/11/05/BoostGraph.html","/bread/basic-bread/","/blog/ai/dreamfusion/","/bread/potato-bread/","/bread/banana-bread/","/bread/toast-bread/","/bread/rye-bread/","/bread/banana-bun/","/blog/programming/async/","/blog/ai/3d_gaussian_splitting/","/blog/ai/facial-keypoint-diffusion/","/programming/2026/04/22/site-redesign.html","/blog/programming/aos-agent-os/","/blog/programming/raytracer-refactor/","/blog/programming/raytracer-caustics/","/blog/ai/jarvis-architecture/","/blog/ai/qwen-intel-arc-vllm/","/blog/programming/home-automation/","/blog/ai/wukong-and-friends/","/blog/ai/qwen38-27b-arc-b70/","/blog/ai/strata-b70-page-reclaim/","/blog/ai/wukong-and-friends-update/","/blog/ai/quota-float/","/blog/programming/print-color-proxy/","/blog/programming/pynq-kvm/","/blog/programming/pynq-kvm-fpga/","/blog/ai/mywisper/","/blog/ai/mywisper-correction/","/blog/programming/ender-klipper/","/blog/ai/cadabra/","/blog/ai/cadabra-jarvis/","/blog/ai/agent-keypad/","/blog/ai/agent-keypad-case/","/blog/ai/agent-keypad-plugged-in/","/blog/ai/cadabra-windows/","/blog/ai/cadabra-airpods/","/blog/programming/bose-airplay/","/blog/ai/aos-metal-rasterizer/","/blog/programming/air-quality/","/about/","/bread/","/gallery/","/gallery/alaska/","/gallery/california/","/gallery/texas/","/gallery/uk/","/","/privacy/","/projects/","/tag/ai/","/tag/graphics/","/tag/doodling/","/tag/home-lab/","/tag/local-inference/","/tag/hardware/","/tag/web/","/tag/agents/","/tag/image-processing/","/tag/rendering/","/tag/ml-research/","/tag/wukong-and-friends/","/writing/","/"];
+    function handled(event) {
+      var vt = event.viewTransition;
+      if (!vt) return;
+      [vt.ready, vt.updateCallbackDone, vt.finished].forEach(function (p) {
+        if (p && p.catch) p.catch(function () {});
+      });
+    }
+    window.addEventListener('pageswap', function (event) {
+      handled(event);
+      if (!event.viewTransition) return;
+      var entry = event.activation && event.activation.entry;
+      var to = entry && entry.url ? new URL(entry.url) : null;
+      var path = to && to.origin === location.origin ? to.pathname.replace(/index\.html$/, '') : null;
+      var gallery = function (p) { return p.indexOf('/gallery/') === 0; };
+      if (!path || animated.indexOf(path) < 0 || gallery(path) === gallery(location.pathname)) {
+        event.viewTransition.skipTransition();
+      }
+    });
+    window.addEventListener('pagereveal', handled);
+
+    // One container that resizes (proto-extra.css). On both sides of the hop, give the panel's
+    // on-screen children their own nested groups; on the new page, hand the panel's look to
+    // the transition group, which draws the container while it changes size.
+    var nested = window.CSS && CSS.supports && CSS.supports('view-transition-group: nearest');
+    function panel() {
+      return document.querySelector('.site-main > .content-page, .site-main > .blog-content');
+    }
+    function markVisibleChildren(card) {
+      var marked = [];
+      var h = window.innerHeight;
+      Array.prototype.forEach.call(card.children, function (child) {
+        var r = child.getBoundingClientRect();
+        if (r.height > 0 && r.bottom > 0 && r.top < h) {
+          child.classList.add('vt-card-item');
+          marked.push(child);
+        }
+      });
+      return marked;
+    }
+    function lendPanelLook(card) {
+      var s = getComputedStyle(card);
+      var rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--vt-card-bg-color', s.backgroundColor);
+      rootStyle.setProperty('--vt-card-bg-image', s.backgroundImage);
+      rootStyle.setProperty('--vt-card-border', s.borderTopWidth + ' ' + s.borderTopStyle + ' ' + s.borderTopColor);
+      rootStyle.setProperty('--vt-card-radius', s.borderTopLeftRadius);
+      rootStyle.setProperty('--vt-card-shadow', s.boxShadow);
+      rootStyle.setProperty('--vt-card-backdrop', s.backdropFilter || 'none');
+    }
+    window.addEventListener('pageswap', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (card) markVisibleChildren(card);
+    });
+    window.addEventListener('pagereveal', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (!card) return;
+      var marked = markVisibleChildren(card);
+      lendPanelLook(card);
+      event.viewTransition.finished.finally(function () {
+        marked.forEach(function (el) { el.classList.remove('vt-card-item'); });
+      });
+    });
+  })();
+ </script>
+ <script>
+  (function () {
+     var savedTheme = localStorage.getItem('site-theme') || 'minimalist';
+     document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+ </script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Klee+One:wght@400;600&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+ <title>Who Is Making the Evening Air Worse? | Peihong Guo</title>
+ <meta name="description" content="I opened a $50 five-in-one air monitor from Amazon to see if I could trust it. Inside were two cheap sensors: its CO2 and formaldehyde readings had nothing…">
+ <meta name="google-site-verification" content="3k8_xv-LO6SEP4WByxUQi_u4AAJXbmzHqbrOnKQ-xg4">
+ <link rel="canonical" href="https://phg1024.github.io/blog/programming/air-quality/">
+ <meta property="og:site_name" content="Peihong Guo">
+ <meta property="og:type" content="article">
+ <meta property="og:title" content="Who Is Making the Evening Air Worse? | Peihong Guo">
+ <meta property="og:description" content="I opened a $50 five-in-one air monitor from Amazon to see if I could trust it. Inside were two cheap sensors: its CO2 and formaldehyde readings had nothing…">
+ <meta property="og:url" content="https://phg1024.github.io/blog/programming/air-quality/">
+ <meta property="og:image" content="https://phg1024.github.io/images/covers/air-quality.jpg">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="Who Is Making the Evening Air Worse? | Peihong Guo">
+ <meta name="twitter:description" content="I opened a $50 five-in-one air monitor from Amazon to see if I could trust it. Inside were two cheap sensors: its CO2 and formaldehyde readings had nothing…">
+ <meta name="twitter:image" content="https://phg1024.github.io/images/covers/air-quality.jpg">
+ <meta property="article:published_time" content="2026-12-09T00:00:00.000Z">
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+ <link rel="stylesheet" href="/styles/proto.css">
+ 
+<script async src="/js/ga.js" data-ga-id="G-D20F5RT2LN"></script>
+
+</head><body class="proto">
+<canvas class="theme-backdrop" aria-hidden="true"></canvas>
+<canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
+<a class="skip-to-content" href="#main-content">Skip to content</a>
+<div class="site-shell">
+ <header class="site-header">
+  <div class="site-header__inner">
+   <a class="site-brand" href="/">
+    <span class="site-brand__name">Peihong Guo</span>
+    <span class="site-brand__tag">AI · Graphics · Doodling</span>
+   </a>
+   <nav class="site-nav" aria-label="Primary navigation">
+    <a class="site-nav__link is-active" href="/writing/">Writing</a>
+    <a class="site-nav__link" href="/projects/">Projects</a>
+    <a class="site-nav__link" href="/gallery/">Photos</a>
+    <a class="site-nav__link" href="/about/">About</a>
+   </nav><ul class="proto-rail__tags" aria-label="Browse by area">
+    <li><a class="proto-rail__tag" href="/tag/ai/">AI <span class="proto-rail__count">21</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/graphics/">Graphics <span class="proto-rail__count">6</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/doodling/">Doodling <span class="proto-rail__count">11</span></a></li>
+   </ul>
+   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic">
+    <li><a class="proto-rail__tag" href="/tag/home-lab/">Home lab <span class="proto-rail__count">13</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/local-inference/">Local inference <span class="proto-rail__count">11</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/hardware/">Hardware <span class="proto-rail__count">9</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/web/">Web <span class="proto-rail__count">9</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/agents/">Agents <span class="proto-rail__count">8</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/image-processing/">Image processing <span class="proto-rail__count">5</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/rendering/">Rendering <span class="proto-rail__count">4</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/ml-research/">ML research <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/">Wukong &amp; Friends <span class="proto-rail__count">2</span></a></li>
+   </ul><div class="proto-rail__theme">
+     <label class="theme-toggle" for="theme-toggle">
+       <span class="theme-toggle__label">Theme</span>
+       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
+     <option value="minimalist">Ink</option>
+     <option value="cyberpunk">Cyberpunk</option>
+     <option value="matrix">Matrix</option>
+     <option value="industrial">Industrial</option>
+     <option value="win31">Windows 3.1</option>
+     </select>
+     </label>
+   </div>
+  </div>
+ </header>
+
+ <main class="site-main" id="main-content" role="main">
+  
+<div class="blog-content">
+      <style>
+         .comparison-container {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+         }
+         .comparison-item {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+         }
+         .comparison-image {
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+         }
+         .comparison-label {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+         }
+         @media (max-width: 767px) {
+            .comparison-container {
+               flex-direction: column;
+            }
+         }
+      </style>
+      <div class="blog-content__inner"><h1>Who Is Making the Evening Air Worse?</h1><p class="blog-post__date">Dec 9, 2026</p><div class="post-cover cover-art" style="--cover: url(/images/covers/air-quality.jpg); --cover-cyberpunk: url(/images/covers/cyberpunk/air-quality.jpg); --cover-matrix: url(/images/covers/matrix/air-quality.jpg); --cover-industrial: url(/images/covers/industrial/air-quality.jpg); --cover-win31: url(/images/covers/win31/air-quality.jpg)" aria-hidden="true"></div>
+<p>The Dyson purifier in our 3D-printer room has a small air-quality graph, and most evenings its VOC line climbed. VOCs are the gases that come off solvents, hot plastic and cooking. That room has a printer melting plastic for hours, and the kitchen is not far away. Every evening I wondered which one it was, and the Dyson couldn't tell me: it only knows the air in its own room.</p>
+<h2>The $50 monitor</h2>
+<p>So first I bought a second opinion: a five-in-one air-quality monitor from Amazon, about $50. Its label says only &quot;Air Quality Monitor, Model AK3&quot;; the same model is sold under several brands. Its screen shows CO2, TVOC (total VOCs), formaldehyde, temperature and humidity. Before trusting any of it, I opened it up.</p>
+<p><img src="/images/blog/air-quality/ak3-board.jpg" alt="The AK3's circuit board: two large display-driver chips, a small microcontroller, a buzzer and capacitors, a round metal-mesh gas sensor on the left, a blue DHT11 temperature and humidity sensor at the bottom right, and a USB-C board wired in at the top right."></p>
+<p><em>The AK3's board. The only two sensors are the round mesh can on the left and the blue block at the bottom right.</em></p>
+<p>There are two sensors on that board. The round can with the mesh top is a metal-oxide gas sensor, by its shape from the same family as the hobby MQ sensors: its resistance drops when it meets almost any gas, alcohol, cooking fumes or breath, and it can't tell which. The blue block is a DHT11, the cheapest common temperature and humidity part, good to about 2 °C and 5%. Together they cost well under two dollars.</p>
+<p>What isn't there matters more. A CO2 reading needs an infrared (NDIR) sensor, a box much bigger than anything on this board, and formaldehyde needs its own electrochemical cell. Neither is here. So the CO2, TVOC and formaldehyde numbers can only be the one gas sensor's signal, scaled three ways. They would rise and fall together, whatever was actually in the air. I identified the parts by their shapes, not their markings, so I can't name the exact chips. But no part on that board can measure CO2.</p>
+<p>The $50 isn't what bothers me. A cheap monitor that measured one thing honestly would have been fine. This one shows five numbers, each with a proper unit, and has nothing behind three of them but a guess dressed up as a measurement. Nobody who bought it could tell, because they'd have to open the case to find out. It wasn't measuring the air. It was putting on a show of measuring it.</p>
+<p>So I built my own, around a sensor that measures what it says, and put one where each suspect could be caught.</p>
+<h2>Two boxes</h2>
+<p>Each unit is a Sensirion SEN65, a real particle sensor, and a thumb-sized Wi-Fi board, a Seeed XIAO ESP32-C5, in a 3D-printed box about 6.7 by 4.8 by 3.8 cm. The SEN65 does most of the work in one module: a fan draws air past a laser to count particles (PM1, PM2.5, PM4 and PM10), and next to it are sensors for humidity, temperature, VOC and NOx. The board reads it once a second over four wires and serves the numbers on a small web page, which the home server's Prometheus collects every 15 seconds and Grafana draws. By list prices, the parts come to roughly $35 to $45 a unit, most of it the SEN65.</p>
+<p>Unit 2 sits on the open main floor, the same one as the kitchen. Unit 1 is one floor down. Unit 2 also has a 0.96-inch screen on its back, showing PM2.5 in big digits.</p>
+<p><img src="/images/blog/air-quality/box-front.jpg" alt="The second version of the box, rendered: a small pale pink box with a slotted vent on top and three openings in the front wall, a square one, a small round one and a large round grille."></p>
+<p><em>The box, rendered from its CAD model; I printed them in white and light purple. The three openings in the front line up with the sensor's two inlets and its outlet.</em></p>
+<p>The box took more thought than the electronics. Sensirion's guide says the sensor's openings must face sideways, never up or down, or dust settles in them, so the sensor lies on its side against the front wall, with a foam gasket that keeps its two inlets and its outlet apart, so it doesn't breathe its own exhaust. And the Wi-Fi board runs warm, about half a watt, so it doesn't share a floor with the sensor: it lives in an upper bay behind a double wall with an air gap, where its heat rises away from the thermometer. A flatter one-floor box would have read a degree or two too warm.</p>
+<p><img src="/images/blog/air-quality/two-floors.jpg" alt="A cut through the first version of the box, white, showing two floors: the grey sensor fills the lower bay, and the upper bay above a double partition holds the Wi-Fi board, with a red wire running down."></p>
+<p><em>Two floors: the sensor below, the warm Wi-Fi board above, with an air gap between them.</em></p>
+<p>Everything slides in from the back, and the lid presses the sensor onto its gasket. The whole box is Python, written in build123d, so a change is a few numbers and a fresh print.</p>
+<p><img src="/images/blog/air-quality/exploded.jpg" alt="The second version exploded: the grey sensor module with its fan sliding out of the lower bay, a small green board in the upper bay, and the back lid pulled away with a rectangular window for the screen."></p>
+<p><em>The parts. The lid with the screen window faces the room; the vents face the wall.</em></p>
+<h2>Getting them to talk</h2>
+<p>None of it worked the first time, and most of the problems looked like something else.</p>
+<p><strong>The chip wasn't the chip.</strong> Every note and wiring diagram was for a XIAO ESP32-C3. The first flash said ESP32-C5: same footprint, different pin numbers, and a board 0.2 mm thicker, which matters when a printed slot is cut to fit it.</p>
+<p><strong>The sensor didn't answer, and its two data lines pulled each other low.</strong> The power wire didn't actually reach the board's 3.3 V pin. With the sensor unpowered, the two pull-up resistors simply joined the data and clock lines together. One re-solder fixed it, and a second one fixed it again after I moved the board.</p>
+<p><strong>Then the sensor restarted itself every 30 seconds.</strong> The PM reading dropped to zero and climbed back, over and over, which looks exactly like a loose wire. It was the firmware. The main loop read the clock <em>before</em> asking the sensor for data, so a fresh reading carried a timestamp later than &quot;now&quot;. The subtraction was unsigned, so &quot;a moment ago&quot; wrapped around to an enormous number, and the watchdog, which restarts the sensor after 30 silent seconds, did its job. The fix was reading the clock again after the poll.</p>
+<p><strong>Unit 2 had its data and clock lines swapped</strong>, which a scan with the pins swapped in software found in a minute. It then saw the Wi-Fi network but never joined it, until I attached its antenna.</p>
+<p>The box had its own bug. On the first print, plugging in the USB cable pushed the little board right out of its bay: the guide wall at the far end was only as tall as the board, so the board tipped over it. Four revisions in one day later, the wall goes floor to ceiling, a lip holds the board's front edge, and a printed spring tongue snaps behind the USB socket. The first test print of that snap wouldn't take the board at all, because the real socket is a bit wider than its drawing. From then on, every dimension came from calipers, not datasheets.</p>
+<p>Since those first days, both units have run around the clock with no read errors.</p>
+<h2>The answer</h2>
+<p>Most of the time our air is very clean: PM2.5 around 1 µg/m³, where the US EPA's 24-hour limit is 35. In a week it went above 12 only three times, and all three were around dinner.</p>
+<p>December 7 was the big one:</p>
+<p><img src="/images/blog/air-quality/dinner-2026-12-07.png" alt="Two charts from 17:15 to 19:15 on December 7. Top, PM2.5: sensor 2 jumps from 1 to about 380 µg/m³ at 17:37 and decays within ten minutes, with smaller bursts at 18:00 (about 140), 18:40 (about 90) and 18:47; sensor 1 rises only to 16, a few minutes after the first spike. Bottom, the VOC index: sensor 2 reaches about 486 at 18:06 and over 300 at 18:51; sensor 1 rises later and more slowly, to about 270."></p>
+<p><em>Dinner on December 7. Sensor 2 is on the kitchen floor; sensor 1 is one floor down.</em></p>
+<p>At 17:37 the kitchen-floor sensor went from 1 to 380 µg/m³ in about a minute. In the same minutes its humidity rose from 32 to 36% (steam) and its NOx from 1 to 7 (the gas burner). The plume then thinned smoothly, to a third in two and a half minutes and below 35 within ten. Four minutes after the spike, the sensor downstairs saw the same plume arrive, diluted to 16. More bursts followed as dinner went on, and the VOC index on the kitchen floor reached 486, out of a maximum of 500.</p>
+<p>The number looked too big to be true at first. But the sensor was healthy, with no read errors and no restarts. Two separate units saw the plume, the second one later and weaker, as air would carry it. And the curve has the shape physics gives it: a sharp rise and a smooth decay. The one caveat is in what counts as a particle. An optical sensor counts droplets of steam and oil mist along with smoke, so a pan of something hot and wet scores high.</p>
+<p>The VOC numbers need one more caveat. The SEN65's VOC sensor is a metal-oxide one too, like the AK3's, but it doesn't pretend otherwise: it reports an index, not a concentration. 100 means &quot;this sensor's own average over the past 24 hours&quot;, so 486 means &quot;far worse than this room usually is&quot;, not a level you can compare with another sensor. But that's what the Dyson was showing too. And the evening rise, from about six to ten, shows up every evening on the kitchen floor, first and largest, together with the steam and the burner. That's dinner.</p>
+<h2>Where it stands</h2>
+<p>Both units have been running since December 1 and 2. Unit 2 reads about 3.5 °C warmer than unit 1: they sit in different spots, and the firmware doesn't correct for the board's own heat, so I treat their temperatures as relative.</p>
+<p>Not done yet: alerts, and the printer half of the question. Dinner explains the evenings, but I haven't yet put a sensor beside the printer during a long print to see what it adds on its own. A third box version with a 2-inch colour screen is designed and waiting.</p>
+<p>What I take from it so far: one sensor can tell you the air got worse, but not where it came from. The Dyson saw every one of these evenings. It took a second sensor, one floor away, and the four minutes between them, to see that the plume started at the stove.</p>
+
+      <footer class="post-meta">
+        <p class="post-box post-meta__tags">Filed under <a href="/tag/doodling/">Doodling</a> · <a href="/tag/home-lab/">Home lab</a> · <a href="/tag/hardware/">Hardware</a></p>
+        <div class="post-box post-meta__related">
+          <p class="post-meta__label">Related</p>
+          <ul class="post-related">
+            <li><a href="/blog/programming/bose-airplay/">A Speaker That Won&#39;t Listen While You Hold Its Music</a><span class="post-related__when">Dec 6, 2026</span></li>
+            <li><a href="/blog/programming/ender-klipper/">Teaching an Old Ender 3 New Speeds</a><span class="post-related__when">Nov 12, 2026</span></li>
+            <li><a href="/blog/programming/pynq-kvm-fpga/">The FPGA Finally Earns Its Keep</a><span class="post-related__when">Nov 3, 2026</span></li>
+          </ul>
+        </div>
+        <nav class="post-box post-pager post-meta__chrono" aria-label="Older and newer posts"><a class="post-pager__prev" href="/blog/ai/aos-metal-rasterizer/"><span class="post-pager__label">← Older</span>AOS Update: Four Agents Take the Bunny to the GPU</a>
+        </nav>
+      </footer></div>
+</div>
+
+<div id="disqus_thread"></div>
+<script>
+     var disqus_config = function () {
+        this.page.identifier = "/blog/programming/air-quality/";
+      };
+
+      (function () {
+        var d = document, s = d.createElement('script');
+        s.src = 'https://pgh1024.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+         (d.head || d.body).appendChild(s);
+      })();
+</script>
+<noscript>
+    Please enable JavaScript to view the
+     <a href="https://disqus.com/?ref_noscript" rel="nofollow">
+        comments powered by Disqus.
+     </a>
+</noscript>
+
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+         },
+        svg: {
+            fontCache: 'global'
+         }
+     };
+</script>
+
+ </main>
+
+ <footer class="site-footer">
+  <div class="site-footer__inner">
+   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2026</span> Peihong Guo</p>
+   <nav class="site-footer__links" aria-label="Footer navigation">
+    <a class="site-footer__link" href="mailto:admin@phg1024.net">admin@phg1024.net</a>
+    <a class="site-footer__link" href="/privacy/">Privacy</a>
+   </nav>
+  </div>
+ </footer>
+</div>
+
+
+<script src="/js/main.js"></script>
+<span id="scripts-ready" hidden></span>
+
+</body>
+</html>
