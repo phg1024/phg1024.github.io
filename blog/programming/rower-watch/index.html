@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link rel="expect" href="#scripts-ready" blocking="render">
+ <style>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+ </style>
+ <script>
+  // The transition is for the hop into or out of the gallery, where the panel changes size
+  // (792px to 1148px wide); between two ordinary pages it is skipped, here on the way out.
+  // Only start a transition towards a page that will accept it. The standalone demos under
+  // /projects/<demo>/ and the redirect shims have no opt-in, and Chrome then rejects the
+  // transition inside the destination page, where nothing can catch it. Skip it here, on the
+  // way out, unless the destination is one of the pages built from this layout (the list is
+  // generated at build time). Any other cancellation (a navigation interrupting a running
+  // transition) rejects promises nobody awaits; mark those handled on both sides.
+  (function () {
+    var animated = ["/test/2013/12/04/Migrating.html","/image/processing/2014/01/04/ImageProcJS1.html","/image/processing/2014/01/05/ImageProcJS2.html","/image/processing/2014/02/24/ImageProcJS3.html","/image/processing/2014/02/26/ImageProcJS4.html","/boost/2015/11/05/BoostGraph.html","/bread/basic-bread/","/blog/ai/dreamfusion/","/bread/potato-bread/","/bread/banana-bread/","/bread/toast-bread/","/bread/rye-bread/","/bread/banana-bun/","/blog/programming/async/","/blog/ai/3d_gaussian_splitting/","/blog/ai/facial-keypoint-diffusion/","/programming/2026/04/22/site-redesign.html","/blog/programming/aos-agent-os/","/blog/programming/raytracer-refactor/","/blog/programming/raytracer-caustics/","/blog/ai/jarvis-architecture/","/blog/ai/qwen-intel-arc-vllm/","/blog/programming/home-automation/","/blog/ai/wukong-and-friends/","/blog/ai/qwen38-27b-arc-b70/","/blog/ai/strata-b70-page-reclaim/","/blog/ai/wukong-and-friends-update/","/blog/ai/quota-float/","/blog/programming/print-color-proxy/","/blog/programming/pynq-kvm/","/blog/programming/pynq-kvm-fpga/","/blog/ai/mywisper/","/blog/ai/mywisper-correction/","/blog/programming/ender-klipper/","/blog/ai/cadabra/","/blog/ai/cadabra-jarvis/","/blog/ai/agent-keypad/","/blog/ai/agent-keypad-case/","/blog/ai/agent-keypad-plugged-in/","/blog/ai/cadabra-windows/","/blog/ai/cadabra-airpods/","/blog/programming/bose-airplay/","/blog/programming/rower-watch/","/blog/ai/aos-metal-rasterizer/","/blog/programming/air-quality/","/about/","/bread/","/gallery/","/gallery/alaska/","/gallery/california/","/gallery/texas/","/gallery/uk/","/","/privacy/","/projects/","/tag/ai/","/tag/graphics/","/tag/doodling/","/tag/home-lab/","/tag/local-inference/","/tag/hardware/","/tag/web/","/tag/agents/","/tag/image-processing/","/tag/rendering/","/tag/ml-research/","/tag/wukong-and-friends/","/writing/","/"];
+    function handled(event) {
+      var vt = event.viewTransition;
+      if (!vt) return;
+      [vt.ready, vt.updateCallbackDone, vt.finished].forEach(function (p) {
+        if (p && p.catch) p.catch(function () {});
+      });
+    }
+    window.addEventListener('pageswap', function (event) {
+      handled(event);
+      if (!event.viewTransition) return;
+      var entry = event.activation && event.activation.entry;
+      var to = entry && entry.url ? new URL(entry.url) : null;
+      var path = to && to.origin === location.origin ? to.pathname.replace(/index\.html$/, '') : null;
+      var gallery = function (p) { return p.indexOf('/gallery/') === 0; };
+      if (!path || animated.indexOf(path) < 0 || gallery(path) === gallery(location.pathname)) {
+        event.viewTransition.skipTransition();
+      }
+    });
+    window.addEventListener('pagereveal', handled);
+
+    // One container that resizes (proto-extra.css). On both sides of the hop, give the panel's
+    // on-screen children their own nested groups; on the new page, hand the panel's look to
+    // the transition group, which draws the container while it changes size.
+    var nested = window.CSS && CSS.supports && CSS.supports('view-transition-group: nearest');
+    function panel() {
+      return document.querySelector('.site-main > .content-page, .site-main > .blog-content');
+    }
+    function markVisibleChildren(card) {
+      var marked = [];
+      var h = window.innerHeight;
+      Array.prototype.forEach.call(card.children, function (child) {
+        var r = child.getBoundingClientRect();
+        if (r.height > 0 && r.bottom > 0 && r.top < h) {
+          child.classList.add('vt-card-item');
+          marked.push(child);
+        }
+      });
+      return marked;
+    }
+    function lendPanelLook(card) {
+      var s = getComputedStyle(card);
+      var rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--vt-card-bg-color', s.backgroundColor);
+      rootStyle.setProperty('--vt-card-bg-image', s.backgroundImage);
+      rootStyle.setProperty('--vt-card-border', s.borderTopWidth + ' ' + s.borderTopStyle + ' ' + s.borderTopColor);
+      rootStyle.setProperty('--vt-card-radius', s.borderTopLeftRadius);
+      rootStyle.setProperty('--vt-card-shadow', s.boxShadow);
+      rootStyle.setProperty('--vt-card-backdrop', s.backdropFilter || 'none');
+    }
+    window.addEventListener('pageswap', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (card) markVisibleChildren(card);
+    });
+    window.addEventListener('pagereveal', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (!card) return;
+      var marked = markVisibleChildren(card);
+      lendPanelLook(card);
+      event.viewTransition.finished.finally(function () {
+        marked.forEach(function (el) { el.classList.remove('vt-card-item'); });
+      });
+    });
+  })();
+ </script>
+ <script>
+  (function () {
+     var savedTheme = localStorage.getItem('site-theme') || 'minimalist';
+     document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+ </script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Klee+One:wght@400;600&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+ <title>My Rowing Machine Makes Up Its Watts | Peihong Guo</title>
+ <meta name="description" content="I taught my old Apple Watch bike app to read our water rower over Bluetooth, and logged every second of every row. The data showed the console&#39;s power…">
+ <meta name="google-site-verification" content="3k8_xv-LO6SEP4WByxUQi_u4AAJXbmzHqbrOnKQ-xg4">
+ <link rel="canonical" href="https://phg1024.github.io/blog/programming/rower-watch/">
+ <meta property="og:site_name" content="Peihong Guo">
+ <meta property="og:type" content="article">
+ <meta property="og:title" content="My Rowing Machine Makes Up Its Watts | Peihong Guo">
+ <meta property="og:description" content="I taught my old Apple Watch bike app to read our water rower over Bluetooth, and logged every second of every row. The data showed the console&#39;s power…">
+ <meta property="og:url" content="https://phg1024.github.io/blog/programming/rower-watch/">
+ <meta property="og:image" content="https://phg1024.github.io/images/covers/rower-watch.jpg">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="My Rowing Machine Makes Up Its Watts | Peihong Guo">
+ <meta name="twitter:description" content="I taught my old Apple Watch bike app to read our water rower over Bluetooth, and logged every second of every row. The data showed the console&#39;s power…">
+ <meta name="twitter:image" content="https://phg1024.github.io/images/covers/rower-watch.jpg">
+ <meta property="article:published_time" content="2026-12-07T00:00:00.000Z">
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+ <link rel="stylesheet" href="/styles/proto.css">
+ 
+<script async src="/js/ga.js" data-ga-id="G-D20F5RT2LN"></script>
+
+</head><body class="proto">
+<canvas class="theme-backdrop" aria-hidden="true"></canvas>
+<canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
+<a class="skip-to-content" href="#main-content">Skip to content</a>
+<div class="site-shell">
+ <header class="site-header">
+  <div class="site-header__inner">
+   <a class="site-brand" href="/">
+    <span class="site-brand__name">Peihong Guo</span>
+    <span class="site-brand__tag">AI · Graphics · Doodling</span>
+   </a>
+   <nav class="site-nav" aria-label="Primary navigation">
+    <a class="site-nav__link is-active" href="/writing/">Writing</a>
+    <a class="site-nav__link" href="/projects/">Projects</a>
+    <a class="site-nav__link" href="/gallery/">Photos</a>
+    <a class="site-nav__link" href="/about/">About</a>
+   </nav><ul class="proto-rail__tags" aria-label="Browse by area">
+    <li><a class="proto-rail__tag" href="/tag/ai/">AI <span class="proto-rail__count">21</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/graphics/">Graphics <span class="proto-rail__count">6</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/doodling/">Doodling <span class="proto-rail__count">12</span></a></li>
+   </ul>
+   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic">
+    <li><a class="proto-rail__tag" href="/tag/home-lab/">Home lab <span class="proto-rail__count">14</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/local-inference/">Local inference <span class="proto-rail__count">11</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/hardware/">Hardware <span class="proto-rail__count">10</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/web/">Web <span class="proto-rail__count">9</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/agents/">Agents <span class="proto-rail__count">8</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/image-processing/">Image processing <span class="proto-rail__count">5</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/rendering/">Rendering <span class="proto-rail__count">4</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/ml-research/">ML research <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/">Wukong &amp; Friends <span class="proto-rail__count">2</span></a></li>
+   </ul><div class="proto-rail__theme">
+     <label class="theme-toggle" for="theme-toggle">
+       <span class="theme-toggle__label">Theme</span>
+       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
+     <option value="minimalist">Ink</option>
+     <option value="cyberpunk">Cyberpunk</option>
+     <option value="matrix">Matrix</option>
+     <option value="industrial">Industrial</option>
+     <option value="win31">Windows 3.1</option>
+     </select>
+     </label>
+   </div>
+  </div>
+ </header>
+
+ <main class="site-main" id="main-content" role="main">
+  
+<div class="blog-content">
+      <style>
+         .comparison-container {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+         }
+         .comparison-item {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+         }
+         .comparison-image {
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+         }
+         .comparison-label {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+         }
+         @media (max-width: 767px) {
+            .comparison-container {
+               flex-direction: column;
+            }
+         }
+      </style>
+      <div class="blog-content__inner"><h1>My Rowing Machine Makes Up Its Watts</h1><p class="blog-post__date">Dec 7, 2026</p><div class="post-cover cover-art" style="--cover: url(/images/covers/rower-watch.jpg); --cover-cyberpunk: url(/images/covers/cyberpunk/rower-watch.jpg); --cover-matrix: url(/images/covers/matrix/rower-watch.jpg); --cover-industrial: url(/images/covers/industrial/rower-watch.jpg); --cover-win31: url(/images/covers/win31/rower-watch.jpg)" aria-hidden="true"></div>
+<p>Our rower is a Sunny SF-RW5713, a water rower: you pull a strap, the strap spins a paddle wheel in a tank of water, and the water pushes back harder the faster you go. Its console shows the usual numbers: time, distance, strokes per minute, 500 m pace and power in watts.</p>
+<p>I took those numbers at face value until I started saving them once a second. Then one of them turned out to be a formula.</p>
+<h2>An old bike app, now for rowing</h2>
+<p>In 2022 I wrote an Apple Watch app for our exercise bike. The bike has a home-made speedometer, a small ESP board on the wheel, and the watch asked it for the speed once a second while it recorded a workout with my heart rate. Then the app sat untouched for four years.</p>
+<p>On December 1st I reworked it in one day with Claude Code, into a single watch app with two modes, bike and rower:</p>
+<ul>
+<li><strong>The rower talks to the watch directly.</strong> Its console speaks FTMS, the standard Bluetooth profile for fitness machines, so the watch connects to it like any sensor and gets a packet with distance, strokes, stroke rate, pace and power. There's no iPhone app; the phone is only the watch's link to the network.</li>
+<li><strong>Each row is one Apple Health workout</strong>, &quot;Indoor Rowing&quot;, with the rowing distance and my heart rate, so it counts for the Activity rings like any other workout. The watch only counts what the console's totals add <em>during</em> the workout, so a few warm-up strokes before Start don't end up in it.</li>
+<li><strong>The home server keeps a copy, every second.</strong> The watch uploads its samples every three seconds to a small Node service with a database, which also serves a dashboard for the screen in front of the machines: live numbers, the history of every workout, and charts.</li>
+</ul>
+<p><img src="/images/blog/rower-watch/dashboard.jpg" alt="The training dashboard, in Chinese: the 12-07 row's numbers on the left (10:51, 958 m, average heart rate 132, 65 kcal from the watch, 3:34 pace, 74 W average and 96 W maximum power, 28.0 strokes per minute, 279 strokes), a video player in the middle, the workout history on the right with this week's rows and the 2022 bike rides, and charts of pace, power, stroke rate and heart rate along the bottom."></p>
+<p><em>The dashboard after a row. The middle is a YouTube player, for something to watch while rowing; it's blank in the screenshot.</em></p>
+<p>A few details only showed up on the real machine. The console takes one Bluetooth connection at a time, so Sunny's own phone app has to be closed first. Its stroke rate comes in half-strokes, so the raw number has to be halved. And the watch had to be unlocked before Xcode could install anything on it, which took a few tries to notice.</p>
+<h2>Two bugs that looked like the machine</h2>
+<p><strong>The dashboard stayed empty.</strong> The watch was recording, the server was running, and nothing arrived. The watch addressed the server by its <code>.local</code> name, and those names don't resolve when the watch is online through the iPhone, which is most of the time. Every upload failed, and nothing said so. It now uses a fixed address, and if two uploads in a row fail, the watch shows an orange &quot;Can't reach server&quot; line.</p>
+<p><strong>The average pace was 34:55 per 500 m.</strong> The live screen and the summary disagreed, partly because one showed current values and the other averages. But the average was also wrong: it divided by the whole workout, rests included. Rowing time only, it was 3:45.</p>
+<h2>The watts are a formula</h2>
+<p>With every second saved, I lined up the console's power against its stroke rate. They fall on one straight line:</p>
+<p><img src="/images/blog/rower-watch/power-vs-rate.svg" alt="Console power against stroke rate for all seven rows: 2,405 one-second samples, every one exactly on the line power = 2 × stroke rate + 18. Most samples sit between 25 and 31 strokes per minute, at 68 to 80 watts."></p>
+<p>Not roughly. Every one of the 2,405 samples with a nonzero stroke rate, across all seven rows, is <strong>exactly twice the stroke rate plus 18 watts</strong>: 26 strokes a minute is 70 W, 30 is 78 W, 39 is 96 W. Pace is the same kind of thing. Each stroke rate always comes with one pace, 214 s per 500 m at 28 strokes a minute, 200 s at 30, as if it came out of a table.</p>
+<p>So the console doesn't measure how hard you pull. A long, hard stroke and a short, lazy one at the same rate give the same watts and the same pace, and the only way to make the numbers go up is to row faster, which is the opposite of what good rowing technique asks for. Sunny's phone app and my watch both get these same numbers over Bluetooth, so neither can do better.</p>
+<p>The one number that isn't a formula is distance. It moves between 2 and 6 metres a stroke, and on the December 7 row it counted 958 m, while the pace readings add up to 1,464 m. So the console does sense something about each pull, most likely how far the strap travels, which is what the two sensors above the strap drum can see. It just doesn't use it for watts or pace.</p>
+<p><img src="/images/blog/rower-watch/drum-sensors.jpg" alt="The strap drum of the rower under its frame, with the console's two sensors mounted on top of the drum."></p>
+<p><em>The strap drum. The console's two sensors sit on top of it, so they see the strap winding and unwinding, not the paddle wheel in the water.</em></p>
+<h2>What the watch knows</h2>
+<p>The watch has the number the console can't fake. Here is the December 7 row, ten minutes at a steady 26 to 30 strokes a minute:</p>
+<p><img src="/images/blog/rower-watch/row-2026-12-07.svg" alt="The December 7 row over time, in two panels sharing the time axis. Top: console power, flat at about 70 to 80 W for the whole row. Bottom: heart rate from the watch, climbing from about 95 to about 145 bpm over the same ten minutes. Both stop for a short pause near the start."></p>
+<p>The console's power is flat, because my stroke rate was. My heart rate climbed from about 95 to about 145 over the same ten minutes. That's the effort, and it only shows up on the watch.</p>
+<p>Calories disagree too. On the longer rows, the console counts 10 to 20% more than the watch: 75 against 65 kcal on December 7. Neither is a measurement, but at least the watch's estimate uses my heart rate.</p>
+<h2>Real watts would need the paddle wheel</h2>
+<p>Measuring real power is possible in principle. The water's drag grows with the square of the paddle wheel's speed, so if you know how fast the wheel turns, you can work out the power from it. How quickly the wheel slows between strokes even tells you the ratio of drag to the wheel's inertia. But not the two separately: a heavier wheel and more drag look exactly the same in the rotation data. So real watts need one outside reference, such as a known weight on the strap, or a load cell in the strap during a row.</p>
+<p>And the sensor would have to watch the paddle wheel itself, through the clear tank or from below it, not the strap drum, which turns backwards on every recovery. That's a project for another month. I looked for anyone who had calibrated a Sunny rower's power and found nothing.</p>
+<h2>Where it stands</h2>
+<p>The app has logged seven rows since December 1st, about ten minutes every other day. The bike mode still works but hasn't had a ride since the rework. The code is in a private repository for now.</p>
+<p>What I take from it: a number on a console is only a claim until you have its raw data. Saving every second for a week was enough to catch this one. For effort, I now trust the watch.</p>
+
+      <footer class="post-meta">
+        <p class="post-box post-meta__tags">Filed under <a href="/tag/doodling/">Doodling</a> · <a href="/tag/home-lab/">Home lab</a> · <a href="/tag/hardware/">Hardware</a></p>
+        <div class="post-box post-meta__related">
+          <p class="post-meta__label">Related</p>
+          <ul class="post-related">
+            <li><a href="/blog/programming/air-quality/">Who Is Making the Evening Air Worse?</a><span class="post-related__when">Dec 9, 2026</span></li>
+            <li><a href="/blog/programming/ender-klipper/">Teaching an Old Ender 3 New Speeds</a><span class="post-related__when">Nov 12, 2026</span></li>
+            <li><a href="/blog/programming/pynq-kvm-fpga/">The FPGA Finally Earns Its Keep</a><span class="post-related__when">Nov 3, 2026</span></li>
+          </ul>
+        </div>
+        <nav class="post-box post-pager post-meta__chrono" aria-label="Older and newer posts"><a class="post-pager__prev" href="/blog/programming/bose-airplay/"><span class="post-pager__label">← Older</span>A Speaker That Won&#39;t Listen While You Hold Its Music</a><a class="post-pager__next" href="/blog/ai/aos-metal-rasterizer/"><span class="post-pager__label">Newer →</span>AOS Update: Four Agents Take the Bunny to the GPU</a>
+        </nav>
+      </footer></div>
+</div>
+
+<div id="disqus_thread"></div>
+<script>
+     var disqus_config = function () {
+        this.page.identifier = "/blog/programming/rower-watch/";
+      };
+
+      (function () {
+        var d = document, s = d.createElement('script');
+        s.src = 'https://pgh1024.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+         (d.head || d.body).appendChild(s);
+      })();
+</script>
+<noscript>
+    Please enable JavaScript to view the
+     <a href="https://disqus.com/?ref_noscript" rel="nofollow">
+        comments powered by Disqus.
+     </a>
+</noscript>
+
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+         },
+        svg: {
+            fontCache: 'global'
+         }
+     };
+</script>
+
+ </main>
+
+ <footer class="site-footer">
+  <div class="site-footer__inner">
+   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2026</span> Peihong Guo</p>
+   <nav class="site-footer__links" aria-label="Footer navigation">
+    <a class="site-footer__link" href="mailto:admin@phg1024.net">admin@phg1024.net</a>
+    <a class="site-footer__link" href="/privacy/">Privacy</a>
+   </nav>
+  </div>
+ </footer>
+</div>
+
+
+<script src="/js/main.js"></script>
+<span id="scripts-ready" hidden></span>
+
+</body>
+</html>
