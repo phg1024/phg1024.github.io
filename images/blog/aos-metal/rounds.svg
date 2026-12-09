@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="900" height="470" fill="#f7f8fb"/>
+  <text x="450" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#1e2433">Frame time, best verified result of each round</text>
+  <text x="450" y="52" text-anchor="middle" font-size="12.5" fill="#5b6478">Stanford bunny at 1920×1080 on an M5 Max, milliseconds on a log scale</text>
+
+  <!-- grid and y axis: 0.1 to 1000 ms, 80 px per decade -->
+  <g stroke="#e3e7ef" stroke-width="1">
+    <line x1="70" y1="80" x2="870" y2="80"/>
+    <line x1="70" y1="160" x2="870" y2="160"/>
+    <line x1="70" y1="240" x2="870" y2="240"/>
+    <line x1="70" y1="320" x2="870" y2="320"/>
+  </g>
+  <line x1="70" y1="400" x2="870" y2="400" stroke="#9aa3b5" stroke-width="1"/>
+  <g font-size="11.5" fill="#5b6478" text-anchor="end">
+    <text x="62" y="84">1000</text>
+    <text x="62" y="164">100</text>
+    <text x="62" y="244">10</text>
+    <text x="62" y="324">1</text>
+    <text x="62" y="404">0.1</text>
+  </g>
+
+  <!-- CPU references -->
+  <line x1="70" y1="209.7" x2="870" y2="209.7" stroke="#8a93a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="866" y="202" text-anchor="end" font-size="11.5" fill="#5b6478">CPU, one thread: 23.9 ms</text>
+  <line x1="70" y1="314.7" x2="870" y2="314.7" stroke="#8a93a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="866" y="307" text-anchor="end" font-size="11.5" fill="#5b6478">CPU, eight threads (an earlier AOS run): 1.16 ms</text>
+
+  <!-- Metal rounds -->
+  <polyline points="100,102.5 205,298.4 310,349.6 415,360.4 520,360.0 625,368.2 730,369.9 835,371.4" fill="none" stroke="#2f6fd6" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="#2f6fd6" stroke="#f7f8fb" stroke-width="2">
+    <circle cx="100" cy="102.5" r="5"/>
+    <circle cx="205" cy="298.4" r="5"/>
+    <circle cx="310" cy="349.6" r="5"/>
+    <circle cx="415" cy="360.4" r="5"/>
+    <circle cx="520" cy="360.0" r="5"/>
+    <circle cx="625" cy="368.2" r="5"/>
+    <circle cx="730" cy="369.9" r="5"/>
+    <circle cx="835" cy="371.4" r="5"/>
+  </g>
+
+  <!-- annotations -->
+  <g font-size="11.5" fill="#1e2433">
+    <text x="114" y="99">523 ms: every pixel tests every triangle</text>
+    <text x="216" y="290">1.86 ms: triangles sorted into tiles</text>
+    <text x="318" y="340">0.43 ms: one command buffer</text>
+    <text x="520" y="384" text-anchor="middle" fill="#a33a36">driver crash, no gain</text>
+    <text x="625" y="353" text-anchor="middle">backface culling</text>
+    <text x="846" y="392" text-anchor="end" font-weight="600">0.228 ms</text>
+  </g>
+
+  <!-- x axis -->
+  <g font-size="11.5" fill="#5b6478" text-anchor="middle">
+    <text x="100" y="420">R1</text>
+    <text x="205" y="420">R2</text>
+    <text x="310" y="420">R3</text>
+    <text x="415" y="420">R4</text>
+    <text x="520" y="420">R5</text>
+    <text x="625" y="420">R6</text>
+    <text x="730" y="420">R7</text>
+    <text x="835" y="420">R8</text>
+  </g>
+  <text x="470" y="450" text-anchor="middle" font-size="11.5" fill="#5b6478">Round. Every point passed the verifier; R5 was slower than R4, so R4 stayed the best until R6.</text>
+</svg>

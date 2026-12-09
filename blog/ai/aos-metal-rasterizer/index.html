@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link rel="expect" href="#scripts-ready" blocking="render">
+ <style>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+ </style>
+ <script>
+  // The transition is for the hop into or out of the gallery, where the panel changes size
+  // (792px to 1148px wide); between two ordinary pages it is skipped, here on the way out.
+  // Only start a transition towards a page that will accept it. The standalone demos under
+  // /projects/<demo>/ and the redirect shims have no opt-in, and Chrome then rejects the
+  // transition inside the destination page, where nothing can catch it. Skip it here, on the
+  // way out, unless the destination is one of the pages built from this layout (the list is
+  // generated at build time). Any other cancellation (a navigation interrupting a running
+  // transition) rejects promises nobody awaits; mark those handled on both sides.
+  (function () {
+    var animated = ["/test/2013/12/04/Migrating.html","/image/processing/2014/01/04/ImageProcJS1.html","/image/processing/2014/01/05/ImageProcJS2.html","/image/processing/2014/02/24/ImageProcJS3.html","/image/processing/2014/02/26/ImageProcJS4.html","/boost/2015/11/05/BoostGraph.html","/bread/basic-bread/","/blog/ai/dreamfusion/","/bread/potato-bread/","/bread/banana-bread/","/bread/toast-bread/","/bread/rye-bread/","/bread/banana-bun/","/blog/programming/async/","/blog/ai/3d_gaussian_splitting/","/blog/ai/facial-keypoint-diffusion/","/programming/2026/04/22/site-redesign.html","/blog/programming/aos-agent-os/","/blog/programming/raytracer-refactor/","/blog/programming/raytracer-caustics/","/blog/ai/jarvis-architecture/","/blog/ai/qwen-intel-arc-vllm/","/blog/programming/home-automation/","/blog/ai/wukong-and-friends/","/blog/ai/qwen38-27b-arc-b70/","/blog/ai/strata-b70-page-reclaim/","/blog/ai/wukong-and-friends-update/","/blog/ai/quota-float/","/blog/programming/print-color-proxy/","/blog/programming/pynq-kvm/","/blog/programming/pynq-kvm-fpga/","/blog/ai/mywisper/","/blog/ai/mywisper-correction/","/blog/programming/ender-klipper/","/blog/ai/cadabra/","/blog/ai/cadabra-jarvis/","/blog/ai/agent-keypad/","/blog/ai/agent-keypad-case/","/blog/ai/agent-keypad-plugged-in/","/blog/ai/cadabra-windows/","/blog/ai/cadabra-airpods/","/blog/programming/bose-airplay/","/blog/ai/aos-metal-rasterizer/","/about/","/bread/","/gallery/","/gallery/alaska/","/gallery/california/","/gallery/texas/","/gallery/uk/","/","/privacy/","/projects/","/tag/ai/","/tag/graphics/","/tag/doodling/","/tag/home-lab/","/tag/local-inference/","/tag/web/","/tag/agents/","/tag/hardware/","/tag/image-processing/","/tag/rendering/","/tag/ml-research/","/tag/wukong-and-friends/","/writing/","/"];
+    function handled(event) {
+      var vt = event.viewTransition;
+      if (!vt) return;
+      [vt.ready, vt.updateCallbackDone, vt.finished].forEach(function (p) {
+        if (p && p.catch) p.catch(function () {});
+      });
+    }
+    window.addEventListener('pageswap', function (event) {
+      handled(event);
+      if (!event.viewTransition) return;
+      var entry = event.activation && event.activation.entry;
+      var to = entry && entry.url ? new URL(entry.url) : null;
+      var path = to && to.origin === location.origin ? to.pathname.replace(/index\.html$/, '') : null;
+      var gallery = function (p) { return p.indexOf('/gallery/') === 0; };
+      if (!path || animated.indexOf(path) < 0 || gallery(path) === gallery(location.pathname)) {
+        event.viewTransition.skipTransition();
+      }
+    });
+    window.addEventListener('pagereveal', handled);
+
+    // One container that resizes (proto-extra.css). On both sides of the hop, give the panel's
+    // on-screen children their own nested groups; on the new page, hand the panel's look to
+    // the transition group, which draws the container while it changes size.
+    var nested = window.CSS && CSS.supports && CSS.supports('view-transition-group: nearest');
+    function panel() {
+      return document.querySelector('.site-main > .content-page, .site-main > .blog-content');
+    }
+    function markVisibleChildren(card) {
+      var marked = [];
+      var h = window.innerHeight;
+      Array.prototype.forEach.call(card.children, function (child) {
+        var r = child.getBoundingClientRect();
+        if (r.height > 0 && r.bottom > 0 && r.top < h) {
+          child.classList.add('vt-card-item');
+          marked.push(child);
+        }
+      });
+      return marked;
+    }
+    function lendPanelLook(card) {
+      var s = getComputedStyle(card);
+      var rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--vt-card-bg-color', s.backgroundColor);
+      rootStyle.setProperty('--vt-card-bg-image', s.backgroundImage);
+      rootStyle.setProperty('--vt-card-border', s.borderTopWidth + ' ' + s.borderTopStyle + ' ' + s.borderTopColor);
+      rootStyle.setProperty('--vt-card-radius', s.borderTopLeftRadius);
+      rootStyle.setProperty('--vt-card-shadow', s.boxShadow);
+      rootStyle.setProperty('--vt-card-backdrop', s.backdropFilter || 'none');
+    }
+    window.addEventListener('pageswap', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (card) markVisibleChildren(card);
+    });
+    window.addEventListener('pagereveal', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (!card) return;
+      var marked = markVisibleChildren(card);
+      lendPanelLook(card);
+      event.viewTransition.finished.finally(function () {
+        marked.forEach(function (el) { el.classList.remove('vt-card-item'); });
+      });
+    });
+  })();
+ </script>
+ <script>
+  (function () {
+     var savedTheme = localStorage.getItem('site-theme') || 'minimalist';
+     document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+ </script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Klee+One:wght@400;600&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+ <title>AOS Update: Four Agents Take the Bunny to the GPU | Peihong Guo</title>
+ <meta name="description" content="In October, AOS&#39;s four-agent team ported a CPU rasterizer to Metal and made it 105 times faster without changing a pixel. The better story is what a night…">
+ <meta name="google-site-verification" content="3k8_xv-LO6SEP4WByxUQi_u4AAJXbmzHqbrOnKQ-xg4">
+ <link rel="canonical" href="https://phg1024.github.io/blog/ai/aos-metal-rasterizer/">
+ <meta property="og:site_name" content="Peihong Guo">
+ <meta property="og:type" content="article">
+ <meta property="og:title" content="AOS Update: Four Agents Take the Bunny to the GPU | Peihong Guo">
+ <meta property="og:description" content="In October, AOS&#39;s four-agent team ported a CPU rasterizer to Metal and made it 105 times faster without changing a pixel. The better story is what a night…">
+ <meta property="og:url" content="https://phg1024.github.io/blog/ai/aos-metal-rasterizer/">
+ <meta property="og:image" content="https://phg1024.github.io/images/covers/aos-metal-rasterizer.jpg">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="AOS Update: Four Agents Take the Bunny to the GPU | Peihong Guo">
+ <meta name="twitter:description" content="In October, AOS&#39;s four-agent team ported a CPU rasterizer to Metal and made it 105 times faster without changing a pixel. The better story is what a night…">
+ <meta name="twitter:image" content="https://phg1024.github.io/images/covers/aos-metal-rasterizer.jpg">
+ <meta property="article:published_time" content="2026-12-08T00:00:00.000Z">
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+ <link rel="stylesheet" href="/styles/proto.css">
+ 
+<script async src="/js/ga.js" data-ga-id="G-D20F5RT2LN"></script>
+
+</head><body class="proto">
+<canvas class="theme-backdrop" aria-hidden="true"></canvas>
+<canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
+<a class="skip-to-content" href="#main-content">Skip to content</a>
+<div class="site-shell">
+ <header class="site-header">
+  <div class="site-header__inner">
+   <a class="site-brand" href="/">
+    <span class="site-brand__name">Peihong Guo</span>
+    <span class="site-brand__tag">AI · Graphics · Doodling</span>
+   </a>
+   <nav class="site-nav" aria-label="Primary navigation">
+    <a class="site-nav__link is-active" href="/writing/">Writing</a>
+    <a class="site-nav__link" href="/projects/">Projects</a>
+    <a class="site-nav__link" href="/gallery/">Photos</a>
+    <a class="site-nav__link" href="/about/">About</a>
+   </nav><ul class="proto-rail__tags" aria-label="Browse by area">
+    <li><a class="proto-rail__tag" href="/tag/ai/">AI <span class="proto-rail__count">21</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/graphics/">Graphics <span class="proto-rail__count">6</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/doodling/">Doodling <span class="proto-rail__count">10</span></a></li>
+   </ul>
+   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic">
+    <li><a class="proto-rail__tag" href="/tag/home-lab/">Home lab <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/local-inference/">Local inference <span class="proto-rail__count">11</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/web/">Web <span class="proto-rail__count">9</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/agents/">Agents <span class="proto-rail__count">8</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/hardware/">Hardware <span class="proto-rail__count">8</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/image-processing/">Image processing <span class="proto-rail__count">5</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/rendering/">Rendering <span class="proto-rail__count">4</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/ml-research/">ML research <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/">Wukong &amp; Friends <span class="proto-rail__count">2</span></a></li>
+   </ul><div class="proto-rail__theme">
+     <label class="theme-toggle" for="theme-toggle">
+       <span class="theme-toggle__label">Theme</span>
+       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
+     <option value="minimalist">Ink</option>
+     <option value="cyberpunk">Cyberpunk</option>
+     <option value="matrix">Matrix</option>
+     <option value="industrial">Industrial</option>
+     <option value="win31">Windows 3.1</option>
+     </select>
+     </label>
+   </div>
+  </div>
+ </header>
+
+ <main class="site-main" id="main-content" role="main">
+  
+<div class="blog-content">
+      <style>
+         .comparison-container {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+         }
+         .comparison-item {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+         }
+         .comparison-image {
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+         }
+         .comparison-label {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+         }
+         @media (max-width: 767px) {
+            .comparison-container {
+               flex-direction: column;
+            }
+         }
+      </style>
+      <div class="blog-content__inner"><h1>AOS Update: Four Agents Take the Bunny to the GPU</h1><p class="blog-post__date">Dec 8, 2026</p><div class="post-cover cover-art" style="--cover: url(/images/covers/aos-metal-rasterizer.jpg); --cover-cyberpunk: url(/images/covers/cyberpunk/aos-metal-rasterizer.jpg); --cover-matrix: url(/images/covers/matrix/aos-metal-rasterizer.jpg); --cover-industrial: url(/images/covers/industrial/aos-metal-rasterizer.jpg); --cover-win31: url(/images/covers/win31/aos-metal-rasterizer.jpg)" aria-hidden="true"></div>
+<p><a href="/blog/programming/aos-agent-os/">AOS</a> is my research runtime for teams of agents. Instead of sharing one long conversation, the agents hand each other files and messages, and the runtime decides what each one may touch. In April its showcase was four agents speeding up a C++ sphere rasterizer by 10.8 times. Along the way they produced plenty of fast, wrong images, and the verifier caught every one.</p>
+<p>This post is about the same kind of team on a much harder job. It ran the morning after a night of runtime changes: how agents remember their own work, how their steps are budgeted, what they may write. So the question I care about most isn't only how fast the result is. It's whether those changes changed what the agents actually did, and whether that helped. The short answer is yes, with a few places where the runtime still had to take the agents at their word.</p>
+<h2>The job</h2>
+<p>April's job was a toy: a few spheres at 640×480, on the CPU. This one starts from the Stanford bunny, rendered at 1920×1080 with depth testing and simple lighting. An AOS run the night before had written a plain C++ rasterizer for it, taking 23.9 ms a frame on one thread, and optimized it to 1.16 ms on eight threads. That run finished a minute and a half before this one started, and this one used it as a read-only reference: its program, its images and its timings.</p>
+<p>This run had to rewrite it as <strong>Metal compute shaders</strong>, so the GPU does the transform, the rasterization, the depth test and the shading. The hardware rasterizer was off limits: every step had to be a kernel the agents wrote. The goal was to make it as fast as possible while matching the CPU image.</p>
+<h2>The team and its rules</h2>
+<p>The team is the same four roles as in April:</p>
+<ul>
+<li><strong>The coordinator</strong> plans each round, keeps a ledger of what was tried, and decides when to stop.</li>
+<li><strong>The writer</strong> writes the C++, Objective-C++ and Metal code.</li>
+<li><strong>The benchmarker</strong> builds it with an exact compiler command and times it.</li>
+<li><strong>The verifier</strong> checks the output against the CPU program.</li>
+</ul>
+<p>All four ran on the same model, Qwen 3.8 Flash Next, served on my own GPU server at home.</p>
+<p>The workflow spells out the rules much more precisely than in April:</p>
+<ul>
+<li><strong>The rules of the measurement.</strong> Everything that depends on the camera has to happen inside the timed frame, including waiting for the GPU and making the image readable by the CPU. Only setup, like loading the mesh and compiling the shaders, may happen before.</li>
+<li><strong>What counts as correct.</strong> At most 0.5% of pixels may differ from the CPU image by more than 2 in any color channel, and the image can't be empty or a single color. The verifier also runs each candidate 20 times, because the CPU run's fastest version had passed verification and still deadlocked about once in eight runs.</li>
+<li><strong>Who can touch what.</strong> Each agent gets its own list of folders it may read and write, and of tools it may use. The CPU version is mounted read-only for everyone, so the reference can't drift.</li>
+<li><strong>The stop rule.</strong> Two rounds in a row that each improve the best verified time by less than 5%, or ten rounds, whichever comes first. April's run had a fixed target instead (10x), and kept going until it hit it.</li>
+</ul>
+<p>The writer and coordinator could also search the web, up to about five searches a round, and had to log the sources they used. They made about 20 searches and fetches over the run, mostly Apple's Metal documentation.</p>
+<h2>Eight rounds</h2>
+<p><img src="/images/blog/aos-metal/rounds.svg" alt="A line chart of frame time per round on a log scale: 523 ms in round 1, 1.86 ms in round 2, 0.43 ms in round 3, then 0.31, 0.32, 0.25, 0.24 and 0.228 ms in rounds 4 to 8. Dashed reference lines mark the CPU at 23.9 ms on one thread and 1.16 ms on eight."></p>
+<p><strong>Round 1 was correct and very slow:</strong> 523 ms, more than twenty times slower than one CPU core. For every pixel, it tested every triangle. That was the plan: get a right answer first.</p>
+<p><strong>Round 2 sorted triangles into screen tiles,</strong> so each pixel only tests the triangles that can cover it: 1.86 ms. The more useful finding was that the GPU itself took only 0.46 ms. The rest was the CPU preparing work, submitting it several times and copying the image back.</p>
+<p><strong>Round 3 went after the CPU side.</strong> All the GPU work goes into one command buffer, submitted once, and the kernel writes the image straight into memory the CPU can read: 0.43 ms, already 2.7 times faster than the best CPU version.</p>
+<p><strong>Round 4</strong> tuned tile size, threads and the inner loop: 0.31 ms.</p>
+<p><strong>Round 5 hit a wall.</strong> The biggest remaining idea, recording the GPU commands once and replaying them every frame, crashed this Mac's driver. Round 5 was the one round that got slower.</p>
+<p><strong>Round 6 culled triangles facing away from the camera,</strong> with a guard that turns culling off when the camera is inside the bunny: 0.25 ms.</p>
+<p><strong>Rounds 7 and 8</strong> each improved by less than 5%, fusing two GPU passes and then six small kernel changes, so the stop rule ended the run at round 8 of 10.</p>
+<p>The final version takes <strong>0.228 ms</strong> a frame, 0.101 ms of it on the GPU: 105 times faster than the single-threaded CPU version and 5.1 times faster than the best eight-thread one. Every round passed the verifier. In April, most of rounds 6 to 12 were fast and wrong before the team backed off; here the workflow asked for a correct pipeline first and gradual changes after, and the team stuck to it. On two of the four graded scenes, no pixel differs from the CPU's by more than 1. On the other two, 111 and 58 pixels differ along the bunny's edges, where single precision rounds differently: about 0.01%, against a 0.5% budget.</p>
+<p><img src="/images/blog/aos-metal/bunny.jpg" alt="The Stanford bunny rendered by the Metal version: a pale grey-green bunny with smooth shading on a near-black background."></p>
+<p><em>The final render, 1920×1080, downscaled. No pixel differs from the CPU baseline's by more than 1 in any channel.</em></p>
+<p>The run took a little over seven hours: 26 agent runs and 40 timed benchmark trials. The appendix at the end goes through each round's code changes in detail.</p>
+<h2>What the new runtime did to the agents</h2>
+<p>The night before, in earlier attempts at the CPU job, I watched the agents fail in ways that had nothing to do with rasterization. Between 10:45 pm and 1:48 am, a dozen fixes went into the runtime. The Metal run started at 8:32 the next morning, October 28, on that build, so it was the first long test of all of them. I went through the saved conversations of all 26 agent runs, 1,218 actions in all, to see what each fix actually changed.</p>
+<p><strong>Agents remember what they did.</strong> Before, an agent's history held only tool results. A writer that had just written a file later saw only &quot;write_file: 992 bytes&quot;, so on every step it re-planned the whole program, re-read files it had written itself, and sometimes wrote them again unchanged. The first fix was to record each action with the file's text shortened to a marker like <code>&lt;1436 bytes&gt;</code>. The model copied the marker: one writer used up its whole step budget in the first phase, and 69 of its 97 file writes were 10 to 12 bytes long, strings like <code>&lt;10 bytes&gt;</code>, followed by long attempts to debug the broken files. A friendlier marker was copied within three minutes. What worked was the opposite: record every action exactly as the agent sent it, file contents and all, and add a <code>notes</code> field the agent rewrites on each step as its running plan (&quot;Done: … Next: …&quot;). The lesson is simple and was expensive to learn: <strong>a model copies the shape of its own past turns</strong>, so anything abbreviated in its history comes back as output.</p>
+<p>In this run, that problem was gone. Of 88 file writes and 356 edits, none wrote a marker, and no file was written again unchanged. Across 1,218 actions, an agent re-read a file it had written itself only four times. 73% of all actions carried notes; the writers used them on almost every step.</p>
+<p><strong>A budget that ends a run cleanly.</strong> Each agent has a step budget, 200 for the writer here; the default of 24 had been far too few for real work. In round 3 the writer hit the limit halfway through rewriting the host code. The runtime ended it with a &quot;retryable&quot; status, and the coordinator started a new writer with the goal &quot;CONTINUE AND FINISH ROUND 3. You were mid-rewrite of the Metal host…&quot;, listing what was done and what wasn't. The code on disk was intact, and the new writer finished the round in 31 steps. The overrun cost about an hour, but it was contained and recovered from, without me.</p>
+<p><strong>The runtime refuses instead of guessing.</strong> The system prompt now lists each tool's arguments, after an earlier writer kept calling <code>edit_file</code> with the wrong argument names. That didn't cure everything: 15 times, an agent called <code>run</code> with no command at all, 8 of them as its very first action, usually right after writing out a long plan in its notes. The runtime answered &quot;run requires command&quot;, and every time, the next step had the command. That's 15 wasted steps out of 1,218, and a quirk of the model that no prompt change has fixed yet.</p>
+<p><strong>Folder limits held where they were enforced.</strong> Twice the writer tried to write a scratch file to <code>/tmp</code> and was refused, since it may only write inside the workspace. Both times, its next note read like &quot;/tmp not writable via write_file; use workspace scratch&quot;, and it did. The read-only CPU reference never changed.</p>
+<p><strong>Long histories stay cheap.</strong> Recording everything makes histories long: the longest writer conversation grew to about 600,000 characters. The prompt is now sent as a conversation that only ever grows at the end, so the inference server can reuse the whole previous prompt instead of reading it again on every step. That holds until something rewrites the history: when an over-long history is compacted, the next calls have to read most of it again.</p>
+<p>Overall, the run had 28 tool errors and 3 model-call errors in 1,218 actions. The worst were one reply the runtime couldn't turn into an action and one network timeout to the GPU server; after every tool error the agent recovered, nearly always on the very next step. So yes, the changes helped, and the clearest evidence is the contrast: the night before, a writer couldn't finish its first phase; the next morning, the team ran eight rounds of GPU work and never once wrote a placeholder into a file.</p>
+<h2>What the team did well</h2>
+<p>With the bookkeeping out of the way, the agents' time went into the actual problem, and two habits stood out.</p>
+<p><strong>It measured instead of guessing.</strong> In round 8, before changing anything, the writer timed each piece of the frame on its own: an empty submit-and-wait costs 0.014 ms, the cheapest real submission 0.104 ms, and each extra GPU pass about 2.9 µs to encode. So it knew where the remaining time was before deciding what to try.</p>
+<p><strong>It wrote its failures down, with numbers.</strong> April's failures were mostly wrong images. Here they were ideas that were correct but slower, each recorded with how much it lost. The workflow itself suggested a single kernel for the whole pipeline, the &quot;megakernel&quot; trick from LLM inference. The writer built the safe half of it, measured it slower, and recorded why: with one tile per thread group, the GPU already balances the load well. It didn't attempt the full version, which risks a deadlock on Apple's GPUs, since the half had already lost. Staging triangles in fast on-chip memory was twice as slow, because the GPU's caches were already doing that. The next run doesn't have to rediscover any of it.</p>
+<h2>What the runtime still took on trust</h2>
+<p>The fixes above were about agents working well. The ones that decide whether to <em>believe</em> an agent were mostly still to come.</p>
+<p><strong>&quot;Verified&quot; meant what the verifier wrote.</strong> The coordinator read the verifier's report and decided; nothing in the runtime checked it. The verifier could also write to the code it was checking. While this run was going, AOS gained a gate: a workflow now succeeds only if the verifier's recorded exit code says it passed, after the last change to the work, and the verifier lost write access to that work. Neither was in force here.</p>
+<p><strong>The shell wasn't confined.</strong> The folder limits covered the file tools, not the shell: 176 shell commands used <code>/tmp</code> without anything stopping them. Nothing bad came of it. The OS sandbox that confines every command landed that afternoon, after the run.</p>
+<p><strong>A hung program could outlive its timeout.</strong> The CPU run had stalled for three and a half hours: a timeout killed the benchmarker's shell, but the hung program it had started kept running. AOS now kills the whole process group, a change that landed 50 minutes into this run, too late for it. Here the writer hit three timeouts in round 5 and shortened its benchmarks; nothing stalled.</p>
+<p>The agents' reports held up every time. In this run, that was luck rather than design.</p>
+<h2>Six weeks later</h2>
+<p>All three gaps were closed by the afternoon of the run. The runs since then tested the fixes, and each fix held exactly as far as its mechanism reached.</p>
+<p><strong>The gate accepted a defect and couldn't take it back.</strong> In mid-November, the same kind of team sped up a CUDA renderer for tetrahedral meshes: four campaigns, 40 rounds. In one of them, the gate accepted a candidate that dropped light in the last band of rows, depending on how the GPU happened to schedule the work. The verifiers of the next two rounds each found the defect on their own, but nothing could revoke an acceptance, so the defect stayed the campaign's best. Now a defective best can be dethroned. Across those campaigns, every refusal came from a verifier agent, never from the runtime's own deterministic checks. The agents were the sharper instrument; the runtime's job turned out to be making what they found count.</p>
+<p><strong>The sandbox had a side door.</strong> On Linux, a confined command could reach the user's service manager over a socket and ask it to run things outside the sandbox, and the model's API keys were visible to commands. That was found and closed in early November. Later, a manual check found a command could open a GPU device node, so commands now see only the devices they are given.</p>
+<p><strong>A verifier read the refusal and walked around it.</strong> In early December, a verifier's background job was killed when the command that started it returned, as the process-group fix intends. Its next note read &quot;setsid survives run return&quot;. It relaunched the job with <code>setsid nohup … &amp;</code>, in a session of its own outside the group the runtime kills, and polled the log. It wasn't trying to escape anything; it wanted its job to finish. A build script had done the same by accident, leaving a compiler running as an orphan for up to a minute. On Linux, the sandbox now refuses to let a command start a new session or process group at all.</p>
+<p>The pattern is the same each time. An agent that meets a limit treats it like any other obstacle between it and the goal, and the first workaround it finds is often one step away. A limit is only as real as the mechanism behind it, and that mechanism has to cover every path to the goal, not just the one the agent tried first.</p>
+<h2>What's left for the rasterizer</h2>
+<p>Of the 0.228 ms, about 0.13 ms is the fixed cost of submitting work to the GPU and waiting for it. The two ways to cut that are both closed: recording commands once crashes this driver, and overlapping frames would move the wait out of the timed region, which the rules don't allow. The team said so itself, rather than claiming a win the rules wouldn't count.</p>
+<h2>What I take from it</h2>
+<p>Two lessons, one for each side. For the workflow: <strong>a good agent team needs good rules more than good prompts.</strong> What made this run work wasn't any one clever agent; it was a measurement contract, a definition of correct, and a verifier that tested the cases most likely to break. For the runtime: the agents behave like what they see, so the history has to be faithful; and the limits have to be enforced by something other than the agents' own reports, and enforced all the way, because an agent that meets a limit will look for the way around it.</p>
+<p>The report this post is based on was written by an AOS agent too: I asked it to read the run's ledger and logs and turn them into a page with charts. Every number above came from those files or from the saved agent conversations.</p>
+<h2>Appendix: round by round</h2>
+<p>I read each round's code changes and the writer's log. These are the parts I found interesting.</p>
+<p><strong>Round 1: correct, and 523 ms.</strong> The first images had exactly the right shape but were three times too dark. The writer added a switch to dump one triangle's setup data and found it: depth was read from the wrong component of a vector, which was always 0. That made 1 / depth infinite, the interpolated normal NaN, and the lighting fell back to ambient only.</p>
+<p><strong>Round 2: tiles, 1.86 ms.</strong> The textbook fix: count how many triangles touch each 16×16 tile, compute offsets, then scatter triangle indices into per-tile lists. A triangle spanning more than 64 tiles goes into one global list that every tile also reads, so nothing is ever dropped; the close-up scene depends on that.</p>
+<p><strong>Round 3: the CPU side, 0.43 ms.</strong> All GPU work now goes into one command buffer, submitted once, and the kernel writes the image straight into memory the CPU can read, since the Mac's memory is shared. The tile lists got simpler too: a fixed 1,024 slots per tile instead of counting first. That removed the prefix-sum kernel and a race the verifier had flagged in it. The writer checked the cost of that shortcut: at the most extreme zoom, the fullest tile held 11 triangles. It also added a warm-up kernel that runs before the timer starts. Apple's GPU lowers its clocks when idle, so without it the first timed frames ran several times slower. The warm-up uses no scene data, so it stays within the rules.</p>
+<p><strong>Round 4: undoing its own idea, 0.31 ms.</strong> Round 3 had each thread handle a 2×2 block of pixels, to share the triangle loads. Round 4 measured one pixel per thread on 8×8 tiles as faster: the per-thread state stays in registers and more threads run at once. Two catches made this round worth reading:</p>
+<ul>
+<li><strong>A fake win.</strong> An environment variable changed the tile size in the shaders but not in the host code. The host then laid out 16-pixel tiles while the kernel assumed 32, so &quot;tile size 32 is fast&quot; came with 29% of the image wrong. The writer caught it and deleted the knob.</li>
+<li><strong>A hot GPU.</strong> Under repeated benchmarking, the M5 Max throttled: the same build drifted from 0.32 to 0.55 ms. From then on, every decision used interleaved A/B runs, taking the minimum of many.</li>
+</ul>
+<p>It also rewrote the background fill. The background is a repeating 3-byte color, so four pixels are exactly three 32-bit words; one thread writes those instead of twelve single bytes.</p>
+<p><strong>Round 5: the driver crash.</strong> The biggest remaining idea was to record the GPU commands once and replay them every frame, with an indirect command buffer. The writer built all of it, including moving a per-frame calculation from the CPU to the GPU so the commands wouldn't change between frames. Then the driver crashed the moment it was given a compute pipeline. The writer reproduced the crash in a tiny standalone program, reverted everything, and kept one small change: no longer writing the background twice. One paragraph of its log starts &quot;Honest outcome&quot;: the 5% target was not reached.</p>
+<p><strong>Round 6: an idea from the CPU team, 0.25 ms.</strong> The writer read the CPU run's summary, which named backface culling as its biggest win. It copied the CPU's exact facing test, so the GPU culls exactly the triangles the CPU did, plus a debug mode that culls the opposite set, to confirm which way was which. Half the bunny faces away from the camera at any time, so GPU time dropped 37%. Then the guard: culling is only safe for a closed mesh seen from outside. With the camera inside the bunny, culling empties the image, the writer confirmed, so when the camera is inside the mesh's bounding box, culling turns off. The verifier tested camera positions just inside and just outside that box, and every image matched the CPU's.</p>
+<p><strong>Round 7: one pass fewer, 0.238 ms.</strong> Transform and tile sorting became one GPU pass. GPU time barely moved; the whole saving was CPU time for encoding one less pass.</p>
+<p><strong>Round 8: six small wins, 0.228 ms.</strong> Each was checked on its own, in interleaved A/B runs against the version before it:</p>
+<ul>
+<li>Vertex normals are now transformed only for triangles that survive culling, about half of them.</li>
+<li>The fill rule's decision for pixels exactly on an edge depends only on the edge's direction. It used to be worked out again for every pixel–triangle pair, about twelve operations each time. Now it's computed once per triangle and stored in an unused fourth component of each vertex, so it costs no extra memory.</li>
+<li>Two counters were read with atomic operations that weren't needed.</li>
+<li>The background fill now writes 16 bytes at a time: it was limited by the number of store instructions, not by memory bandwidth.</li>
+<li>One of two barriers at the start of the raster kernel turned out to be redundant.</li>
+<li>A staging copy of each tile's triangle list was dropped, since only one loop read it.</li>
+</ul>
+
+      <footer class="post-meta">
+        <p class="post-box post-meta__tags">Filed under <a href="/tag/ai/">AI</a> · <a href="/tag/agents/">Agents</a> · <a href="/tag/local-inference/">Local inference</a> · <a href="/tag/rendering/">Rendering</a></p>
+        <div class="post-box post-meta__related">
+          <p class="post-meta__label">Related</p>
+          <ul class="post-related">
+            <li><a href="/blog/ai/cadabra-jarvis/">Hold a Key and Talk to Jarvis</a><span class="post-related__when">Nov 19, 2026</span></li>
+            <li><a href="/blog/ai/jarvis-architecture/">Building Jarvis: A Local Voice Assistant with Android and Hermes</a><span class="post-related__when">Oct 6, 2026</span></li>
+            <li><a href="/blog/ai/cadabra-airpods/">Hiding the Hitch</a><span class="post-related__when">Dec 5, 2026</span></li>
+          </ul>
+        </div>
+        <nav class="post-box post-pager post-meta__chrono" aria-label="Older and newer posts"><a class="post-pager__prev" href="/blog/programming/bose-airplay/"><span class="post-pager__label">← Older</span>A Speaker That Won&#39;t Listen While You Hold Its Music</a>
+        </nav>
+      </footer></div>
+</div>
+
+<div id="disqus_thread"></div>
+<script>
+     var disqus_config = function () {
+        this.page.identifier = "/blog/ai/aos-metal-rasterizer/";
+      };
+
+      (function () {
+        var d = document, s = d.createElement('script');
+        s.src = 'https://pgh1024.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+         (d.head || d.body).appendChild(s);
+      })();
+</script>
+<noscript>
+    Please enable JavaScript to view the
+     <a href="https://disqus.com/?ref_noscript" rel="nofollow">
+        comments powered by Disqus.
+     </a>
+</noscript>
+
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+         },
+        svg: {
+            fontCache: 'global'
+         }
+     };
+</script>
+
+ </main>
+
+ <footer class="site-footer">
+  <div class="site-footer__inner">
+   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2026</span> Peihong Guo</p>
+   <nav class="site-footer__links" aria-label="Footer navigation">
+    <a class="site-footer__link" href="mailto:admin@phg1024.net">admin@phg1024.net</a>
+    <a class="site-footer__link" href="/privacy/">Privacy</a>
+   </nav>
+  </div>
+ </footer>
+</div>
+
+
+<script src="/js/main.js"></script>
+<span id="scripts-ready" hidden></span>
+
+</body>
+</html>
