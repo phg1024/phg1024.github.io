@@ -162,6 +162,36 @@
       "bytes": 7970872
     },
     {
+      "path": "docs/downloads/bull-kings-box-bowling-v2-booklet.pdf",
+      "sha256": "592bc5d4882e1cebde622bf6684f4bcd072e4641e423ffee285e5aab808bf805",
+      "bytes": 8009288
+    },
+    {
+      "path": "docs/downloads/bull-kings-box-bowling-v2-core-en.pdf",
+      "sha256": "c2f4b44aa2d56aa329a94528eb79ba0c3db23c3f5a938c91c9d948a66cd4d4b1",
+      "bytes": 7499713
+    },
+    {
+      "path": "docs/downloads/bull-kings-box-bowling-v2-core-zh-Hans.pdf",
+      "sha256": "7be6aac276cea5d0ee30736a4021a17b3e6ca1e84dc73e69e318b9a921393244",
+      "bytes": 7563103
+    },
+    {
+      "path": "docs/downloads/bull-kings-box-bowling-v2-zh-Hans-booklet.pdf",
+      "sha256": "ac3a666a9e9307d854027e4e075d0f21ec6fd361a2b232f64e855409acea5984",
+      "bytes": 8089066
+    },
+    {
+      "path": "docs/downloads/bull-kings-box-bowling-v2-zh-Hans.pdf",
+      "sha256": "65ba86f7ec90e5adef003410d46d2e938faecf1b903954e554b0140d06ae6382",
+      "bytes": 8078960
+    },
+    {
+      "path": "docs/downloads/bull-kings-box-bowling-v2.pdf",
+      "sha256": "1ec1b62e99fc6f66cf5430a0da92e480a1c751654d4df890aa28d10b8efa86e0",
+      "bytes": 7990041
+    },
+    {
       "path": "docs/downloads/bumbles-big-bike-ride-v0-booklet.pdf",
       "sha256": "2873507faf08ebf3edc2617a029a01b81464bde9658996f21997db688ac57dd9",
       "bytes": 9667741
@@ -3090,6 +3120,11 @@
       "path": "stories/bull-kings-box-bowling/editions/v1/prompts.txt",
       "sha256": "76601c382d55bf39bae3bbaf7ed76e2d87aa5e40bf9e73a925f97698bb338cf5",
       "bytes": 4763424
+    },
+    {
+      "path": "stories/bull-kings-box-bowling/editions/v2/prompts.txt",
+      "sha256": "0df2ce9f7bf5c62603c856dad734ec6af3ce7e229323704af80b5775adbbf894",
+      "bytes": 5006214
     },
     {
       "path": "stories/bumbles-big-bike-ride/editions/v0/prompts.txt",

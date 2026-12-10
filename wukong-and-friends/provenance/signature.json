@@ -2,7 +2,7 @@
   "algorithm": "Ed25519",
   "key_id": "sha256:f867d441f80dbae327f44c8392513a8a7d2a56fa3a6d73e7d8ab3defd4d5f850",
   "public_key_base64": "c7nwNdqiiurgra9AZwvA5VBpaRL7t0HsYFnaMdgOZWI=",
-  "signature_base64": "l0FTQnNEYzWaNaE80yUoVek41HLGxY/T04Yyp1NNVFcXbwDXYyr0FDNcWyJEDw0A2lzvJHHDYLwuIW6/5gzTDA==",
-  "manifest_sha256": "a59f72d1029780849d25b3a23063e788edde8d679a415b8c8abcc8393c67de75",
+  "signature_base64": "Z2oaHWWPzekE7RixJ1lg34d2FUYWe58Gg8WGpa78kgqixOfPR4IKULWiInAb7/GpC2Get47beu9LrSHQUi64BA==",
+  "manifest_sha256": "0c072da663c6b19650e0f39a2302f8ffbf2c0477e5f482c1e26bab60e03d2f10",
   "note": "Project provenance signature; not a certificate-based PDF signature or third-party identity verification."
 }

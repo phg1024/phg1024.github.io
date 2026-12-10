@@ -11,11 +11,11 @@
     "sheets": 5,
     "blank_pages": 0,
     "author": "Peihong Guo",
-    "version": "v1",
-    "revision": "science-cp5-approved",
+    "version": "v2",
+    "revision": "tomatoes-p09-p13",
     "publication_status": "published",
     "published": "2026-12-01",
-    "updated": "2026-12-01",
+    "updated": "2026-12-10",
     "level": "L4",
     "target_age_months": 66,
     "focus_vocabulary": [
@@ -33,12 +33,12 @@
     ],
     "science_plan_id": "S6",
     "language_reading_versions": {
-      "en": "bull-kings-box-bowling/v1/en",
-      "zh-Hans": "bull-kings-box-bowling/v1/zh-Hans"
+      "en": "bull-kings-box-bowling/v2/en",
+      "zh-Hans": "bull-kings-box-bowling/v2/zh-Hans"
     },
-    "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v1/bull-kings-box-bowling-v1.pdf",
-    "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v1/bull-kings-box-bowling-v1-booklet.pdf",
-    "cover": "covers/bull-kings-box-bowling-v1.jpg",
+    "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v2/bull-kings-box-bowling-v2.pdf",
+    "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v2/bull-kings-box-bowling-v2-booklet.pdf",
+    "cover": "covers/bull-kings-box-bowling-v2.jpg",
     "translations": {
       "en": {
         "title": "Bull King’s Box Bowling",
@@ -54,14 +54,14 @@
     "keywords": "悟空 牛魔王 哪吒 纸箱 保龄球 皮球 推 拉 用力推 轻轻推 力气大小 滚得快 滚得远 改变方向 看准 瞄准 蓝胶带 三条线 公平 科学启蒙 前院 小拉车 Wukong Bull King Nezha cardboard boxes box bowling ball push pull hard push gentle push faster farther direction aim blue tape three lines fair test science front yard little cart",
     "languages": {
       "en": {
-        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v1/bull-kings-box-bowling-v1.pdf",
-        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v1/bull-kings-box-bowling-v1-booklet.pdf",
-        "cover": "covers/bull-kings-box-bowling-v1.jpg"
+        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v2/bull-kings-box-bowling-v2.pdf",
+        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v2/bull-kings-box-bowling-v2-booklet.pdf",
+        "cover": "covers/bull-kings-box-bowling-v2.jpg"
       },
       "zh-Hans": {
-        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v1/bull-kings-box-bowling-v1-zh-Hans.pdf",
-        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v1/bull-kings-box-bowling-v1-zh-Hans-booklet.pdf",
-        "cover": "covers/bull-kings-box-bowling-v1-zh-Hans.jpg"
+        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v2/bull-kings-box-bowling-v2-zh-Hans.pdf",
+        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/bull-kings-box-bowling-v2/bull-kings-box-bowling-v2-zh-Hans-booklet.pdf",
+        "cover": "covers/bull-kings-box-bowling-v2-zh-Hans.jpg"
       }
     }
   },
