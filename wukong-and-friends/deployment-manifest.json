@@ -5,7 +5,7 @@
     "about.html": "22a3adf43ed045775adb2d3739d5a402f76fdf9ba512b848aa8f1669654afb35",
     "app.js": "59b53a296ff26c5c4c34efc77b15e649ac31d751a1fbcc74c939c58e7069e988",
     "apple-touch-icon.png": "4286b09cf668fd24d3d3266c4705375f33637a39006fa260d6c5c96ed2d30c03",
-    "atom.xml": "b519e3798ae9e28315c59e889b2a9d2bbd1b71ef2e8e6f31649c0ab123a407a4",
+    "atom.xml": "2bf032767999671ea2ac2dab4022225057e2746beb770497d9bb5331c288b02a",
     "banner-loop-poster.jpg": "4ec7bb8fc059e10c910afb19ac412cef66030bed2eaeab0202dade0ad0ef3534",
     "banner-loop.mp4": "37b8dde4f1833ade03fce8889f7b071e914e5511aade3be9f1674c495c830edc",
     "banner-skating-poster.jpg": "ffed204d676647f27e680e462e5eaf153cd697115aaf03a6bec765993fc57c4c",
@@ -21,6 +21,7 @@
     "books/bumbles-big-bike-ride/index.html": "bba3e69cf8d0155b8ebeaa040ae25daa329d8f40f37b151ce11cc1a624ef04ca",
     "books/iron-fans-pattern-parade/index.html": "9592579e8457f5d40be01d4cd4bcd97c7c0cc57900dfede0f08b4dd7f5536ea0",
     "books/iron-fans-ribbon-parade/index.html": "a44e23f9760eebed4cecdf74ba307b04575c85a940b7bc7d1fde5b466431436b",
+    "books/lanterns-for-the-little-bridge/index.html": "c32344b4f578e885323b4ccaa219cb96b59717e234266de61b31cfd4acf0d45d",
     "books/nezhas-shape-town/index.html": "de241bd5d83c3813fcd24ca70cef55db594872d192e90e5801f4b2b4018f1180",
     "books/pigsys-boing-boing-band/index.html": "14481c96460607b4e0c3330c6d5b60625c2657aa81f57a12edd001ada6c8da3c",
     "books/pigsys-nine-little-cookies/index.html": "4294e44fc3bf1ee3674bfec72aa97c70e414cb6852c4dd24c9110ddb2c25111d",
@@ -54,7 +55,7 @@
     "books/wukongs-slippy-slide-skates/index.html": "cccc56da22bce736fe5a2739be9953f97eabe03cf90d915002ce3dab3ed17b79",
     "books/wukongs-starry-stage/index.html": "877e9b788f738a73226abebf540255891a3c44aff6b5ff7d0e2f64016d6fed61",
     "books/wukongs-wibble-wobble-ride/index.html": "1a81621e3c39cafc97e0b19f5a9aaa32f00197d9507e97907b5e232bce46f4d8",
-    "catalog.json": "0e00b3b5770a183fc87d9e75632dea70740ef3e360c9931a15d22afe21bcb93e",
+    "catalog.json": "77300b5f1600353c31fc25198d61566fcd51630360a1548db59fdb5a90e4292e",
     "characters/index.html": "2f2b9c2e7175b839e725ee7295e2f0bb94a8633889be41fe6f16f23302b4cb0c",
     "characters/portraits/rights-v1/ao-bing.jpg": "f3b7ab41b1055df2a34bbf24b14b05fcd194f9045cc5280500c685541dcac6b3",
     "characters/portraits/rights-v1/bull-king.jpg": "304f1d712bc82f343298d521db3a628ea7e27f79fa44116743020a6dd1934183",
@@ -77,6 +78,8 @@
     "covers/iron-fans-pattern-parade-v2.jpg": "b2282d1857cb7044a7683f5a93c9e024405dcc598ba1c4d43fb73686fbd09c5f",
     "covers/iron-fans-ribbon-parade-v1-zh-Hans.jpg": "b1a26db95e3869594ec0cc4d697b2041868757b8c780df9237d0ab46fa6815c5",
     "covers/iron-fans-ribbon-parade-v1.jpg": "ba5329bbd34b48f86723f08bce80564db7115624c6c1bfe883db80a40ab1bf17",
+    "covers/lanterns-for-the-little-bridge-v1-zh-Hans.jpg": "d27ea94fa316bfc066136b0ab0b0c7974bcf708395754e42cc0c87c23763c4f5",
+    "covers/lanterns-for-the-little-bridge-v1.jpg": "cad97349af595e39f4b96c9506260d680b6471a7e9dfb492807ceeab133c6eed",
     "covers/nezhas-shape-town-v2-zh-Hans.jpg": "ad9dfba204efa11343108ce1eaf34bd232f1058e52b23fe8ec7ea1aa045a6eb7",
     "covers/nezhas-shape-town-v2.jpg": "658f5ec6179cf7567b35ae195da6d015cf49b4cf52d99b3beab26da1f2c0dd55",
     "covers/pigsys-boing-boing-band-v3-zh-Hans.jpg": "eda7b557defb66873c5f687e08bae5a3f0fef5ec4173e4d4640a9e79d19b0434",
@@ -147,14 +150,14 @@
     "favicon-32.png": "c86c359b268013bf4827b2f7d4d0a0e0508f5c8cc62765334ab7d951bfd9ddee",
     "favicon.svg": "1ebb16bdf9a11d8282a59f4665dbd4e17cd08bd09c39d08b08f2a10776298187",
     "icon-512.png": "c217bb0044f85904c718bedf2a80d8b672152b0bdb1a6dee4f95a4338d339eac",
-    "index.html": "48199271ce4cc55e516afb9c3660a349aa3d76a2b021c921dfb59bd0e2fb0f7e",
+    "index.html": "8fe389106a54551f3a1f495fe44684378c95170938870e77766fca35dab2563f",
     "license.html": "44b018d6bf42d57b2308393b7f7fc124bd072948f3fd7f39b8e43646a00df74f",
     "licenses/CC-BY-NC-ND-4.0.txt": "f7f28b8c7a1af76b9874ca6d040e8b1eb6768fd1043106c9d315090ea96754e7",
     "licenses/MIT.txt": "1baa8c93005463abb00e78e336cc6416e2e423352e8d11fe3825b5ea96f01b97",
     "og-image.jpg": "ccc6bb6488de45cadf36c2d739f2fcbfb0e5af1ea596bd777986577e3263c9da",
-    "provenance/manifest.json": "0c072da663c6b19650e0f39a2302f8ffbf2c0477e5f482c1e26bab60e03d2f10",
+    "provenance/manifest.json": "738657be6d0c417ad0de439fee620a0e4037b249382edb14ad794030355754d0",
     "provenance/public-key.pem": "e3a01c706417deb7dc40e36a3af4fecee306646d7c8e18a58a6cb8290495716f",
-    "provenance/signature.json": "425cb58afd78c326f1ecf5c12672486d593453414338a5a54be64699d1e2b176",
+    "provenance/signature.json": "23a06cb716e515c1527f0a0a33203c2e4e9c0abf3e954c178da3be725ab2e01d",
     "reader/ao-bings-little-boat-v2/rights-v1/manifest.json": "2fc7e5316c7c90956367c4d9c0fbcf3c7c467b24756e88578fb4eca5b2686d07",
     "reader/ao-bings-little-boat-v2-zh-Hans/rights-v1/manifest.json": "8ca6830bf272c50d642f2def0b7d9373255c3cf436e652a257393a22d3654697",
     "reader/big-cards-little-numbers-v2/rights-v1/manifest.json": "92f4dc9c081d497685d22746ed82c1d517b32eba712cc864137ffa855007940b",
@@ -165,6 +168,8 @@
     "reader/iron-fans-pattern-parade-v2-zh-Hans/rights-v1/manifest.json": "fc3989a27d4c4386d23ab4a832e24ef496a24ba55ba2587d5eaf28ad76c63c5e",
     "reader/iron-fans-ribbon-parade-v1/rights-v1/manifest.json": "2b912f5901b25f49a4e70813892db2c3283be64399819335aca6262a24f1b50e",
     "reader/iron-fans-ribbon-parade-v1-zh-Hans/rights-v1/manifest.json": "de493fe01befccc0c2549dfba53c8dc80a7edcfe9818fad51ff643df5d7455d7",
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/manifest.json": "e8685bbc48ab7c44b9cd9638dae169d9aa4d4c34db8a8f6839409a7f5508d434",
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/manifest.json": "44be98690d36e4b5f7a85b85b42260ed54cd91040b0083305858a124604be3e3",
     "reader/nezhas-shape-town-v2/rights-v1/manifest.json": "a3c5ba1c10f3fc1529ce4bf2178872d8ffb741556f8eb116a522d2e65ea541d9",
     "reader/nezhas-shape-town-v2-zh-Hans/rights-v1/manifest.json": "16fdb98592e7d4038ba00605e490ae23ee0b9bbdebae87adb6b3d25d2dafa4be",
     "reader/pigsys-boing-boing-band-v3/rights-v1/manifest.json": "52030267f5e1a10b4d3648bc8cf25746c027ac2d1272484f1e6669bd4f7928a0",
@@ -233,8 +238,8 @@
     "reader/wukongs-wibble-wobble-ride-v8-zh-Hans/rights-v1/manifest.json": "97d7ab33c52cbd17d33b5a7964a996096b58f0d393e401c49c5c4a667724d2e9",
     "reader.js": "08990e135c401fcb312af6d52bce8ddaca969c7b3483310c0b9a589b7480c7ac",
     "robots.txt": "888b72b6d088bf4ddf94f7fcc4be39b180c793bf7f0be485e5591a8a4e6ce9e7",
-    "rss.xml": "f5b3050f3c087a3b63be0543a2d2e46fe60f3413b3957ffeb1f209229643021d",
-    "sitemap.xml": "aaec122f21815e3e233afd676911722414430084a4c12655f4034ee5c19245a0",
+    "rss.xml": "2122623d51fcb4ac6c9c46c5996057778a76aecc32c06f31dcbca2f85a17ee63",
+    "sitemap.xml": "73c88a30c8d4a9370bc7479a013243effe267d2ff6670f370dc6b1d37a69cd49",
     "social/ao-bings-little-boat-zh-Hans.jpg": "20c98b6ca96ab48b8a1501fa3d6188fcfdfff4402a1a7400f912c4b213bb9770",
     "social/ao-bings-little-boat.jpg": "1758c7c45bcddad359367dd09e7cbf63bf6e5e9f59fd257171c56a1cab4274e1",
     "social/big-cards-little-numbers-zh-Hans.jpg": "c3d5c0de1a2689298ae37db240f707b9912e45f2b0c5a81fadf8b8d3c96a949e",
@@ -245,6 +250,8 @@
     "social/iron-fans-pattern-parade.jpg": "2f2551f47e9e4015775f8d5aba69797a40abbc2eba91bd5c7035166a7ac7181d",
     "social/iron-fans-ribbon-parade-zh-Hans.jpg": "ad6831152c8448ec15c5c739760a8e23045d931fd2fbb47cd590618192ee4fc9",
     "social/iron-fans-ribbon-parade.jpg": "41245de606597c9043b66d29cc135caf95ffa9263b0df3e7ff3d1995a027cb57",
+    "social/lanterns-for-the-little-bridge-zh-Hans.jpg": "fdb751c0af4e11202cb2fa004158d9580881a69ff37600a1265ba05c91e9e1a8",
+    "social/lanterns-for-the-little-bridge.jpg": "1e55e9fffbd61f365eb303a6d271674289b7bd08ea5b697b54d0b841e43b7000",
     "social/nezhas-shape-town-zh-Hans.jpg": "53cfff0ecf42eb5363627b0f00d72dccdf6457146a5e254fa3adab4784875e3c",
     "social/nezhas-shape-town.jpg": "51a3eb7a185e027a6d955fbf16a2bfc7f6b3c2c09e0da471f90b6d33daac89ad",
     "social/pigsys-boing-boing-band-zh-Hans.jpg": "f99971183c6a354ae929019a3053a6fff198c11c2c94485b60d0163a84098880",
@@ -349,6 +356,10 @@
     "support/iron-fans-ribbon-parade-v1-zh-Hans-booklet.html": "d25ccfe36905338899b1eac0da492f4788a8074a10a8fa9631ebf8a85b36cc7b",
     "support/iron-fans-ribbon-parade-v1-zh-Hans.html": "14170b90dd882a2a64d823c9e73f1dffee0414910dade8121960df955d57473d",
     "support/iron-fans-ribbon-parade-v1.html": "8e6a59c6209d67acebc46db1911b197d72cdf76cd7d5879e7d10bf5a28aa8c3c",
+    "support/lanterns-for-the-little-bridge-v1-booklet.html": "edc03c57cfb30fc52ecdf656132dfcb03eab482c7f3bd0515efcd13d579825ed",
+    "support/lanterns-for-the-little-bridge-v1-zh-Hans-booklet.html": "c372d4b42070d3ea5018abf1586c4ddfd116f62d2b187cd1c7e1f27bd8215b2d",
+    "support/lanterns-for-the-little-bridge-v1-zh-Hans.html": "e3eb26ce6f9e2b4db72baef6ed771148372649aa01d7e76c718f756ca8a0eee9",
+    "support/lanterns-for-the-little-bridge-v1.html": "f908d5db367c86d9b81c20dd60ec8c6dbd4ca719aad94a59cb251689d0538907",
     "support/nezhas-shape-town-v1-booklet.html": "c4789f5621697e355ef99c588f19405a41a691b8e8256447258eff5e704a9d54",
     "support/nezhas-shape-town-v1-zh-Hans-booklet.html": "fa61bb37528f3c8f8fece945e98f82b64dc29d1e48cb6971fb7cd82a1fdc62aa",
     "support/nezhas-shape-town-v1-zh-Hans.html": "aebc6365f89d873dd934e6cfa1497dfccff486da74ee2523b645745398bf4406",
@@ -759,7 +770,7 @@
     "support/wukongs-wibble-wobble-ride-v8.html": "eeac7b9c3d8d91a2b60f6c3dc9f127373c0f15fea38ba3b7502408ce2370f078",
     "verify.html": "60221656b26f57898d2a0e608542ec6400ecd7e1fc97438d2a54e9e9aa597c10",
     "zh/about.html": "ef34dfc1828def828568064ec4f814322910ad30aaada2be20ba277dc087bfc7",
-    "zh/atom.xml": "e94b553dfb3ebd62c14db3761aba425408f5fcce4bfc1a38d32e8ef4d804d0c6",
+    "zh/atom.xml": "7dbcf4a1e4248e11dc4fdd7a8982857e00fce16d1bd24b01e95d0df632c44286",
     "zh/books/ao-bings-little-boat/index.html": "9700dbf6d68dd5ea571a436fa67ba2886a0978774ebe8a54ace5a2fe2dfb62fd",
     "zh/books/bears-wobbly-ride/index.html": "7b8f8365e9bef452dfe37af53e35aab35484f1efca792e94dc33168d44d04aa3",
     "zh/books/big-cards-little-numbers/index.html": "334c9c5ac96b6e77f8c7d6bd1a72a1506383352f52263acb7bd8bc675e2ef9ce",
@@ -767,6 +778,7 @@
     "zh/books/bumbles-big-bike-ride/index.html": "178b4649e9538f82e566f5a4578bf9e818751cdfea0aa066c24457b1e9b51576",
     "zh/books/iron-fans-pattern-parade/index.html": "a0b42bd72b4238a85265f8bb1bfba8022a429b2390f965f5801f31e1b06a6ec3",
     "zh/books/iron-fans-ribbon-parade/index.html": "dd913cb964f070ec0a1bb824a74733c90950b765640e3138a2384ce7f4538931",
+    "zh/books/lanterns-for-the-little-bridge/index.html": "1b359913b68e6f57840e5165622e6f98c2a3e07bc2306e46e1d39cf05fb48db7",
     "zh/books/nezhas-shape-town/index.html": "c5b0e54b7ca7d78787eb2a01df8d0ea4dba6e6121fcb6756ac363cfff4ca66ee",
     "zh/books/pigsys-boing-boing-band/index.html": "3bef3573860ab939e81330be3e00ae439742b8b323739ca70ebee95e04cfbb62",
     "zh/books/pigsys-nine-little-cookies/index.html": "12c23af1ff93efb3c9e5816edaec7c7d504d875a32316bb68d31c519c7c4d919",
@@ -801,9 +813,9 @@
     "zh/books/wukongs-starry-stage/index.html": "4785baecbd83a0afb7f88fafff1176b820b929eaea3140a8ccee5f6f9f5e0373",
     "zh/books/wukongs-wibble-wobble-ride/index.html": "1c91285d79d50a79516d2acdfea84ed13dc7fa40102ee0ff07fc3cdf3aacc352",
     "zh/characters/index.html": "fb45bbef0cbe70a546ead5352080c79ef9eb426853d859e9fb04fbe98ba94564",
-    "zh/index.html": "d554049b785e2848c4fffd2f07a073436b4729b9c638b6308846ee9f91449649",
+    "zh/index.html": "13fa60c971722024d245f2cd423a1aaaa9b7882c956e4c9c990c924052a90de9",
     "zh/license.html": "8a086ca62794877f978f44dda0e3746ecf324b64d2b6293ca622abec830114df",
-    "zh/rss.xml": "f64cbca847ed556f991ed3330a6678540397b096fe197ef933b0286776f60bb6",
+    "zh/rss.xml": "8e9926a76a715ffb3524589dfee458e9f2acef52994ff4d50ba082a245a31ee8",
     "zh/subscribe.html": "cbffcfcfbe10435526f4e468c7df1d0642290569ceb77e3000aa60645fca5258",
     "zh/support/ao-bings-little-boat-v1-booklet.html": "884babd0d275f074efb62b874266ac194c6556be2e928938c8257686c02c1027",
     "zh/support/ao-bings-little-boat-v1-zh-Hans-booklet.html": "b6a7ea6e95b8d40cc4ce53f872b7d914f3ffdf56b9a0d067f8ccea45ef039db3",
@@ -841,6 +853,10 @@
     "zh/support/iron-fans-ribbon-parade-v1-zh-Hans-booklet.html": "4ca9d5b113506336c58976c8fee4e0b6099de48846f8d0c7af90c8d4df5bfcf5",
     "zh/support/iron-fans-ribbon-parade-v1-zh-Hans.html": "03b5f773897d9d5e45781b86fd2b8e91d4414d30112ed6c35f6b3a62eba208e9",
     "zh/support/iron-fans-ribbon-parade-v1.html": "0a006bc8b60d5861eed936e3d88992f9de30e3838f95130f0997fe8e14701ef4",
+    "zh/support/lanterns-for-the-little-bridge-v1-booklet.html": "9d8159fbfbbf45eb9cc289281f2d67a4a956cdc4eeaa3bea2b7f08f623e6ffd0",
+    "zh/support/lanterns-for-the-little-bridge-v1-zh-Hans-booklet.html": "a1cb715277a53ac4f3e8bdc0049bc6f9a68094042bf814620cdb2924b372a73b",
+    "zh/support/lanterns-for-the-little-bridge-v1-zh-Hans.html": "71d95131c8cf2f630af1cbde9ad51b4365cfeef18cc9a34564da819ca9f6e302",
+    "zh/support/lanterns-for-the-little-bridge-v1.html": "84862da5b70b056faa1a83fffdda8988c230524ec8d72e6f2dde9ee5c8d85bf9",
     "zh/support/nezhas-shape-town-v1-booklet.html": "f69d9556e3f4ea235fca6919ece90332cee98bf30db71de46a8e7b16d7c3c3cc",
     "zh/support/nezhas-shape-town-v1-zh-Hans-booklet.html": "336ce6ccfa72a7c4b5f5bbd7f127e484fe860bc76b352df625e58e100cb07557",
     "zh/support/nezhas-shape-town-v1-zh-Hans.html": "d28af66f581d47004829fee3f1640fcfb8e3f4ebf399be4b07c4b1998aa4d963",
@@ -1256,7 +1272,7 @@
     "about.html": 6756,
     "app.js": 4924,
     "apple-touch-icon.png": 59283,
-    "atom.xml": 44679,
+    "atom.xml": 45922,
     "banner-loop-poster.jpg": 151991,
     "banner-loop.mp4": 1547059,
     "banner-skating-poster.jpg": 101121,
@@ -1272,6 +1288,7 @@
     "books/bumbles-big-bike-ride/index.html": 5469,
     "books/iron-fans-pattern-parade/index.html": 22257,
     "books/iron-fans-ribbon-parade/index.html": 21342,
+    "books/lanterns-for-the-little-bridge/index.html": 24232,
     "books/nezhas-shape-town/index.html": 21714,
     "books/pigsys-boing-boing-band/index.html": 22262,
     "books/pigsys-nine-little-cookies/index.html": 22509,
@@ -1305,7 +1322,7 @@
     "books/wukongs-slippy-slide-skates/index.html": 22751,
     "books/wukongs-starry-stage/index.html": 22126,
     "books/wukongs-wibble-wobble-ride/index.html": 22643,
-    "catalog.json": 121263,
+    "catalog.json": 125089,
     "characters/index.html": 14927,
     "characters/portraits/rights-v1/ao-bing.jpg": 230950,
     "characters/portraits/rights-v1/bull-king.jpg": 237829,
@@ -1328,6 +1345,8 @@
     "covers/iron-fans-pattern-parade-v2.jpg": 103823,
     "covers/iron-fans-ribbon-parade-v1-zh-Hans.jpg": 122715,
     "covers/iron-fans-ribbon-parade-v1.jpg": 123177,
+    "covers/lanterns-for-the-little-bridge-v1-zh-Hans.jpg": 106452,
+    "covers/lanterns-for-the-little-bridge-v1.jpg": 108994,
     "covers/nezhas-shape-town-v2-zh-Hans.jpg": 110297,
     "covers/nezhas-shape-town-v2.jpg": 109595,
     "covers/pigsys-boing-boing-band-v3-zh-Hans.jpg": 95605,
@@ -1398,12 +1417,12 @@
     "favicon-32.png": 2402,
     "favicon.svg": 307,
     "icon-512.png": 437545,
-    "index.html": 72094,
+    "index.html": 74098,
     "license.html": 7774,
     "licenses/CC-BY-NC-ND-4.0.txt": 19126,
     "licenses/MIT.txt": 1085,
     "og-image.jpg": 144770,
-    "provenance/manifest.json": 145003,
+    "provenance/manifest.json": 146396,
     "provenance/public-key.pem": 113,
     "provenance/signature.json": 509,
     "reader/ao-bings-little-boat-v2/rights-v1/manifest.json": 8768,
@@ -1416,6 +1435,8 @@
     "reader/iron-fans-pattern-parade-v2-zh-Hans/rights-v1/manifest.json": 7660,
     "reader/iron-fans-ribbon-parade-v1/rights-v1/manifest.json": 7390,
     "reader/iron-fans-ribbon-parade-v1-zh-Hans/rights-v1/manifest.json": 7508,
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/manifest.json": 9736,
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/manifest.json": 9456,
     "reader/nezhas-shape-town-v2/rights-v1/manifest.json": 7468,
     "reader/nezhas-shape-town-v2-zh-Hans/rights-v1/manifest.json": 7695,
     "reader/pigsys-boing-boing-band-v3/rights-v1/manifest.json": 7484,
@@ -1484,8 +1505,8 @@
     "reader/wukongs-wibble-wobble-ride-v8-zh-Hans/rights-v1/manifest.json": 7511,
     "reader.js": 8865,
     "robots.txt": 90,
-    "rss.xml": 34880,
-    "sitemap.xml": 45109,
+    "rss.xml": 35867,
+    "sitemap.xml": 46204,
     "social/ao-bings-little-boat-zh-Hans.jpg": 75813,
     "social/ao-bings-little-boat.jpg": 74340,
     "social/big-cards-little-numbers-zh-Hans.jpg": 84338,
@@ -1496,6 +1517,8 @@
     "social/iron-fans-pattern-parade.jpg": 73921,
     "social/iron-fans-ribbon-parade-zh-Hans.jpg": 85973,
     "social/iron-fans-ribbon-parade.jpg": 86194,
+    "social/lanterns-for-the-little-bridge-zh-Hans.jpg": 76597,
+    "social/lanterns-for-the-little-bridge.jpg": 78427,
     "social/nezhas-shape-town-zh-Hans.jpg": 80451,
     "social/nezhas-shape-town.jpg": 79799,
     "social/pigsys-boing-boing-band-zh-Hans.jpg": 68471,
@@ -1600,6 +1623,10 @@
     "support/iron-fans-ribbon-parade-v1-zh-Hans-booklet.html": 6969,
     "support/iron-fans-ribbon-parade-v1-zh-Hans.html": 6889,
     "support/iron-fans-ribbon-parade-v1.html": 6833,
+    "support/lanterns-for-the-little-bridge-v1-booklet.html": 7001,
+    "support/lanterns-for-the-little-bridge-v1-zh-Hans-booklet.html": 7057,
+    "support/lanterns-for-the-little-bridge-v1-zh-Hans.html": 6977,
+    "support/lanterns-for-the-little-bridge-v1.html": 6921,
     "support/nezhas-shape-town-v1-booklet.html": 6799,
     "support/nezhas-shape-town-v1-zh-Hans-booklet.html": 6855,
     "support/nezhas-shape-town-v1-zh-Hans.html": 6775,
@@ -2010,7 +2037,7 @@
     "support/wukongs-wibble-wobble-ride-v8.html": 6863,
     "verify.html": 5587,
     "zh/about.html": 6624,
-    "zh/atom.xml": 45306,
+    "zh/atom.xml": 46513,
     "zh/books/ao-bings-little-boat/index.html": 23493,
     "zh/books/bears-wobbly-ride/index.html": 5423,
     "zh/books/big-cards-little-numbers/index.html": 22155,
@@ -2018,6 +2045,7 @@
     "zh/books/bumbles-big-bike-ride/index.html": 5447,
     "zh/books/iron-fans-pattern-parade/index.html": 22625,
     "zh/books/iron-fans-ribbon-parade/index.html": 22006,
+    "zh/books/lanterns-for-the-little-bridge/index.html": 24165,
     "zh/books/nezhas-shape-town/index.html": 22381,
     "zh/books/pigsys-boing-boing-band/index.html": 23051,
     "zh/books/pigsys-nine-little-cookies/index.html": 22933,
@@ -2052,9 +2080,9 @@
     "zh/books/wukongs-starry-stage/index.html": 22615,
     "zh/books/wukongs-wibble-wobble-ride/index.html": 23208,
     "zh/characters/index.html": 14972,
-    "zh/index.html": 78849,
+    "zh/index.html": 80973,
     "zh/license.html": 7524,
-    "zh/rss.xml": 35270,
+    "zh/rss.xml": 36215,
     "zh/subscribe.html": 6092,
     "zh/support/ao-bings-little-boat-v1-booklet.html": 6907,
     "zh/support/ao-bings-little-boat-v1-zh-Hans-booklet.html": 6963,
@@ -2092,6 +2120,10 @@
     "zh/support/iron-fans-ribbon-parade-v1-zh-Hans-booklet.html": 7023,
     "zh/support/iron-fans-ribbon-parade-v1-zh-Hans.html": 6943,
     "zh/support/iron-fans-ribbon-parade-v1.html": 6887,
+    "zh/support/lanterns-for-the-little-bridge-v1-booklet.html": 7031,
+    "zh/support/lanterns-for-the-little-bridge-v1-zh-Hans-booklet.html": 7087,
+    "zh/support/lanterns-for-the-little-bridge-v1-zh-Hans.html": 7007,
+    "zh/support/lanterns-for-the-little-bridge-v1.html": 6951,
     "zh/support/nezhas-shape-town-v1-booklet.html": 6841,
     "zh/support/nezhas-shape-town-v1-zh-Hans-booklet.html": 6897,
     "zh/support/nezhas-shape-town-v1-zh-Hans.html": 6817,
@@ -2503,13 +2535,13 @@
     "zh/verify.html": 5614
   },
   "summary": {
-    "file_count": 1249,
+    "file_count": 1265,
     "current_pdf_count": 0,
-    "reader_count": 76,
-    "source_bytes": 10481520437,
-    "export_bytes": 37686208,
-    "external_media_count": 1368,
-    "external_pdf_count": 152
+    "reader_count": 78,
+    "source_bytes": 10548669067,
+    "export_bytes": 38195123,
+    "external_media_count": 1404,
+    "external_pdf_count": 156
   },
   "external_media": {
     "reader/ao-bings-little-boat-v2-zh-Hans/rights-v1/page-01.webp": {
@@ -3411,6 +3443,186 @@
       "sha256": "2d2bdbe79621eaffb14f1124e8db08b6ff57dd4e3978f038f753e73ce225168c",
       "bytes": 130258,
       "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/2d2bdbe79621eaff.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-01.webp": {
+      "sha256": "aeda1dbe593f02502c5fbc4f96ed1610bd92ae20e12dbf7a4c082dc5db2d1d84",
+      "bytes": 397460,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/aeda1dbe593f0250.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-02.webp": {
+      "sha256": "e0c867563b8212abc9976081e32d7ea642900718f43645656f4956cd1fe2aa37",
+      "bytes": 375464,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/e0c867563b8212ab.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-03.webp": {
+      "sha256": "dd1ac59d3f71c3cf1cabba0f8ed541eae3850189ced33d586ed9047e947bda91",
+      "bytes": 396262,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/dd1ac59d3f71c3cf.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-04.webp": {
+      "sha256": "16353e911af2898f6ad2208aa16f6f21dc6246b096b03b7c7fcc867cbc5c9ed5",
+      "bytes": 389302,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/16353e911af2898f.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-05.webp": {
+      "sha256": "020f021f46448b81246001e047a496bbb1cb53ac606a84625f7eff10fcb6253b",
+      "bytes": 381714,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/020f021f46448b81.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-06.webp": {
+      "sha256": "c54b54de550c583968f71afb744896953bad16d73d827446723c52d1f1d51f29",
+      "bytes": 393174,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/c54b54de550c5839.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-07.webp": {
+      "sha256": "8455a7aaf3784b7c899ee4929d34130c9c516a9d3280c8e227210dfd66140a90",
+      "bytes": 410212,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/8455a7aaf3784b7c.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-08.webp": {
+      "sha256": "49eaf5d233c8cdc3ff94a1c362bb38ad94690ab7c09e474e1c419942044573c5",
+      "bytes": 404630,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/49eaf5d233c8cdc3.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-09.webp": {
+      "sha256": "21812f80e22e1064cafc6f256dd8236a75a1d47cfb43d9be241a09339a2eda85",
+      "bytes": 395592,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/21812f80e22e1064.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-10.webp": {
+      "sha256": "bc0a4c966181dc8b52799426baaba04f3c07e19033113506f63b0e3a0e00903e",
+      "bytes": 384704,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/bc0a4c966181dc8b.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-11.webp": {
+      "sha256": "67d63fc9784cc0b85ec11190050fb1fcad298c95571a8d60818de2c224aed82e",
+      "bytes": 408544,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/67d63fc9784cc0b8.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-12.webp": {
+      "sha256": "14eff6dc617b927b95fc692b5e1159b3a526df92009a632f680f4d9eeacfc042",
+      "bytes": 400712,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/14eff6dc617b927b.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-13.webp": {
+      "sha256": "e9a9c6e736ea7d4667bb38116464119d293c14f54dab4f5850741c349c9f398b",
+      "bytes": 379252,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/e9a9c6e736ea7d46.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-14.webp": {
+      "sha256": "012545d7ad03fa8d100eeeb46e6f7ad300efe24765bbc704a059986f95286354",
+      "bytes": 457906,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/012545d7ad03fa8d.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-15.webp": {
+      "sha256": "6a51c95d9da48b1722e9706d5eb22f3bcf809a52bfb70839c02e2002ebf7902e",
+      "bytes": 483496,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/6a51c95d9da48b17.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-16.webp": {
+      "sha256": "8ed71fded956b4eddbea2cb6fd6cb7ae4231c4f34f9b8ddc75b31b863a2dd9fb",
+      "bytes": 493044,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/8ed71fded956b4ed.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-17.webp": {
+      "sha256": "ec4df2cb93b7c9510e763d90f22b8a350c71d1d514885ba4d4c68e844fdb41c9",
+      "bytes": 67418,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/ec4df2cb93b7c951.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1-zh-Hans/rights-v1/page-18.webp": {
+      "sha256": "c86b0c0f03d58de9ead7446cc340cbde84adda232ef6d78c1097c69d2b0061e0",
+      "bytes": 427544,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/c86b0c0f03d58de9.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-01.webp": {
+      "sha256": "36e7babc5b3c4bfc2c397e79599c622416b15d482f40c5d2710b480c42f1fd58",
+      "bytes": 407646,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/36e7babc5b3c4bfc.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-02.webp": {
+      "sha256": "a0d8db869a47276aa4b512c3b317717bc1f8e02e82a1557c6553bd45887c5dc9",
+      "bytes": 375980,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/a0d8db869a47276a.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-03.webp": {
+      "sha256": "05ae370a180e8475b49a703fa3b849d8393fa37ab9096fbc95e8751af209e454",
+      "bytes": 394994,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/05ae370a180e8475.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-04.webp": {
+      "sha256": "3d8cbcaede6ede451f10e1a423309bb985cb5422d21d774491cb0b580499d493",
+      "bytes": 387574,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/3d8cbcaede6ede45.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-05.webp": {
+      "sha256": "71d2c5d7bc67d162db23d21262b0e892cf96a30f212794610938f3f9e23a7c00",
+      "bytes": 390142,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/71d2c5d7bc67d162.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-06.webp": {
+      "sha256": "8fc43d723d4be980260ae122d5d3d52c09b789a0f2c75b1cf007ca79d24326ee",
+      "bytes": 405864,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/8fc43d723d4be980.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-07.webp": {
+      "sha256": "752b03363ce0f01f52af0df9c7111ae6f5a1a7b978235215dcb6830d28a23e65",
+      "bytes": 430282,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/752b03363ce0f01f.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-08.webp": {
+      "sha256": "2880c6baa7d75a2f9dba3c4f5bab50da724b64ab11115b3c3ef45ee68e9e6ad4",
+      "bytes": 402606,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/2880c6baa7d75a2f.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-09.webp": {
+      "sha256": "2639a34f084876eb0cac5c92399e7711f0950f08662d4743ee4c9a2f51c5b5b2",
+      "bytes": 399406,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/2639a34f084876eb.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-10.webp": {
+      "sha256": "97352a07a53b2b87677afc9addda1d0ec3470057ef5a0599a1d277685323146c",
+      "bytes": 387862,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/97352a07a53b2b87.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-11.webp": {
+      "sha256": "b3d32ccec8459b2e92cbf43ac97878b85e0705a85fc515a154fc032ae0836997",
+      "bytes": 411196,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/b3d32ccec8459b2e.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-12.webp": {
+      "sha256": "f011c8429047165fc2141c1349aa78f02f5f10f106cd95b835707faacef153d0",
+      "bytes": 404494,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/f011c8429047165f.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-13.webp": {
+      "sha256": "7e0589c71f27ca4254f29327551ace8ac8de144c31bd5fb7d624fab93ee4d9cc",
+      "bytes": 377960,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/7e0589c71f27ca42.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-14.webp": {
+      "sha256": "5f94e77154304c4baddef80013b296e74726c402f52abda56e773f908c6787d8",
+      "bytes": 452416,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/5f94e77154304c4b.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-15.webp": {
+      "sha256": "bff192b4239f526a0335766ceb5d922dc301906b5203b887c2d30b5201490ca7",
+      "bytes": 482622,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/bff192b4239f526a.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-16.webp": {
+      "sha256": "caf23ae334b424afb5b231fd0ce6400fab7a65722830dfaa0010bb8110d579c9",
+      "bytes": 494526,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/caf23ae334b424af.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-17.webp": {
+      "sha256": "cc57f9806e9e3bcd4ddbc32e908cb2e12b574361756d6b487aac96bfbe18d08e",
+      "bytes": 69602,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/cc57f9806e9e3bcd.webp"
+    },
+    "reader/lanterns-for-the-little-bridge-v1/rights-v1/page-18.webp": {
+      "sha256": "eabec7317f2b825f166e8d21499e2d50510d521a1612d3bc6b601262c9d0c1a7",
+      "bytes": 426228,
+      "url": "https://phg1024.github.io/wukong-and-friends-releases/reader/eabec7317f2b825f.webp"
     },
     "reader/nezhas-shape-town-v2-zh-Hans/rights-v1/page-01.webp": {
       "sha256": "71362685400187ad0b3816520fa7524402e294ab3692c18c43c935a21bca0a29",

@@ -10,7 +10,19 @@
     <atom:name>Peihong Guo</atom:name>
     <atom:uri>https://phg1024.github.io/wukong-and-friends/</atom:uri>
   </atom:author>
-  <atom:updated>2026-12-10T00:00:00Z</atom:updated>
+  <atom:updated>2026-12-12T00:00:00Z</atom:updated>
+  <atom:entry xml:lang="zh-CN">
+    <atom:id>https://phg1024.github.io/wukong-and-friends/books/lanterns-for-the-little-bridge/</atom:id>
+    <atom:title type="text">小桥亮起来</atom:title>
+    <atom:link href="https://phg1024.github.io/wukong-and-friends/zh/books/lanterns-for-the-little-bridge/" rel="alternate" type="text/html" hreflang="zh-CN" />
+    <atom:published>2026-12-12T00:00:00Z</atom:published>
+    <atom:updated>2026-12-12T00:00:00Z</atom:updated>
+    <atom:author>
+      <atom:name>Peihong Guo</atom:name>
+      <atom:uri>https://phg1024.github.io/wukong-and-friends/</atom:uri>
+    </atom:author>
+    <atom:summary type="html">&lt;p&gt;元宵节傍晚，悟空和玉兔挂了十八盏红灯笼。敖丙借走五盏，去照亮黑乎乎的小桥；玉兔教悟空往回数，还认识了减号。小桥有十二根柱子，还要几盏灯笼才能全亮起来？&lt;/p&gt;&lt;p&gt;&lt;a href="https://phg1024.github.io/wukong-and-friends/covers/lanterns-for-the-little-bridge-v1-zh-Hans.jpg"&gt;&lt;img src="https://phg1024.github.io/wukong-and-friends/covers/lanterns-for-the-little-bridge-v1-zh-Hans.jpg" alt="小桥亮起来" /&gt;&lt;/a&gt;&lt;/p&gt;</atom:summary>
+  </atom:entry>
   <atom:entry xml:lang="zh-CN">
     <atom:id>https://phg1024.github.io/wukong-and-friends/books/bull-kings-box-bowling/</atom:id>
     <atom:title type="text">牛魔王的纸箱保龄球</atom:title>

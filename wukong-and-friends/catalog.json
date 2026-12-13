@@ -1,5 +1,70 @@
 [
   {
+    "id": "lanterns-for-the-little-bridge",
+    "title": "Lanterns for the Little Bridge",
+    "title_zh": "小桥亮起来",
+    "series": "wukong",
+    "style": "Children’s crayon doodles",
+    "pages": 18,
+    "core_pages": 16,
+    "booklet_pages": 20,
+    "sheets": 5,
+    "blank_pages": 0,
+    "author": "Peihong Guo",
+    "version": "v1",
+    "revision": "math-cp5-approved",
+    "publication_status": "published",
+    "published": "2026-12-12",
+    "updated": "2026-12-12",
+    "level": "L4",
+    "target_age_months": 66,
+    "focus_vocabulary": [
+      "lantern",
+      "string",
+      "take away",
+      "minus",
+      "left",
+      "count back",
+      "how many more",
+      "post",
+      "bridge",
+      "equals"
+    ],
+    "math_plan_id": "M31",
+    "language_reading_versions": {
+      "en": "lanterns-for-the-little-bridge/v1/en",
+      "zh-Hans": "lanterns-for-the-little-bridge/v1/zh-Hans"
+    },
+    "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v1/lanterns-for-the-little-bridge-v1.pdf",
+    "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v1/lanterns-for-the-little-bridge-v1-booklet.pdf",
+    "cover": "covers/lanterns-for-the-little-bridge-v1.jpg",
+    "translations": {
+      "en": {
+        "title": "Lanterns for the Little Bridge",
+        "description": "On Lantern Festival evening, Wukong and Jade Rabbit hang eighteen red lanterns. Ao Bing borrows five to light the dark little bridge, and Jade Rabbit shows Wukong how to count back and write a minus sign. How many more lanterns will light all twelve posts?"
+      },
+      "zh": {
+        "title": "小桥亮起来",
+        "description": "元宵节傍晚，悟空和玉兔挂了十八盏红灯笼。敖丙借走五盏，去照亮黑乎乎的小桥；玉兔教悟空往回数，还认识了减号。小桥有十二根柱子，还要几盏灯笼才能全亮起来？"
+      }
+    },
+    "description": "元宵节傍晚，悟空和玉兔挂了十八盏红灯笼。敖丙借走五盏，去照亮黑乎乎的小桥；玉兔教悟空往回数，还认识了减号。小桥有十二根柱子，还要几盏灯笼才能全亮起来？",
+    "description_en": "On Lantern Festival evening, Wukong and Jade Rabbit hang eighteen red lanterns. Ao Bing borrows five to light the dark little bridge, and Jade Rabbit shows Wukong how to count back and write a minus sign. How many more lanterns will light all twelve posts?",
+    "keywords": "悟空 玉兔 敖丙 元宵节 灯笼 小桥 木柱 减法 减号 拿走 还剩几个 往回数 还要几个 一一对应 小黑板 算式 月亮 数学启蒙 Wukong Jade Rabbit Ao Bing Lantern Festival lanterns little bridge posts subtraction minus take away how many left count back how many more one to one chalkboard number sentence moon early math",
+    "languages": {
+      "en": {
+        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v1/lanterns-for-the-little-bridge-v1.pdf",
+        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v1/lanterns-for-the-little-bridge-v1-booklet.pdf",
+        "cover": "covers/lanterns-for-the-little-bridge-v1.jpg"
+      },
+      "zh-Hans": {
+        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v1/lanterns-for-the-little-bridge-v1-zh-Hans.pdf",
+        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v1/lanterns-for-the-little-bridge-v1-zh-Hans-booklet.pdf",
+        "cover": "covers/lanterns-for-the-little-bridge-v1-zh-Hans.jpg"
+      }
+    }
+  },
+  {
     "id": "bull-kings-box-bowling",
     "title": "Bull King’s Box Bowling",
     "title_zh": "牛魔王的纸箱保龄球",
