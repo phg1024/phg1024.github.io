@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Preface · The Agent Runtime</title>
+<meta name="description" content="Preface. From The Agent Runtime: Reliable AI agents on machines you own, by Peihong Guo.">
+<link rel="canonical" href="https://phg1024.github.io/book/preface/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Preface">
+<meta property="og:description" content="From The Agent Runtime: Reliable AI agents on machines you own, by Peihong Guo.">
+<meta property="og:url" content="https://phg1024.github.io/book/preface/">
+<meta property="og:image" content="https://phg1024.github.io/images/book/card-web.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f2e7'/%3E%3Cpath d='M8 42 32 54 56 42 32 30Z' fill='none' stroke='%231f3a5f' stroke-width='3.5'/%3E%3Cpath d='M8 30 32 42 56 30 32 18Z' fill='none' stroke='%232a78d6' stroke-width='3.5'/%3E%3Crect x='26' y='14' width='12' height='12' fill='%23e8743b'/%3E%3C/svg%3E">
+<link rel="next" href="/book/part-1-the-process/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script async src="/js/ga.js"></script>
+<style>
+/* Shared by /book/ (src/book.njk) and the book's pages (book-chapter.njk): the book's own look,
+   from aos-book/figures/STYLE.md and the cover. Cream paper, ink blue, model orange, runtime blue;
+   IBM Plex Sans Condensed for headings, Literata for text, JetBrains Mono for records and labels. */
+:root {
+  --bg: #f7f2e7;          /* cream paper */
+  --surface: #fbf8f1;     /* cards, lifted a little off the paper */
+  --soft: #efe8d8;        /* panels and wells */
+  --text: #1f3a5f;        /* ink blue */
+  --muted: #6b7380;
+  --faint: #8d929a;
+  --line: #d9d0bd;
+  --accent: #2a78d6;      /* runtime blue: links */
+  --orange: #e8743b;      /* model orange: eyebrows, the primary button, the subtitle */
+  --orange-ink: #c4561f;  /* orange for small text on cream */
+  --wash-blue: #dfe9f6;
+  --wash-orange: #fbe3d4;
+  --nav: rgba(239, 232, 216, 0.92);
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --serif: var(--body);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #172433;
+    --surface: #1d2d40;
+    --soft: #1b2a3b;
+    --text: #efe8d8;
+    --muted: #a7b0bc;
+    --faint: #7f8a98;
+    --line: #34465c;
+    --accent: #7fb0ea;
+    --orange-ink: #e8743b;
+    --wash-blue: #23395a;
+    --wash-orange: #4a2d1f;
+    --nav: rgba(23, 36, 51, 0.92);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--body);
+  -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 720px; margin-left: auto; margin-right: auto; }
+.wrap.narrow { max-width: 768px; }
+
+/* Nav: a cream bar, a shade darker than the paper. */
+nav { position: sticky; top: 0; z-index: 10; background: var(--nav);
+  backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 20px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 600 18px var(--display); white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 24px; height: 24px; flex: none; }
+nav .links { margin-left: auto; display: flex; gap: 22px; font: 500 15px var(--display); letter-spacing: 0.02em; }
+nav .links a { color: var(--muted); white-space: nowrap; }
+nav .links a:hover { color: var(--text); text-decoration: none; }
+@media (max-width: 720px) { nav .links a.optional { display: none; } }
+@media (max-width: 560px) { .brand .bt { display: none; } nav .links { gap: 18px; } }
+
+footer { background: var(--soft); border-top: 1px solid var(--line); color: var(--muted); font: 15px var(--display); padding: 26px 0; }
+footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a { color: var(--text); }
+footer .links { display: flex; gap: 18px; }
+
+.reader { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+.reader > header { padding: 52px 0 10px; }
+.kicker { display: flex; align-items: center; gap: 12px; font: 500 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); margin: 0 0 12px; }
+.kicker::before { content: ""; width: 28px; height: 2px; background: var(--orange); flex: none; }
+.reader h1 { font-size: clamp(34px, 5.2vw, 48px); line-height: 1.06; letter-spacing: -0.005em; margin: 0 0 8px; }
+.part-page .reader h1 { font-size: clamp(38px, 6vw, 56px); }
+article { font-size: 18px; line-height: 1.7; padding-bottom: 24px; }
+article p, article ul, article ol { margin: 0 0 1.1em; }
+article li { margin-bottom: 0.35em; }
+article h2 { font-size: 28px; line-height: 1.2; margin: 2.2em 0 0.6em; scroll-margin-top: 72px; }
+article h3 { font-size: 21px; line-height: 1.3; margin: 1.8em 0 0.5em; scroll-margin-top: 72px; }
+article a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 2px; }
+article blockquote { margin: 1.6em 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--orange); font: italic 20px/1.5 var(--serif); }
+article blockquote p { margin: 0; }
+code { font: 0.86em var(--mono); background: var(--soft); border: 1px solid var(--line); padding: 0.08em 0.32em; border-radius: 5px; overflow-wrap: anywhere; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 1.4em; overflow-x: auto; line-height: 1.5; -webkit-overflow-scrolling: touch; }
+pre code { background: none; border: 0; padding: 0; font-size: 14px; overflow-wrap: normal; white-space: pre; }
+.token.comment { color: var(--faint); }
+.token.string, .token.char { color: var(--orange-ink); }
+.token.keyword, .token.builtin { color: var(--accent); font-weight: 500; }
+.table-scroll { overflow-x: auto; margin: 0 0 1.4em; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; font-size: 15px; line-height: 1.45; min-width: 100%; }
+th, td { padding: 9px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+thead th { border-top: 0; font: 600 14px var(--display); letter-spacing: 0.03em; background: var(--soft); white-space: nowrap; }
+td code { overflow-wrap: normal; white-space: nowrap; }
+figure { margin: 2em 0; }
+/* Figures are drawn on cream; keep them on cream in dark mode too. */
+figure img { width: 100%; border-radius: 8px; background: #f7f2e7; border: 1px solid var(--line); }
+figcaption { font: 15px/1.5 var(--display); color: var(--muted); margin-top: 10px; }
+sup.fn { font: 600 0.68em var(--display); line-height: 0; vertical-align: super; }
+sup.fn a { text-decoration: none; color: var(--orange-ink); padding: 0 1px; }
+sup.fn a:hover { text-decoration: underline; }
+.footnotes { margin: 3em 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.6; }
+.footnotes ol { margin: 0; padding-left: 1.4em; }
+.footnotes li::marker { font: 600 14px var(--display); color: var(--orange-ink); }
+.footnotes a.back { text-decoration: none; margin-left: 2px; }
+:target { scroll-margin-top: 72px; }
+.footnotes li:target { background: var(--soft); border-radius: 6px; outline: 6px solid var(--soft); }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 40px 0 64px; }
+.pager a, .pager > span { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; background: var(--surface); color: var(--text); min-width: 0; }
+.pager a:hover { border-color: var(--accent); text-decoration: none; }
+.pager .dir { display: block; font: 500 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); }
+.pager .t { display: block; font: 600 18px var(--display); margin-top: 2px; }
+.pager .next { text-align: right; grid-column: 2; }
+.pager > span { visibility: hidden; }
+.pager .coming .dir { color: var(--faint); }
+.pager .coming .sub { display: block; font: 15px var(--display); color: var(--accent); margin-top: 2px; }
+@media (max-width: 560px) {
+  .brand .bt { display: none; }
+  .reader { padding: 0 18px; }
+  article { font-size: 17px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { grid-column: 1; }
+  .pager > span { display: none; }
+}
+</style>
+</head>
+<body class="front-page">
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/book/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 42 32 54 56 42 32 30Z" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M8 30 32 42 56 30 32 18Z" fill="none" stroke="#2a78d6" stroke-width="3.5"/><rect x="26" y="14" width="12" height="12" fill="#e8743b"/></svg>
+      <span class="bt">The Agent Runtime</span>
+    </a>
+    <span class="links">
+      <a href="/book/#contents">Contents</a><a href="/book/part-1-the-process/" rel="next">Part I →</a>
+    </span>
+  </div>
+</nav>
+
+<main class="reader">
+  <header>
+    <h1>Preface</h1>
+  </header>
+  <article>
+<p>I believe everyone should be able to build their own AI agents. Building
+one is only the beginning, though. Once an agent does real work, you
+want a record of what it has done, limits on what it is allowed to do, a
+way to recover its work when it fails, and a check on its results that
+does not rest on its own report. You also want the system to stay yours
+when you change the model, the provider or even the whole agent harness.
+Those needs are what led me to build AOS, a runtime that holds AI agents
+to explicit records and rules, and to write this book.</p>
+<p>The last of those needs is the hardest to meet today, because much of
+the machine intelligence people use is rented: a model behind someone
+else's API, reached through someone else's product, under someone else's
+prices and policies. Renting intelligence is not the same as owning it.
+Four questions show how much of it a person really has:</p>
+<ul>
+<li><strong>Affordability.</strong> Can a person pay for as much of it as the work
+needs?</li>
+<li><strong>Accessibility.</strong> Can a person use it without being a specialist?</li>
+<li><strong>Ownership.</strong> Does the person own the model, the data and the place
+where the work runs?</li>
+<li><strong>Autonomy.</strong> Does the work go on if one provider changes its price,
+its policy or its product?</li>
+</ul>
+<p>Falling token prices are answering the first question, and products that
+need no technical skill to use are answering the second, so renting can
+meet both. Only the last two separate renting from owning. This book is
+about part of those two, and it does not argue against renting. It
+argues for knowing what you rent, for keeping what you cannot afford to
+lose, and for one ability in particular: building the agent yourself.
+Most people meet agents as products, each built by someone else, with
+its loop, its tools and its rules decided for them. The model inside an
+agent is hard to make. The layer around it is not: its core is ordinary
+software that one person can write, read and change. Anyone who can
+build that layer is no longer limited to the agents others choose to
+offer, and keeps the records and rules they control when a provider
+changes its models or its rules.</p>
+<p>That is not a hypothetical worry. On 18 December 2026 Anthropic, whose
+hosted models helped write this book, announced that from its next Opus
+model Claude would block work on LLM pretraining: training data,
+tokenizers, model architectures, optimizers and scaling. It gave safety
+as the reason, said blocked work would fall back to an earlier Claude
+model, automatically in its apps and by opt-in on its API, and said the
+limits apply to its released models, not to its internal research
+models. This book does no LLM pretraining, but whether a given request
+falls under those limits is the provider's judgment, not the user's.
+That is what renting means: the provider decides what the intelligence
+it rents out will do, and can change that from one model to the next.
+AOS and this book came before the announcement: AOS began in April 2026,
+and the book in July. I started both because work built on rented
+intelligence can be changed by a decision its builder does not make, and
+the announcement is one such decision.</p>
+<p>With open-weight models, a person can own the whole stack, under the
+model's license. Every model that drove an agent in this book was
+trained by someone else, but the main one is published as open weights,
+and the counted runs used a 4-bit copy of it on one desktop GPU I
+own. You can keep running the copy you have, under the license
+it came with, while you decide whether to adopt the next one.</p>
+<p>What the model does not bring is the layer around it: where an agent's
+state lives, what it may touch, what it may spend, what survives a
+crash, and who decides whether its result counts. That layer is this
+book's subject. The book builds one, a source-available runtime in Go
+called AOS,<sup class="fn"><a href="#fn-license" id="fnref-license">1</a></sup> so that you can build your own, with AOS or
+without it. AOS has a small agent loop of its own, and a different
+harness, such as Claude Code, Codex or pi, can run under it as one
+worker. AOS does not depend on any model provider. Models plug in below
+it as drivers: one for any server that speaks the common chat
+completions API, and one each for Anthropic's and OpenAI's own APIs. One
+small workflow ran under the same contracts on the local model and on
+two hosted ones (Chapter 9). The counted runs of Chapters 12 to 16, and
+the comparison with pi in Chapter 17, ran entirely on owned parts: open
+weights you hold, a runtime you run, and records you keep, on machines I
+own.</p>
+<h2 id="the-argument">The argument</h2>
+<p>The layer around the model matters because of questions a model cannot
+answer about its own work. Suppose an agent's work passes its check, and
+then the agent rewrites the work. Does the pass still count? A prompt
+can ask the agent to leave passed work alone, but it cannot make the
+agent comply, and the agent's own account of what it changed is not
+evidence. Settling the question takes a record, kept outside the model,
+of which version of the work was checked. In AOS the pass once still
+counted; Chapter 11 shows the probe that found it, and the hash that now
+marks such a verdict stale. Questions like that one, about what a system
+can still prove after an agent errs, crashes or says it is done too
+early, lead to the book's argument:</p>
+<blockquote>
+<p>Reliable agent execution is a runtime systems problem, not primarily a
+prompt-loop problem.</p>
+</blockquote>
+<p>The claim holds even when there is only one agent. A single long-running
+agent still needs durable state, bounded authority, recovery, budgets,
+and an audit trail. Whether to add more agents is a separate question,
+and the book answers it with one rule, which the field studies test:</p>
+<blockquote>
+<p>Begin with one durable agent, and add roles only when authority,
+recovery or independent judgment needs a separate contract.</p>
+</blockquote>
+<p>Parallel workers meet a stricter bar: add them only when the partition
+is explicit and the measured benefit exceeds the cost of coordination
+and integration.</p>
+<p>If reliability is a runtime problem, that also changes where an
+explanation of agents should start. AI agents are usually introduced
+from the inside out: start with a model, provide tools, add a loop, and
+gradually increase autonomy. This book works from the outside in.</p>
+<p>It begins with the runtime that contains the model: process identity,
+lifecycle state, durable artifacts, communication, permissions, budgets,
+supervision, and audit history. The worker inside that runtime may be
+probabilistic. The contracts around it should be explicit and
+deterministic wherever possible.</p>
+<p>That list will look familiar to anyone who has studied operating
+systems. Much of an operating system is there because programs crash,
+overreach and compete for what they share, and cannot be trusted to keep
+their own records. An agent fails in the same ways, so this book borrows
+an operating system's vocabulary: an agent is a process, its context is
+memory, its permissions are capabilities, and its messages are mail.
+That is why the runtime is called AOS, short for Agent Operating System.</p>
+<p>The analogy is a tool, not a destination. Agents are not CPU processes,
+model calls are not machine instructions, and a file-backed prototype is
+not a production kernel. But process isolation, capability-based
+authority, message passing, durable storage, scheduling and supervision
+give precise language for failure modes that otherwise disappear into
+prompts. Each runtime chapter starts from an idea of this kind, and
+Chapter 17 says where the analogy broke.</p>
+<p>The chapters test the argument one primitive at a time, and it is worth
+saying early what that testing showed. The contracts were shown to buy
+four things: runs that end in a record saying how and why, authority
+that stays inside its grant, state a successor can continue from, and
+verdicts that no worker writes. They were not shown to buy higher
+scores. In Chapter 5, giving the agent a time budget made no measurable
+difference to its score on eight benchmark tasks, though so few tasks
+could show only a large one. What it did change was how runs ended:
+without it the harness killed five of 24 trials, and with it none of 48.
+In Chapter 12, across sixteen terminal tasks, the AOS agent as
+configured passed 35 of 48 trials to a reference agent's 28, but the run
+cannot say whether the runtime's deadline made the difference or the
+rest of the agent did: its tools, a default limit on each command, and a
+prompt rule telling it to write a rough answer early and then improve
+it. The claim above is about what makes a run legible, bounded and
+recoverable, not about what makes it score.</p>
+<p>A benefit from more agents was not shown either. Part III builds
+supervision and mail for teams of agents, and Chapter 10 the workflow
+graph that says who may delegate to whom. In the book's two comparisons
+of a team with one agent, the one agent won both. On a repository
+migration the team's median trial took more than twice as long as the
+one agent's, 958 seconds against 449. The lab's model server answers one
+request at a time, but that was not the whole reason: the team asked for
+about twice as much model work, and its records show that even with a
+slot for every call, the calls it had to make in order would have taken
+longer than the one agent's whole run, at the speed each call ran there
+(Chapter 16). On a model-training job, both of the single agent's
+campaigns found better models than both of a five-role team's, most
+likely because the agent changed the model and the team, whose
+supervisor delegated recipes, never did (Chapter 14). Two comparisons
+cannot show that teams never help, only that neither of these jobs
+needed one. Read Part III and Chapter 10 as what a team needs if you
+have one, not as a case for having one.</p>
+<p>How well an agent does its work and what can be shown about its run are
+different questions, and the difference also separates this book from
+coding agents. A harness such as Claude Code, Codex or pi is first a
+worker: a model, its tools and the loop that drives them, the part that
+does the work. Some harnesses now also ship parts of the layer around a
+worker, such as sandboxes, permission modes, hooks and sessions that can
+be resumed, but those parts live inside the harness, for the person
+running it. This book is about that layer kept outside any worker, as
+records another program can check: what must still hold when the model
+is wrong.</p>
+<p>A harness can also run under AOS as one worker (Chapter 9). In Chapter
+17, pi ran ten trials alone and ten under AOS on one task, and the
+scores did not separate. Both arms were graded by the same check, which
+pi could not touch. Only under AOS did the runtime write each killed
+run's end into its own records, refuse pi the files it was told not to
+use, and refuse to record a run as done until that check had passed: pi
+said it was done in all ten, and the runtime accepted the four that
+passed and refused the other six. AOS could not cap pi's tokens, though:
+pi's model calls never passed through AOS's driver. For a single coding
+task at a desk, the harness alone is the simpler tool; the layer is for
+runs that are long, unattended, interrupted, or judged by someone other
+than the agent (Chapters 17 and 18).</p>
+<h2 id="who-this-book-is-for">Who this book is for</h2>
+<p>This book is for engineers who build or run agent systems. You may have
+written a tool-using agent and watched it lose track of its own state,
+or you may run coding agents for a team and need to know what they did,
+what they were allowed to do, and what a crash leaves behind. You may
+also want to run agents on hardware you control, with their state and
+their records in your hands rather than a provider's.</p>
+<p>You should be comfortable with:</p>
+<ul>
+<li>how a model is called through an API, and what a tool call is;</li>
+<li>processes, files and permissions on Unix;</li>
+<li>the basic ideas of distributed systems: retries, timeouts, locks.</li>
+</ul>
+<p>You do not need to have built an agent framework, and you do not need to
+know operating-system internals. Each chapter explains the idea it
+borrows before using it. Terms are defined where they first appear and
+collected in the Glossary.</p>
+<p>This is not an introduction to prompting or to any one framework. The
+examples come from AOS, a research prototype, but the goal is not to
+persuade you to adopt it. It is to give you a systems model you can
+carry into any agent stack.</p>
+<h2 id="how-the-book-is-organized">How the book is organized</h2>
+<p>The book has six parts.</p>
+<ul>
+<li><strong>Part I, The Process (Chapters 1–3).</strong> What an agent is to a runtime,
+and where its state lives.</li>
+<li><strong>Part II, Boundaries (Chapters 4–5).</strong> What an agent may touch, and
+how much it may spend.</li>
+<li><strong>Part III, Failure and Coordination (Chapters 6–8).</strong> How to see what
+happened, recover from a failure, and communicate without shared
+context.</li>
+<li><strong>Part IV, The Model and the Contract (Chapters 9–11).</strong> How the
+runtime holds a model, a workflow and a verdict.</li>
+<li><strong>Part V, Field Studies (Chapters 12–16).</strong> Five real workloads, each
+testing specific contracts from Parts I–IV, with what they changed and
+what they did not.</li>
+<li><strong>Part VI, What Carries Over (Chapters 17–18).</strong> Where the
+operating-system analogy breaks, and what to build first.</li>
+</ul>
+<p>One question runs through the book. Chapter 1 opens on a coding agent
+that crashes after forty minutes and asks what, exactly, the system can
+resume. Each chapter in Parts I to III answers one piece of that
+question, and Part IV adds what the runtime holds but does not control.
+The field studies test the answers on real work, and the last chapter
+returns to the crash.</p>
+<h2 id="how-to-read-it">How to read it</h2>
+<p>Parts I to IV are best read in order; each chapter builds on the
+contracts before it. A runtime chapter has the same shape throughout:</p>
+<ul>
+<li>the idea from operating systems or distributed systems;</li>
+<li>what changes when the process is an agent;</li>
+<li>the contract, as a short list of rules;</li>
+<li>how AOS implements each rule;</li>
+<li>its limits, and a portable pattern you can apply elsewhere.</li>
+</ul>
+<p>The field studies in Part V can be read in any order once you have read
+the chapters they test. Each says under &quot;The question&quot;, near its start,
+which earlier chapters it builds on.</p>
+<p>If you mainly want to build, Chapter 2 drives the first piece of a
+runtime, a process record, through a short test you can run, and Chapter
+18 gives an order for building the rest.</p>
+<p>One qualification reaches across Parts III to V. Replay, Chapter 6's
+check that the records explain a run, re-executes only single-agent
+runs with no restart and no mail. The multi-agent runs of Chapters 8,
+13 and 14, and every trial of Chapter 16, can be reconstructed from
+their records but not re-executed.</p>
+<h2 id="evidence">Evidence</h2>
+<p>The book describes AOS
+<a href="https://github.com/phg1024/aos/tree/v0.1.19"><code>v0.1.19</code></a> (commit
+2726ec3), which builds with Go 1.26, and links to its code. Chapter 9
+alone cites <code>v0.1.20</code>, which adds a driver for OpenAI's Responses API.
+Chapters with live runs name the model behind each counted run, and
+their end sections say where the runs' records are kept. Most are
+published with the code; where a chapter's are not, it says so.</p>
+<p>Each runtime chapter ends with an <strong>Evidence</strong> section that labels every
+rule:</p>
+<ul>
+<li><strong>Implemented</strong> means the behavior exists in <code>v0.1.19</code> (<code>v0.1.20</code>
+for Chapter 9) and has a relevant automated test. Behavior that is in
+the code with no such test is called <em>in code, untested</em>, and is not
+labeled Implemented.</li>
+<li><strong>Demonstrated</strong> means the behavior has been exercised in a curated
+workflow or a live run but is not a stable production guarantee.</li>
+<li><strong>Proposed</strong> means it is a design direction, not an end-to-end
+capability.</li>
+</ul>
+<p>The same section names the tests and probes behind each label and says
+briefly how the design got there. Each field study ends with <strong>Run
+notes</strong>: the runs, their dates and code, and what went wrong before the
+counted runs. A field study's runs used the build its Run notes name,
+which may be older than <code>v0.1.19</code>. The body of each chapter states the
+design and the findings; the history is there for readers who want to
+check it.</p>
+<p>The labels and the Run notes are there because a useful architecture
+book should show both the mechanism and the boundary of the evidence
+behind it.</p>
+<p>Owning the stack also means owning the verdict. Most field studies were
+graded by checks the agents could not read, under plans written before
+the first counted run and changed by dated amendments. Each chapter
+describes what the agents could see or change, and where that mattered.
+That is an evaluation you can run yourself, against a check of your own.</p>
+<h2 id="the-lab">The lab</h2>
+<p>Every live run in this book used a model on a local server, except
+Chapter 9's hosted models. Each chapter names the model behind each
+counted run.</p>
+<ul>
+<li><strong><code>qwen3.8-flash-next-nvfp4-nvfp4</code></strong> is the main model: a Qwen model
+quantized to NVFP4, a 4-bit floating-point format. It ran on Strata, a
+local OpenAI-compatible model server, on one GPU, with a context
+window of 262,144 tokens, serving one request at a time. Other
+services also use the server at times, and each chapter states what
+its own records show about that. It reported version 0.1.54 when
+Chapters 12 and 15 checked it. This model is behind Chapter 3's long
+runs and recall evaluations, Chapter 5's counted rerun and the records
+Chapter 6 reads, Chapter 8's live runs, the local arm of Chapter 9's
+comparison, Chapters 12 to 16, and Chapter 17's comparison with pi.</li>
+<li><strong><code>qwen3.8-flash-next-unsloth-ud-q4_k_xl</code></strong> is the same model in
+Unsloth's UD-Q4_K_XL GGUF quantization, served by Strata on a Mac.
+Only the Terminal-Bench pilot that opens Chapter 5 used it.</li>
+<li><strong><code>qwen3.8-flash-next-iq3_s</code></strong>, a 3-bit GGUF quantization of the same
+model on another machine, answered the terminal-UI session that opens
+Chapter 4. That session was a person's request, not a counted run.</li>
+<li><strong><code>claude-sonnet-5-5</code></strong>, reached through Anthropic's Messages API, is
+the hosted model in Chapter 9's first smoke test and comparison.</li>
+<li><strong><code>openai/gpt-6-luna</code></strong>, OpenAI's GPT-6 Luna reached through
+OpenRouter, is the hosted model in Chapter 9's second smoke test and
+its later check of the Responses driver.</li>
+</ul>
+<p>The pre-publication evaluation below also used the main model
+throughout. Sampling settings differ between studies, and each chapter
+gives its own. The machine that served the main model also ran the GPU
+work of Chapters 13 and 14, on a second card.</p>
+<p>Owning the stack has limits and a price. Open weights are not open
+source, and they come with a license. The main model's lets anyone run,
+change and fine-tune it, but a company that runs a model-as-a-service
+business, or an AI coding or office assistant business, needs a separate
+license for commercial use, unless that use stays internal. A model that
+fits on one desktop GPU is also not the strongest there is; the field
+studies say what this one did and did not manage. And even on your own
+machine the model server behaved like something run by someone else:
+other work shared it, an upgrade to the machine's GPU driver stopped a
+campaign, and it needed settings only a person could supply. Chapter 17
+counts what the counted runs cost.</p>
+<p><strong>The pre-publication evaluation.</strong> In December 2026, before
+publication, the finished runtime was run on five scenarios, each a hard
+task: a feature in an unfamiliar codebase, an incident on a running
+service, a data investigation, a port of a small program under injected
+faults and kills, and a bug hunt in a private renderer. Each had three
+counted trials per arm, graded by a grader the agents could not read.
+Where a scenario allowed it, AOS ran against pi, a small coding-agent
+harness (Chapter 12), on the same model; the last scenario also ran AOS
+as one agent and as a team. With three trials an arm, the outcomes do
+not separate AOS from pi. Chapters cite the evaluation only for what its
+records showed about the runtime, as counts. Its tasks and records are
+private and are not published.</p>
+<h2 id="how-this-book-was-made">How this book was made</h2>
+<p>The book itself was built with rented tools and owned records. AOS and
+these chapters were written with hosted coding agents from two
+providers. The project began with OpenAI's Sol model, which built the
+first version of AOS in April 2026 and set up this book's first plan in
+July. From late October, Anthropic's Claude Opus did most of the work,
+because I had a Claude subscription for other projects, not because it
+was visibly better. Several fact-checks of the chapters were also done
+by hosted models. Those tools were rented, and one replaced the other
+partway through. What they produced, the code, the text and the records,
+sits in repositories I own, with every change in their history. The
+hosted agents built and wrote; they were not the agents under test,
+which ran on local copies of the main model except in Chapter 9's hosted
+runs.</p>
+<p>The figures are drawn by scripts in the book's repository. The drawings
+in some of them were generated on my own machine with Black Forest Labs'
+FLUX.3 Klein image model. The cover drawing was made by Codex with
+OpenAI's built-in image generation tool. Every label and number is drawn
+by the scripts.</p>
+<section class="footnotes" aria-label="Notes"><ol><li id="fn-license">I meant to release AOS under the MIT license. After Anthropic&#x27;s announcement of 18 December 2026, described above, I chose instead the MIT + NO CLAUDE license (MITNC-1.0): MIT terms for everyone except Anthropic and its systems. A license that excludes one party is not open source in the OSI sense, so this book calls AOS source-available. <a class="back" href="#fnref-license" aria-label="Back to the text">↩</a></li></ol></section>
+
+  </article>
+  <div class="pager" role="navigation" aria-label="Book pages"><span></span>
+    <a class="next" href="/book/part-1-the-process/"><span class="dir">Next →</span><span class="t">Part I: The Process</span></a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Peihong Guo</span>
+      <span class="links">
+        <a href="/book/">The book</a>
+        <a href="/book/#contents">Contents</a>
+        <a href="/">Home</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

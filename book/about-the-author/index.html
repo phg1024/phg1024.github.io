@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About the Author · The Agent Runtime</title>
+<meta name="description" content="About the Author. From The Agent Runtime: Reliable AI agents on machines you own, by Peihong Guo.">
+<link rel="canonical" href="https://phg1024.github.io/book/about-the-author/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="About the Author">
+<meta property="og:description" content="From The Agent Runtime: Reliable AI agents on machines you own, by Peihong Guo.">
+<meta property="og:url" content="https://phg1024.github.io/book/about-the-author/">
+<meta property="og:image" content="https://phg1024.github.io/images/book/card-web.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f2e7'/%3E%3Cpath d='M8 42 32 54 56 42 32 30Z' fill='none' stroke='%231f3a5f' stroke-width='3.5'/%3E%3Cpath d='M8 30 32 42 56 30 32 18Z' fill='none' stroke='%232a78d6' stroke-width='3.5'/%3E%3Crect x='26' y='14' width='12' height='12' fill='%23e8743b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script async src="/js/ga.js"></script>
+<style>
+/* Shared by /book/ (src/book.njk) and the book's pages (book-chapter.njk): the book's own look,
+   from aos-book/figures/STYLE.md and the cover. Cream paper, ink blue, model orange, runtime blue;
+   IBM Plex Sans Condensed for headings, Literata for text, JetBrains Mono for records and labels. */
+:root {
+  --bg: #f7f2e7;          /* cream paper */
+  --surface: #fbf8f1;     /* cards, lifted a little off the paper */
+  --soft: #efe8d8;        /* panels and wells */
+  --text: #1f3a5f;        /* ink blue */
+  --muted: #6b7380;
+  --faint: #8d929a;
+  --line: #d9d0bd;
+  --accent: #2a78d6;      /* runtime blue: links */
+  --orange: #e8743b;      /* model orange: eyebrows, the primary button, the subtitle */
+  --orange-ink: #c4561f;  /* orange for small text on cream */
+  --wash-blue: #dfe9f6;
+  --wash-orange: #fbe3d4;
+  --nav: rgba(239, 232, 216, 0.92);
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --serif: var(--body);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #172433;
+    --surface: #1d2d40;
+    --soft: #1b2a3b;
+    --text: #efe8d8;
+    --muted: #a7b0bc;
+    --faint: #7f8a98;
+    --line: #34465c;
+    --accent: #7fb0ea;
+    --orange-ink: #e8743b;
+    --wash-blue: #23395a;
+    --wash-orange: #4a2d1f;
+    --nav: rgba(23, 36, 51, 0.92);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--body);
+  -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 720px; margin-left: auto; margin-right: auto; }
+.wrap.narrow { max-width: 768px; }
+
+/* Nav: a cream bar, a shade darker than the paper. */
+nav { position: sticky; top: 0; z-index: 10; background: var(--nav);
+  backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 20px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 600 18px var(--display); white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 24px; height: 24px; flex: none; }
+nav .links { margin-left: auto; display: flex; gap: 22px; font: 500 15px var(--display); letter-spacing: 0.02em; }
+nav .links a { color: var(--muted); white-space: nowrap; }
+nav .links a:hover { color: var(--text); text-decoration: none; }
+@media (max-width: 720px) { nav .links a.optional { display: none; } }
+@media (max-width: 560px) { .brand .bt { display: none; } nav .links { gap: 18px; } }
+
+footer { background: var(--soft); border-top: 1px solid var(--line); color: var(--muted); font: 15px var(--display); padding: 26px 0; }
+footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a { color: var(--text); }
+footer .links { display: flex; gap: 18px; }
+
+.reader { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+.reader > header { padding: 52px 0 10px; }
+.kicker { display: flex; align-items: center; gap: 12px; font: 500 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); margin: 0 0 12px; }
+.kicker::before { content: ""; width: 28px; height: 2px; background: var(--orange); flex: none; }
+.reader h1 { font-size: clamp(34px, 5.2vw, 48px); line-height: 1.06; letter-spacing: -0.005em; margin: 0 0 8px; }
+.part-page .reader h1 { font-size: clamp(38px, 6vw, 56px); }
+article { font-size: 18px; line-height: 1.7; padding-bottom: 24px; }
+article p, article ul, article ol { margin: 0 0 1.1em; }
+article li { margin-bottom: 0.35em; }
+article h2 { font-size: 28px; line-height: 1.2; margin: 2.2em 0 0.6em; scroll-margin-top: 72px; }
+article h3 { font-size: 21px; line-height: 1.3; margin: 1.8em 0 0.5em; scroll-margin-top: 72px; }
+article a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 2px; }
+article blockquote { margin: 1.6em 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--orange); font: italic 20px/1.5 var(--serif); }
+article blockquote p { margin: 0; }
+code { font: 0.86em var(--mono); background: var(--soft); border: 1px solid var(--line); padding: 0.08em 0.32em; border-radius: 5px; overflow-wrap: anywhere; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 1.4em; overflow-x: auto; line-height: 1.5; -webkit-overflow-scrolling: touch; }
+pre code { background: none; border: 0; padding: 0; font-size: 14px; overflow-wrap: normal; white-space: pre; }
+.token.comment { color: var(--faint); }
+.token.string, .token.char { color: var(--orange-ink); }
+.token.keyword, .token.builtin { color: var(--accent); font-weight: 500; }
+.table-scroll { overflow-x: auto; margin: 0 0 1.4em; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; font-size: 15px; line-height: 1.45; min-width: 100%; }
+th, td { padding: 9px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+thead th { border-top: 0; font: 600 14px var(--display); letter-spacing: 0.03em; background: var(--soft); white-space: nowrap; }
+td code { overflow-wrap: normal; white-space: nowrap; }
+figure { margin: 2em 0; }
+/* Figures are drawn on cream; keep them on cream in dark mode too. */
+figure img { width: 100%; border-radius: 8px; background: #f7f2e7; border: 1px solid var(--line); }
+figcaption { font: 15px/1.5 var(--display); color: var(--muted); margin-top: 10px; }
+sup.fn { font: 600 0.68em var(--display); line-height: 0; vertical-align: super; }
+sup.fn a { text-decoration: none; color: var(--orange-ink); padding: 0 1px; }
+sup.fn a:hover { text-decoration: underline; }
+.footnotes { margin: 3em 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.6; }
+.footnotes ol { margin: 0; padding-left: 1.4em; }
+.footnotes li::marker { font: 600 14px var(--display); color: var(--orange-ink); }
+.footnotes a.back { text-decoration: none; margin-left: 2px; }
+:target { scroll-margin-top: 72px; }
+.footnotes li:target { background: var(--soft); border-radius: 6px; outline: 6px solid var(--soft); }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 40px 0 64px; }
+.pager a, .pager > span { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; background: var(--surface); color: var(--text); min-width: 0; }
+.pager a:hover { border-color: var(--accent); text-decoration: none; }
+.pager .dir { display: block; font: 500 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); }
+.pager .t { display: block; font: 600 18px var(--display); margin-top: 2px; }
+.pager .next { text-align: right; grid-column: 2; }
+.pager > span { visibility: hidden; }
+.pager .coming .dir { color: var(--faint); }
+.pager .coming .sub { display: block; font: 15px var(--display); color: var(--accent); margin-top: 2px; }
+@media (max-width: 560px) {
+  .brand .bt { display: none; }
+  .reader { padding: 0 18px; }
+  article { font-size: 17px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { grid-column: 1; }
+  .pager > span { display: none; }
+}
+</style>
+</head>
+<body class="back-page">
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/book/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 42 32 54 56 42 32 30Z" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M8 30 32 42 56 30 32 18Z" fill="none" stroke="#2a78d6" stroke-width="3.5"/><rect x="26" y="14" width="12" height="12" fill="#e8743b"/></svg>
+      <span class="bt">The Agent Runtime</span>
+    </a>
+    <span class="links">
+      <a href="/book/#contents">Contents</a>
+    </span>
+  </div>
+</nav>
+
+<main class="reader">
+  <header>
+    <h1>About the Author</h1>
+  </header>
+  <article>
+<p>Peihong Guo is a Senior Staff Research Engineer at Meta Reality Labs,
+working on real-time graphics and visual computing. Before joining Meta,
+he completed a PhD in Computer Science at Texas A&amp;M University. He
+received a B.S. in Physics from Peking University in 2010.</p>
+<p>His work moves between machine learning, graphics and drawing: renderers
+and models, embedded gadgets, and crayon picture books. He built AOS, the
+agent runtime this book is built around, with hosted coding agents (the
+Preface says which), and ran the book's experiments on his own machines. He wrote this book because being able to rent
+machine intelligence and being able to own it are not the same, and he
+wanted to know which parts of it a person can own.</p>
+<ul>
+<li>Website: <a href="https://phg1024.github.io">phg1024.github.io</a></li>
+<li>GitHub: <a href="https://github.com/phg1024">github.com/phg1024</a></li>
+</ul>
+
+  </article>
+  <div class="pager" role="navigation" aria-label="Book pages"><span></span>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Peihong Guo</span>
+      <span class="links">
+        <a href="/book/">The book</a>
+        <a href="/book/#contents">Contents</a>
+        <a href="/">Home</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AOS · The Agent Runtime</title>
+<meta name="description" content="AOS is a source-available research runtime for AI agents, written in Go: the runtime the book The Agent Runtime studies.">
+<link rel="canonical" href="https://phg1024.github.io/book/aos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AOS: the runtime The Agent Runtime builds">
+<meta property="og:description" content="AOS is a source-available research runtime for AI agents, written in Go: the runtime the book The Agent Runtime studies.">
+<meta property="og:url" content="https://phg1024.github.io/book/aos/">
+<meta property="og:image" content="https://phg1024.github.io/images/book/card-web.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f2e7'/%3E%3Cpath d='M8 42 32 54 56 42 32 30Z' fill='none' stroke='%231f3a5f' stroke-width='3.5'/%3E%3Cpath d='M8 30 32 42 56 30 32 18Z' fill='none' stroke='%232a78d6' stroke-width='3.5'/%3E%3Crect x='26' y='14' width='12' height='12' fill='%23e8743b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script async src="/js/ga.js"></script>
+<style>
+/* Shared by /book/ (src/book.njk) and the book's pages (book-chapter.njk): the book's own look,
+   from aos-book/figures/STYLE.md and the cover. Cream paper, ink blue, model orange, runtime blue;
+   IBM Plex Sans Condensed for headings, Literata for text, JetBrains Mono for records and labels. */
+:root {
+  --bg: #f7f2e7;          /* cream paper */
+  --surface: #fbf8f1;     /* cards, lifted a little off the paper */
+  --soft: #efe8d8;        /* panels and wells */
+  --text: #1f3a5f;        /* ink blue */
+  --muted: #6b7380;
+  --faint: #8d929a;
+  --line: #d9d0bd;
+  --accent: #2a78d6;      /* runtime blue: links */
+  --orange: #e8743b;      /* model orange: eyebrows, the primary button, the subtitle */
+  --orange-ink: #c4561f;  /* orange for small text on cream */
+  --wash-blue: #dfe9f6;
+  --wash-orange: #fbe3d4;
+  --nav: rgba(239, 232, 216, 0.92);
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --serif: var(--body);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #172433;
+    --surface: #1d2d40;
+    --soft: #1b2a3b;
+    --text: #efe8d8;
+    --muted: #a7b0bc;
+    --faint: #7f8a98;
+    --line: #34465c;
+    --accent: #7fb0ea;
+    --orange-ink: #e8743b;
+    --wash-blue: #23395a;
+    --wash-orange: #4a2d1f;
+    --nav: rgba(23, 36, 51, 0.92);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--body);
+  -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 720px; margin-left: auto; margin-right: auto; }
+.wrap.narrow { max-width: 768px; }
+
+/* Nav: a cream bar, a shade darker than the paper. */
+nav { position: sticky; top: 0; z-index: 10; background: var(--nav);
+  backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 20px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 600 18px var(--display); white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 24px; height: 24px; flex: none; }
+nav .links { margin-left: auto; display: flex; gap: 22px; font: 500 15px var(--display); letter-spacing: 0.02em; }
+nav .links a { color: var(--muted); white-space: nowrap; }
+nav .links a:hover { color: var(--text); text-decoration: none; }
+@media (max-width: 720px) { nav .links a.optional { display: none; } }
+@media (max-width: 560px) { .brand .bt { display: none; } nav .links { gap: 18px; } }
+
+footer { background: var(--soft); border-top: 1px solid var(--line); color: var(--muted); font: 15px var(--display); padding: 26px 0; }
+footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a { color: var(--text); }
+footer .links { display: flex; gap: 18px; }
+
+.reader { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+.reader > header { padding: 56px 0 8px; }
+.eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; text-wrap: balance; font: 500 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); }
+.eyebrow .nw { white-space: nowrap; }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--orange); flex: none; }
+.reader h1 { font-size: clamp(46px, 6.6vw, 72px); line-height: 1.02; margin: 0 0 18px; }
+article { font-size: 18px; line-height: 1.7; padding-bottom: 40px; }
+article p { margin: 0 0 1.1em; }
+article h2 { font-size: 28px; line-height: 1.2; margin: 2em 0 0.6em; }
+article a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 2px; }
+.gives { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.gives li { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 14px 18px; font-size: 17px; line-height: 1.6; }
+.gives strong { font: 600 19px var(--display); }
+.gives .where { white-space: nowrap; color: var(--muted); font: 15px var(--display); }
+.gives .where a { color: var(--accent); }
+code { font: 0.86em var(--mono); background: var(--soft); border: 1px solid var(--line); padding: 0.08em 0.32em; border-radius: 5px; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 0 0 1.3em; overflow-x: auto; line-height: 1.55; -webkit-overflow-scrolling: touch; }
+pre code { background: none; border: 0; padding: 0; font-size: 14px; white-space: pre; }
+.links-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
+.links-row a { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: 600 16px var(--display); text-decoration: none; }
+.links-row a:hover { border-color: var(--accent); color: var(--accent); }
+.links-row a.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
+.links-row a.primary:hover { background: #d9652d; color: #fff; }
+@media (max-width: 560px) {
+  .brand .bt { display: none; }
+  .reader { padding: 0 18px; }
+  article { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/book/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 42 32 54 56 42 32 30Z" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M8 30 32 42 56 30 32 18Z" fill="none" stroke="#2a78d6" stroke-width="3.5"/><rect x="26" y="14" width="12" height="12" fill="#e8743b"/></svg>
+      <span class="bt">The Agent Runtime</span>
+    </a>
+    <span class="links">
+      <a href="/book/">The book</a>
+      <a href="/book/#contents">Contents</a>
+      <a href="https://github.com/phg1024/aos">GitHub</a>
+    </span>
+  </div>
+</nav>
+
+<main class="reader">
+  <header>
+    <p class="eyebrow"><span>AOS · the runtime this book builds · <span class="nw">source-available</span> (MIT + No Claude), in Go</span></p>
+    <h1>AOS</h1>
+  </header>
+  <article>
+    <p>
+      AOS is a research runtime for AI agents, written in Go. It keeps what an agent cannot afford to
+      lose outside the model, in records the runtime owns: where its state lives, what it may touch,
+      what it may spend, what survives a crash, and who decides whether its result counts. Models plug
+      in below the kernel as replaceable drivers, local or hosted.
+    </p>
+    <p>
+      It is the runtime <em>The Agent Runtime</em> studies. Each chapter of the book pins the AOS version
+      it describes and links to the code, so you can read the chapter beside the source.
+    </p>
+
+    <h2>What it gives an agent</h2>
+    <ul class="gives">
+      <li><strong>A process record.</strong> Every agent is a process with a lifecycle the kernel enforces, an
+        exit it records, and an event log the process table is rebuilt from. <span class="where">(Chapters <a href="/book/01-agents-need-a-runtime/">1</a>–2)</span></li>
+      <li><strong>Durable state.</strong> Checkpoints, write-once artifacts, and compaction that moves old
+        history into storage the agent can search and read back. <span class="where">(Chapter 3)</span></li>
+      <li><strong>Least privilege.</strong> Tools pass one capability check; delegation narrows authority,
+        never widens it. <span class="where">(Chapter 4)</span></li>
+      <li><strong>Budgets.</strong> Steps, tokens and time, enforced by the runtime, not requested of the
+        model. <span class="where">(Chapter 5)</span></li>
+      <li><strong>Recovery.</strong> A killed run can be reaped and recovered from its last checkpoint; a
+        command cut off mid-way is reported to the successor as interrupted, never assumed done.
+        <span class="where">(Chapters 6–7)</span></li>
+      <li><strong>Message passing.</strong> Mailboxes with delivery and reads recorded separately.
+        <span class="where">(Chapter 8)</span></li>
+      <li><strong>Model drivers.</strong> Any OpenAI-compatible chat-completions server (vLLM, Ollama,
+        llama.cpp), the Anthropic Messages API, and the OpenAI Responses API. <span class="where">(Chapter 9)</span></li>
+      <li><strong>Verification outside the worker.</strong> A gate reads the records and the work's hash,
+        not the worker's claim. <span class="where">(Chapter 11)</span></li>
+    </ul>
+
+    <h2>License</h2>
+    <p>
+      AOS is licensed under MIT + NO CLAUDE (MITNC-1.0): MIT terms for everyone except Anthropic, PBC and
+      its systems. Because it excludes one party, it is source-available rather than OSI open source.
+    </p>
+    <p>
+      I meant to release AOS under the MIT license, and chose MITNC-1.0 instead after Anthropic announced, on
+      18 December 2026, that its next Opus model would block work on LLM pretraining.
+    </p>
+
+    <h2>Status</h2>
+    <p>
+      A research prototype, not a product. The current release is <strong>v0.1.20</strong>; the book
+      describes v0.1.19, with Chapter 9 at v0.1.20. The core runtime is implemented and covered by Go tests.
+    </p>
+
+    <h2>Try it</h2>
+    <p>You need Go 1.26 and a model server. With a local model through Ollama:</p>
+<pre><code>git clone https://github.com/phg1024/aos
+cd aos
+AOS_LLM_BACKEND=ollama \
+AOS_LLM_BASE_URL=http://localhost:11434 \
+AOS_LLM_MODEL=your-model-name \
+go run ./cmd/aos-tui --workdir .</code></pre>
+    <p>
+      Replace <code>your-model-name</code> with a model you have pulled. <code>AOS_LLM_BACKEND</code> also takes <code>vllm</code>, <code>openai-compatible</code>,
+      <code>anthropic</code> (key from <code>ANTHROPIC_API_KEY</code>) and <code>openai</code> (key from
+      <code>OPENAI_API_KEY</code>). The README lists every setting.
+    </p>
+    <ul class="links-row">
+      <li><a class="primary" href="https://github.com/phg1024/aos">AOS on GitHub</a></li>
+      <li><a href="https://github.com/phg1024/aos/tags">Releases</a></li>
+      <li><a href="/book/">Start the book</a></li>
+    </ul>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Peihong Guo</span>
+      <span class="links">
+        <a href="/book/">The book</a>
+        <a href="https://github.com/phg1024/aos">GitHub</a>
+        <a href="/">Home</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

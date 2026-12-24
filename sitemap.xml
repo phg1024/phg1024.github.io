@@ -181,10 +181,32 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://phg1024.github.io/blog/ai/the-agent-runtime/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://phg1024.github.io/about/</loc>
   </url>
   <url>
     <loc>https://phg1024.github.io/abra/</loc>
+  </url>
+  <url>
+    <loc>https://phg1024.github.io/book/aos/</loc>
+  </url>
+  <url>
+    <loc>https://phg1024.github.io/book/</loc>
+  </url>
+  <url>
+    <loc>https://phg1024.github.io/book/01-agents-need-a-runtime/</loc>
+  </url>
+  <url>
+    <loc>https://phg1024.github.io/book/about-the-author/</loc>
+  </url>
+  <url>
+    <loc>https://phg1024.github.io/book/part-1-the-process/</loc>
+  </url>
+  <url>
+    <loc>https://phg1024.github.io/book/preface/</loc>
   </url>
   <url>
     <loc>https://phg1024.github.io/bread/</loc>
@@ -232,10 +254,10 @@
     <loc>https://phg1024.github.io/tag/hardware/</loc>
   </url>
   <url>
-    <loc>https://phg1024.github.io/tag/web/</loc>
+    <loc>https://phg1024.github.io/tag/agents/</loc>
   </url>
   <url>
-    <loc>https://phg1024.github.io/tag/agents/</loc>
+    <loc>https://phg1024.github.io/tag/web/</loc>
   </url>
   <url>
     <loc>https://phg1024.github.io/tag/image-processing/</loc>

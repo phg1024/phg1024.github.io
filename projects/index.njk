@@ -16,7 +16,7 @@ description: "Things built and shipped: a bedtime picture book publishing pipeli
     </div>
 
     <div class="row">
-        {%- for project in projects %}
+        {%- for project in projects | live %}
         <div class="col-md-6 mb-4">
             <div class="card h-100 text-left">
                 <a class="personal-project-image-link" href="{{ project.url }}">
@@ -24,7 +24,7 @@ description: "Things built and shipped: a bedtime picture book publishing pipeli
                 </a>
                 <div class="card-body">
                     <h5 class="card-title"><a href="{{ project.url }}">{{ project.name }}</a></h5>
-                    <p class="card-text">{{ project.description }}</p>
+                    <p class="card-text">{{ project.description | safe }}</p>
                 </div>
             </div>
         </div>
