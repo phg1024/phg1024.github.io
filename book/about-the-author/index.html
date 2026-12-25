@@ -117,15 +117,24 @@ figure { margin: 2em 0; }
 /* Figures are drawn on cream; keep them on cream in dark mode too. */
 figure img { width: 100%; border-radius: 8px; background: #f7f2e7; border: 1px solid var(--line); }
 figcaption { font: 15px/1.5 var(--display); color: var(--muted); margin-top: 10px; }
-sup.fn { font: 600 0.68em var(--display); line-height: 0; vertical-align: super; }
-sup.fn a { text-decoration: none; color: var(--orange-ink); padding: 0 1px; }
-sup.fn a:hover { text-decoration: underline; }
-.footnotes { margin: 3em 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.6; }
-.footnotes ol { margin: 0; padding-left: 1.4em; }
-.footnotes li::marker { font: 600 14px var(--display); color: var(--orange-ink); }
-.footnotes a.back { text-decoration: none; margin-left: 2px; }
+/* Notes: the number (a label for a hidden checkbox) sits in the text; the note floats into the
+   right margin on wide screens, and on narrow ones opens under its line when the number is tapped. */
+.sn-ref { font: 600 0.68em var(--display); line-height: 0; vertical-align: super; color: var(--orange-ink); padding: 0 1px; cursor: pointer; }
+.sn-toggle { display: none; }
+.sidenote { font: 15px/1.55 var(--serif); color: var(--muted); overflow-wrap: anywhere; }
+.sidenote .sn-num { font: 600 12px var(--display); color: var(--orange-ink); vertical-align: 0.25em; margin-right: 2px; }
+.sidenote a { color: inherit; }
+.sidenote code { font-size: 0.82em; }
+@media (min-width: 1220px) {
+  .sn-ref { cursor: default; }
+  .sidenote { float: right; clear: right; width: 220px; margin: 0.25em -252px 0.9em 0; padding-left: 12px; border-left: 2px solid var(--line); }
+}
+@media (max-width: 1219.98px) {
+  .sidenote { display: none; }
+  .sn-ref { background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-left: 1px; }
+  .sn-toggle:checked + .sidenote { display: block; margin: 0.6em 0 0.8em; padding: 10px 14px; background: var(--soft); border-left: 2px solid var(--orange); border-radius: 0 8px 8px 0; }
+}
 :target { scroll-margin-top: 72px; }
-.footnotes li:target { background: var(--soft); border-radius: 6px; outline: 6px solid var(--soft); }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 40px 0 64px; }
 .pager a, .pager > span { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; background: var(--surface); color: var(--text); min-width: 0; }
 .pager a:hover { border-color: var(--accent); text-decoration: none; }

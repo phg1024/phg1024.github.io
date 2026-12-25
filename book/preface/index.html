@@ -118,15 +118,24 @@ figure { margin: 2em 0; }
 /* Figures are drawn on cream; keep them on cream in dark mode too. */
 figure img { width: 100%; border-radius: 8px; background: #f7f2e7; border: 1px solid var(--line); }
 figcaption { font: 15px/1.5 var(--display); color: var(--muted); margin-top: 10px; }
-sup.fn { font: 600 0.68em var(--display); line-height: 0; vertical-align: super; }
-sup.fn a { text-decoration: none; color: var(--orange-ink); padding: 0 1px; }
-sup.fn a:hover { text-decoration: underline; }
-.footnotes { margin: 3em 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.6; }
-.footnotes ol { margin: 0; padding-left: 1.4em; }
-.footnotes li::marker { font: 600 14px var(--display); color: var(--orange-ink); }
-.footnotes a.back { text-decoration: none; margin-left: 2px; }
+/* Notes: the number (a label for a hidden checkbox) sits in the text; the note floats into the
+   right margin on wide screens, and on narrow ones opens under its line when the number is tapped. */
+.sn-ref { font: 600 0.68em var(--display); line-height: 0; vertical-align: super; color: var(--orange-ink); padding: 0 1px; cursor: pointer; }
+.sn-toggle { display: none; }
+.sidenote { font: 15px/1.55 var(--serif); color: var(--muted); overflow-wrap: anywhere; }
+.sidenote .sn-num { font: 600 12px var(--display); color: var(--orange-ink); vertical-align: 0.25em; margin-right: 2px; }
+.sidenote a { color: inherit; }
+.sidenote code { font-size: 0.82em; }
+@media (min-width: 1220px) {
+  .sn-ref { cursor: default; }
+  .sidenote { float: right; clear: right; width: 220px; margin: 0.25em -252px 0.9em 0; padding-left: 12px; border-left: 2px solid var(--line); }
+}
+@media (max-width: 1219.98px) {
+  .sidenote { display: none; }
+  .sn-ref { background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-left: 1px; }
+  .sn-toggle:checked + .sidenote { display: block; margin: 0.6em 0 0.8em; padding: 10px 14px; background: var(--soft); border-left: 2px solid var(--orange); border-radius: 0 8px 8px 0; }
+}
 :target { scroll-margin-top: 72px; }
-.footnotes li:target { background: var(--soft); border-radius: 6px; outline: 6px solid var(--soft); }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 40px 0 64px; }
 .pager a, .pager > span { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; background: var(--surface); color: var(--text); min-width: 0; }
 .pager a:hover { border-color: var(--accent); text-decoration: none; }
@@ -225,7 +234,7 @@ it came with, while you decide whether to adopt the next one.</p>
 state lives, what it may touch, what it may spend, what survives a
 crash, and who decides whether its result counts. That layer is this
 book's subject. The book builds one, a source-available runtime in Go
-called AOS,<sup class="fn"><a href="#fn-license" id="fnref-license">1</a></sup> so that you can build your own, with AOS or
+called AOS,<label for="sn-license" class="sn-ref" id="fnref-license" title="Note 1">1</label><input type="checkbox" id="sn-license" class="sn-toggle"><span class="sidenote" id="fn-license" role="note"><span class="sn-num">1</span> I meant to release AOS under the MIT license. After Anthropic's announcement of 18 December 2026, described above, I chose instead the MIT + NO CLAUDE license (MITNC-1.0): MIT terms for everyone except Anthropic and its systems. A license that excludes one party is not open source in the OSI sense, so this book calls AOS source-available.</span> so that you can build your own, with AOS or
 without it. AOS has a small agent loop of its own, and a different
 harness, such as Claude Code, Codex or pi, can run under it as one
 worker. AOS does not depend on any model provider. Models plug in below
@@ -515,7 +524,6 @@ in some of them were generated on my own machine with Black Forest Labs'
 FLUX.3 Klein image model. The cover drawing was made by Codex with
 OpenAI's built-in image generation tool. Every label and number is drawn
 by the scripts.</p>
-<section class="footnotes" aria-label="Notes"><ol><li id="fn-license">I meant to release AOS under the MIT license. After Anthropic&#x27;s announcement of 18 December 2026, described above, I chose instead the MIT + NO CLAUDE license (MITNC-1.0): MIT terms for everyone except Anthropic and its systems. A license that excludes one party is not open source in the OSI sense, so this book calls AOS source-available. <a class="back" href="#fnref-license" aria-label="Back to the text">↩</a></li></ol></section>
 
   </article>
   <div class="pager" role="navigation" aria-label="Book pages"><span></span>
