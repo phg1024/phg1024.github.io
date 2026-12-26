@@ -5,8 +5,58 @@
   <link href="https://phg1024.github.io/feed.xml" rel="self"/>
   <link href="https://phg1024.github.io/"/>
   <id>https://phg1024.github.io/</id>
-  <updated>2026-12-24T00:00:00.000Z</updated>
+  <updated>2026-12-25T00:00:00.000Z</updated>
   <author><name>Peihong Guo</name></author>
+  <entry>
+    <title>No Wires This Time</title>
+    <link href="https://phg1024.github.io/blog/ai/agent-keypad-v2-board/"/>
+    <id>https://phg1024.github.io/blog/ai/agent-keypad-v2-board/</id>
+    <published>2026-12-25T00:00:00.000Z</published>
+    <updated>2026-12-25T00:00:00.000Z</updated>
+    <summary>Every problem on the first agent keypad was a wire I&#39;d soldered by hand. For the second, Claude drew the whole board once, other models checked it, and a factory made every connection. On its first day, every test passed; the only bug was in the test code.</summary>
+    <category term="ai" label="AI"/>
+    <category term="agents" label="Agents"/>
+    <category term="hardware" label="Hardware"/>
+    <content type="html">&lt;h1&gt;No Wires This Time&lt;/h1&gt;
+&lt;p&gt;On Christmas Day I sat with a multimeter and a new circuit board and read out four words, one per power rail: &amp;quot;OL, OL, OL, OL.&amp;quot; Open circuit, no shorts. (At first I thought OL meant zero, which would have meant the opposite.) Then I plugged it in and typed the result to Claude: C1 5 V, C3 3.3 V, and a drive called RP2350 had appeared on the Mac.&lt;/p&gt;
+&lt;p&gt;That drive means the chip, its crystal and the USB port all work. Four weeks earlier, the first version of my agent keypad had greeted me with a dark screen and dead lights, and &lt;a href=&quot;https://phg1024.github.io/blog/ai/agent-keypad-plugged-in/&quot;&gt;nearly every problem that weekend&lt;/a&gt; was a connection: missing, loose, or plugged into the wrong thing. Every one of those connections was a wire I&#39;d soldered myself. This board, so far, doesn&#39;t have any. Claude drew every connection once, other models checked the drawing many times, and a factory made them all. The hard part had moved from the soldering iron to the drawing, and from debugging to checking.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://phg1024.github.io/images/blog/agent-keypad/v2-board.jpg&quot;&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/agent-keypad/v2-board-web.jpg&quot; alt=&quot;The new board from both sides, side by side. Left, the top: fifteen key positions, each with a small light window and two socket holes, a row of labelled solder pads for the screen along the top edge, an outline marked SW16 for the knob at lower right, and the USB-C connector at the top right. Right, the bottom: fifteen purple hot-swap sockets with a light and a diode beside each, the square RP2350 chip and its flash memory at the left, and the USB-C connector at the top left.&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Left, the top, where the keys plug in: the row of pads along the top is for the screen, and the outline marked SW16 is for the knob, and both still need my soldering iron. Right, the bottom, all assembled by the factory: the chip, the purple key sockets, and a light beside each one.&lt;/em&gt;&lt;/p&gt;
+&lt;h2&gt;Why a second one&lt;/h2&gt;
+&lt;p&gt;The first keypad works. I use it every day to see which of my Claude Code sessions is waiting for me and to approve or deny with a real key. But it had grown up as a prototype: a Raspberry Pi Pico wired by hand to ten keys, a knob and a screen, in a case that felt boxy. Ten keys weren&#39;t enough, the 20 mm knob was too small, and the wiring inside was a mess.&lt;/p&gt;
+&lt;p&gt;So the second version is a real printed circuit board, 100 by 88 mm: the chip on the board itself instead of a module, fifteen keys, one light per key, a bigger knob, a smaller screen, and a microphone.&lt;/p&gt;
+&lt;h2&gt;Drawn once&lt;/h2&gt;
+&lt;p&gt;Claude didn&#39;t draw it by hand in KiCad, the circuit-board editor. It wrote a Python script that drives KiCad. The script reads the same layout file the case is modelled from, so the board and the case can&#39;t disagree about where a key, the knob, the screen or the USB port sits. Two more scripts check every connection and every power line. The power circuit around the chip is copied from Raspberry Pi&#39;s own minimal reference design, because that&#39;s the part I&#39;d least like to be original.&lt;/p&gt;
+&lt;p&gt;I made the decisions, mostly by looking at renders. The biggest was the screen. On the first keypad the 3.5-inch screen showed a lot, but the important things still didn&#39;t fit and the unimportant ones didn&#39;t need the space. Claude mocked up the keypad with 2.0, 2.4, 2.8 and 3.5-inch screens and with no screen at all, and I picked 2.4 inches, centred behind the keys. That was on December 3, the day before I ordered, so the board was redrawn around it.&lt;/p&gt;
+&lt;p&gt;A few other decisions shaped the board:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Everything small goes on one side.&lt;/strong&gt; The factory only has to assemble the bottom. Even the lights are on the bottom: each one faces up through a hole under its key and shines through the clear switch into a clear keycap.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sockets instead of solder.&lt;/strong&gt; Each key plugs into a hot-swap socket, so a switch comes out with my fingers instead of a soldering iron. After the first keypad, that felt like a luxury.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The RP2350 chip itself.&lt;/strong&gt; It has enough memory to hold a full-colour frame for the screen (the first keypad had to get by with 8-bit colour), and one USB cable can make it a keyboard, a serial port and a microphone at once.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A row of pads instead of a connector&lt;/strong&gt; for the screen. The screen is an ordinary off-the-shelf module, wired to the board by hand. I asked for the pads in one row, because with two rows the inner one can&#39;t be reached once the outer one is soldered.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Checked many times&lt;/h2&gt;
+&lt;p&gt;A board like this can&#39;t be fixed with a wire after it arrives, so it was checked before I ordered it, and then checked again.&lt;/p&gt;
+&lt;p&gt;KiCad&#39;s design-rule check came back clean on every export. The case model was checked against the exact board. And more than ten times, a different model (OpenAI&#39;s Codex, or another Claude) read the whole design and answered with one word, ORDER or HOLD, plus its reasons. Some of the HOLDs were real. The footprint for the knob&#39;s rotary encoder had the wrong mounting slots for the part I&#39;d chosen. The screen connector&#39;s position in the assembly file was half a millimetre off. The file that tells the factory how to rotate parts on the bottom side used the wrong convention. Each was fixed before I paid. Even on the morning of the order, a last review moved five small parts that sat too close to the pads I&#39;ll be soldering by hand.&lt;/p&gt;
+&lt;p&gt;The quote changed four times between November 30 and December 4, and never because a part was out of stock. Each change was a design decision: gold-plated pads, flatter for the chip&#39;s 0.4 mm pins (a reviewer&#39;s suggestion); baking the lights before assembly, because they absorb moisture; the new screen; and the last review&#39;s fixes.&lt;/p&gt;
+&lt;p&gt;The checking didn&#39;t stop when I paid. On December 12 the factory sent its placement preview, and Claude checked every part&#39;s pin-1 mark against our files with a script. They all matched. A review of the whole design that same day found no errors in the boards already in production, but it caught three things in time for what comes after. The case&#39;s USB opening would have hit the connector. If I soldered the screen&#39;s wires straight down the row, the ninth would connect the output of the screen&#39;s font chip to power. And the microphone&#39;s maker says not to wash flux off it, so my soldering plan changed.&lt;/p&gt;
+&lt;h2&gt;Christmas&lt;/h2&gt;
+&lt;p&gt;The boards came back about three weeks after the order, five of them. The bring-up went one step at a time, and we split the work. My hands did the measuring and the pressing; Claude flashed the test firmware and read the log.&lt;/p&gt;
+&lt;p&gt;After the four OLs and the RP2350 drive, Claude copied the test firmware onto that drive, and the board restarted and began reporting once a second: 4.89 V from USB, the chip at 25 °C. All fifteen lights stepped through red, green and blue.&lt;/p&gt;
+&lt;p&gt;The microphone came next, and it was the one thing that failed. The board wasn&#39;t the problem. Claude&#39;s first test code made the microphone&#39;s clock itself and read the data pin whenever it got around to it, so the readings had nothing to do with the clock and showed no sound at all. Switching to the microphone library that comes with the chip&#39;s Arduino core fixed it at once: quiet, the level sat around 110 to 200; when I talked, it jumped to between 1,000 and 3,200. Then I pressed each key once, and each one reported exactly the row and column the design said it should, with no ghost presses and no bounce. In the whole bring-up, the only thing that needed fixing was code.&lt;/p&gt;
+&lt;p&gt;Then I asked for colours.&lt;/p&gt;
+&lt;figure style=&quot;max-width: var(--measure, 38rem); margin: 1.5em 0; text-align: center;&quot;&gt;
+  &lt;video controls autoplay loop playsinline muted preload=&quot;metadata&quot; poster=&quot;https://phg1024.github.io/images/blog/agent-keypad/v2-rainbow-poster.jpg&quot; aria-label=&quot;The new board with fifteen clear switches plugged in, each lit from below, with a rainbow slowly moving across the keys&quot; style=&quot;display: block; width: 100%; border-radius: 12px; background: #111;&quot;&gt;
+    &lt;source src=&quot;https://phg1024.github.io/images/blog/agent-keypad/v2-rainbow.mp4&quot; type=&quot;video/mp4&quot;&gt;
+    Your browser does not support embedded video. &lt;a href=&quot;https://phg1024.github.io/images/blog/agent-keypad/v2-rainbow.mp4&quot;&gt;Watch the board light up.&lt;/a&gt;
+  &lt;/video&gt;
+  &lt;figcaption&gt;Fifteen switches pushed into their sockets, no soldering, and a rainbow from the test firmware.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2&gt;The wires that are left&lt;/h2&gt;
+&lt;p&gt;It isn&#39;t a keypad yet. It blinks a rainbow, but it doesn&#39;t answer a single Claude Code session: the real firmware still runs only on the first keypad and has to be moved over. The knob and the screen aren&#39;t on yet either, and the case, which already passes its fit check in CAD against this exact board, is waiting for me to choose among nearly thirty colour schemes.&lt;/p&gt;
+&lt;p&gt;So the next step is the soldering iron again. The knob&#39;s encoder solders straight into its holes. The screen and three small parts beside it, a light sensor, a mic switch and a status light, hang off that row of pads by hand-soldered wires, and those are the only wires left on the board. It&#39;s the one place where a connection still depends on my hands, and the one place where review has already found a trap: the screen has ten pins, and the ninth must stay unconnected.&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>The Agent Runtime: owning your intelligence stack</title>
     <link href="https://phg1024.github.io/blog/ai/the-agent-runtime/"/>
@@ -1209,96 +1259,6 @@
 &lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;xattr &lt;span class=&quot;token parameter variable&quot;&gt;-dr&lt;/span&gt; com.apple.quarantine &lt;span class=&quot;token string&quot;&gt;&quot;/Applications/Quota Float.app&quot;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Caveats: Claude Code marks &lt;code&gt;get_usage&lt;/code&gt; as experimental, so a future CLI could change it. The numbers belong to whichever account each CLI is signed in to. Quota Float isn&#39;t affiliated with OpenAI or Anthropic. It&#39;s MIT-licensed on &lt;a href=&quot;https://github.com/phg1024/quota-float&quot;&gt;GitHub&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Now the answer is just in the corner of my eye, and I don&#39;t have to go looking for it.&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <title>Wukong &amp; Friends, Updated: Nine Bilingual Books and a Download Button I Deleted</title>
-    <link href="https://phg1024.github.io/blog/ai/wukong-and-friends-update/"/>
-    <id>https://phg1024.github.io/blog/ai/wukong-and-friends-update/</id>
-    <published>2026-10-23T00:00:00.000Z</published>
-    <updated>2026-10-23T00:00:00.000Z</updated>
-    <summary>Three days after introducing the bedtime story site: five books became nine, the books themselves went bilingual, every title ships four PDFs instead of two, the licence moved inside the files, and the download countdown is gone. What changed, and why.</summary>
-    <category term="ai" label="AI"/>
-    <category term="wukong-and-friends" label="Wukong &amp; Friends"/>
-    <content type="html">&lt;h1&gt;Wukong &amp;amp; Friends, Updated: Nine Bilingual Books and a Download Button I Deleted&lt;/h1&gt;
-&lt;p&gt;&lt;a href=&quot;https://phg1024.github.io/blog/ai/wukong-and-friends/&quot;&gt;Three days ago I wrote up Wukong &amp;amp; Friends&lt;/a&gt;: five free bedtime picture books, the model sheets that keep a drawn monkey recognizable, and the publishing path that lets a private repository feed a public site. The site is still at &lt;strong&gt;&lt;a href=&quot;https://phg1024.github.io/wukong-and-friends/&quot;&gt;phg1024.github.io/wukong-and-friends&lt;/a&gt;&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;A lot has changed since. Three of those changes were me deciding something I had written about was wrong — the download countdown, the page counts, and the word &amp;quot;free&amp;quot;.&lt;/p&gt;
-&lt;h2&gt;The books&lt;/h2&gt;
-&lt;p&gt;What a book &lt;em&gt;is&lt;/em&gt; changed more than what a book &lt;em&gt;contains&lt;/em&gt;.&lt;/p&gt;
-&lt;h3&gt;Nine titles, two languages&lt;/h3&gt;
-&lt;p&gt;Four new books: &lt;em&gt;Wukong and the Tiny Tomatoes&lt;/em&gt;, &lt;em&gt;Wukong and the Snowy Zigzags&lt;/em&gt;, &lt;em&gt;Wukong Plays in the Sand&lt;/em&gt; and &lt;em&gt;Wukong&#39;s Painting Class&lt;/em&gt;. Two of the original five got redrawn into the current crayon style, so the shelf finally looks like one set instead of a set plus two stragglers.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/wukong-and-friends-update/the-shelf.jpg&quot; alt=&quot;Nine picture-book covers in the same wax-crayon style: Snowy Zigzags, Tiny Tomatoes, Plays in the Sand, Painting Class and Slippy-Slide Skates on the top row; Big Red Truck, Wibble-Wobble Ride, One Little Bite and Noisy Nap below.&quot;&gt;&lt;/p&gt;
-&lt;p&gt;The bigger change is that the &lt;strong&gt;books&lt;/strong&gt; went bilingual. The website always was, which was a stylesheet and a second copy of every page; books are a different problem — separate text per language, its own typography, its own author-page copy, its own PDFs.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/wukong-and-friends-update/same-page-two-languages.jpg&quot; alt=&quot;The same page of Wukong and the Snowy Zigzags twice over: the same illustration and layout, with English text on the left and Simplified Chinese text on the right.&quot;&gt;&lt;/p&gt;
-&lt;p&gt;That needed a review pass I did not have. Chinese text that is grammatically fine and still reads like a translation is a real failure mode, and an early pass on two new books came back with essentially &amp;quot;no age-four kid says this,&amp;quot; so the lines went away. I had a review step for art continuity and none for language naturalness, an asymmetry I only noticed once the second language existed.&lt;/p&gt;
-&lt;h3&gt;What one book ships now&lt;/h3&gt;
-&lt;p&gt;The first post said two PDFs and four sheets of paper. Both numbers are wrong now, because a bedtime book turns out to want an ending.&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;&lt;/th&gt;
-&lt;th&gt;Before&lt;/th&gt;
-&lt;th&gt;Now&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;Story core&lt;/td&gt;
-&lt;td&gt;16 pages&lt;/td&gt;
-&lt;td&gt;16 pages (unchanged)&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Digital reading PDF&lt;/td&gt;
-&lt;td&gt;16 pages&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;18&lt;/strong&gt; — author page + illustrated back cover&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Booklet&lt;/td&gt;
-&lt;td&gt;16 pages, 4 sheets&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;20 pages, 5 sheets&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PDFs per title&lt;/td&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;4&lt;/strong&gt; — reading and booklet, in each language&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/wukong-and-friends-update/what-one-book-ships.svg&quot; alt=&quot;A 16-page story core feeding two builds: an 18-page reading PDF that adds an author page and an illustrated back cover, and a 20-page booklet on five sheets that adds an inner title page, the author page, a blank inner back and the illustrated back cover. Both builds are produced in English and Simplified Chinese, giving four PDFs per title.&quot;&gt;&lt;/p&gt;
-&lt;p&gt;The booklet is built from the &lt;em&gt;core&lt;/em&gt; file and never from the reading version, or the author page and back cover arrive twice. That rule exists because I tried the convenient thing first.&lt;/p&gt;
-&lt;h3&gt;The licence moved inside the file&lt;/h3&gt;
-&lt;p&gt;The first post said &amp;quot;free&amp;quot; and leaned on a watermark. Free is a feeling; a licence is a sentence.&lt;/p&gt;
-&lt;p&gt;Everything is now published under &lt;strong&gt;CC BY-NC-ND 4.0&lt;/strong&gt;, in four places: the licence text on the site, the year and my name printed on the author page inside every book, the rights notice written into each PDF&#39;s copyright and licence metadata, and a copyright-noticed set of character portraits. A rights notice that only exists on the website evaporates the moment someone forwards the PDF to a friend, and forwarding the PDF to a friend is the entire point.&lt;/p&gt;
-&lt;h2&gt;The pipeline&lt;/h2&gt;
-&lt;p&gt;Two changes to how books get made, both about things I had under-specified.&lt;/p&gt;
-&lt;h3&gt;Continuity stopped being only about characters&lt;/h3&gt;
-&lt;p&gt;The first post&#39;s lesson was one identity reference per character, and layout lives in words. That held. What I hadn&#39;t accounted for is that a page is not only a character — it is a doorway, a courtyard, a kitchen, a pile of cherry tomatoes, and one page-turn later the model will happily rebuild all of it somewhere else.&lt;/p&gt;
-&lt;p&gt;So settings and props got the same treatment: versioned, referenced, with receipts. Wukong&#39;s home courtyard and its doorway are assets now, and the tomatoes have a hand-scale reference so a tomato stays the size of a tomato. When a page comes back wrong, the fix is generated against the &lt;em&gt;fixed&lt;/em&gt; scene rather than a fresh description of one, which is the only reason pages 5, 7, 9 and 12 of one book ended up in the same house as each other.&lt;/p&gt;
-&lt;h3&gt;The cast, and the check that keeps it honest&lt;/h3&gt;
-&lt;p&gt;Eighteen character entries now. The rabbit has a name — &lt;strong&gt;Jade Rabbit&lt;/strong&gt;, 玉兔 — and is a girl, which was decided by a four-year-old and is therefore canon.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/wukong-and-friends-update/the-cast.jpg&quot; alt=&quot;Seven crayon character portraits: Wukong, Pigsy, Sandy and Jade Rabbit on the top row, Ao Bing, Princess Iron Fan and Nezha below.&quot;&gt;&lt;/p&gt;
-&lt;p&gt;The friends page splits them into &lt;strong&gt;in the stories so far&lt;/strong&gt; (Wukong, Pigsy, Sandy, Jade Rabbit, Ao Bing, Princess Iron Fan, Nezha) and &lt;strong&gt;coming up&lt;/strong&gt; (the Bull King, Chang&#39;e, the White Dragon Horse, Tang Monk). What makes that worth a paragraph is that the split is &lt;em&gt;generated&lt;/em&gt; from a record of who actually appears in published text and art, matched to each book&#39;s current edition — and a release check fails if a friend appears in a published story without being promoted. &amp;quot;Coming up&amp;quot; next to a character who is already in two books is worse than not mentioning them, and the only honesty that survives contact with a build script is the kind that fails the build.&lt;/p&gt;
-&lt;h2&gt;Reading it&lt;/h2&gt;
-&lt;p&gt;Everything in this group is about the moment a parent opens the site at 7:40 in the evening.&lt;/p&gt;
-&lt;h3&gt;The countdown is gone&lt;/h3&gt;
-&lt;p&gt;The thirty-second wait before a download is gone. Download links are ordinary links now: they start immediately, and they work with JavaScript switched off. The support ask moved to the author page at the back of each book, where it sits after the story instead of in front of it.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Nothing should stand between a child and a story, or between tired parents and a calmer bedtime. That was the whole point.&lt;/strong&gt;&lt;/p&gt;
-&lt;h3&gt;Reading it instead of downloading it&lt;/h3&gt;
-&lt;p&gt;Embedding a PDF in a page is the obvious move and it is bad on a phone: a scrollable grey rectangle, a toolbar, and a download you never asked for. The books now render in a plain page-turn reader — one finalized page image at a time, no PDF runtime, no third-party viewer, no eager download of the whole book before the first page appears. It stays collapsed until you open it, so the page you came for is still the page you came for.&lt;/p&gt;
-&lt;h3&gt;Findable, and pitched at the right level&lt;/h3&gt;
-&lt;p&gt;Story text is now real HTML on each book&#39;s page rather than only pixels inside a PDF, with a sitemap and structured data on top. A story whose text exists only inside a PDF is invisible to anyone who cannot open the picture.&lt;/p&gt;
-&lt;p&gt;The vocabulary band that the first post described as a feeling is now a table: staged reading levels with a target age in months, a difficulty coefficient, and vocabulary and sentence-length targets, assigned before a story is written. Stories are also grouped into thematic series deliberately &lt;em&gt;not&lt;/em&gt; tied to level, because a kid who wants the one about the aquarium should get the one about the aquarium.&lt;/p&gt;
-&lt;h2&gt;Publishing it&lt;/h2&gt;
-&lt;p&gt;The machinery got more paranoid, in both directions.&lt;/p&gt;
-&lt;h3&gt;The publisher lied to me once&lt;/h3&gt;
-&lt;p&gt;The first post said the deploy&#39;s last step fetches the live URL and fails if the content did not arrive. True, and more interesting than I made it sound, because that check has been wrong in three different ways: it truncated large pages, a cached response made a stale page look freshly published, and once the workflow reported a clean publish of content that had not arrived at all — a green checkmark on a lie. Releases now verify the deployed pages and the actual PDFs, per book and per language.&lt;/p&gt;
-&lt;h3&gt;Approval is not the same as deployment&lt;/h3&gt;
-&lt;p&gt;The same instinct moved editorial. There are six explicit review checkpoints between a story idea and a published book, and two rules get repeated in the docs until they are boring: a local preview, a valid signature or a green deploy is not approval, only evidence that the machinery worked; and approved-for-production is not approved-for-publishing.&lt;/p&gt;
-&lt;h2&gt;Next&lt;/h2&gt;
-&lt;p&gt;Four friends already have finished sheets and no story: the Bull King, Chang&#39;e, the White Dragon Horse and Tang Monk. They are the nearest queue.&lt;/p&gt;
-&lt;p&gt;Behind them is a plan rather than a wishlist. The reading levels run from four years old to six and a half — twelve books at the first stage, eighteen at the next, twenty-four after that — with the first three stages confirmed and the later ones an honest guess. Math and science each have five books outlined as a sequence; the math five run counting, then more and less, then numerals and size, then comparing lengths, then measuring with the same units twice. Four individual stories have outlines waiting on review: Jade Rabbit&#39;s first ballet class, an aquarium trip, a brick-building day and a swimming lesson. Underneath all of it is a backlog of things a four-year-old asked for — magnetic tiles, a farm with a little train and rabbits to stroke, a redwood hike with deer and banana slugs.&lt;/p&gt;
-&lt;p&gt;Two rules carry forward. Every new book ships in both languages from the first draft rather than getting translated afterwards. And an outline, a set of sketches and a published book each need their own yes.&lt;/p&gt;
-&lt;p&gt;The last thing on the list is a typeface: a licensed hand-printed face for the English pages, so the letters are a decision instead of whatever the rendering machine happened to have.&lt;/p&gt;
 </content>
   </entry>
 </feed>
