@@ -119,6 +119,12 @@ h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; letter-spacing: -0.01e
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend b { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: inline-block; }
 
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 32px; }
+@media (max-width: 820px) { .pair { grid-template-columns: minmax(0, 1fr); padding: 22px; } }
+.pair img { width: 100%; border-radius: 14px; }
+.pair h2 { margin-top: 0; }
+.pair p { color: var(--muted); margin: 0 0 22px; }
+.pair .cta { justify-content: flex-start; margin: 0; }
 .demo { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 32px; align-items: center; }
 .demo video { width: 100%; border-radius: 16px; background: #111; box-shadow: var(--shadow); }
 .demo h3 { margin: 0 0 8px; font-size: 22px; }
@@ -179,6 +185,7 @@ footer a { color: var(--muted); }
       <a class="optional" href="#inside"><span lang="zh">里面有什么</span><span lang="en">Inside</span></a>
       <a class="optional" href="#status"><span lang="zh">进展</span><span lang="en">Status</span></a>
       <a href="#log"><span lang="zh">开发手记</span><span lang="en">Build log</span></a>
+      <a class="optional" href="#cadabra">Cadabra</a>
       <a href="https://github.com/phg1024/abra"><span lang="zh">源码</span><span lang="en">Source</span></a>
       <button class="lang" id="lang" type="button" aria-label="Switch language"><span lang="zh">English</span><span lang="en">中文</span></button>
     </div>
@@ -262,6 +269,22 @@ footer a { color: var(--muted); }
       <div>
         <h3><span lang="zh">从这里开始：面包板上的第一版</span><span lang="en">Where it started: v1 on a breadboard</span></h3>
         <p><span lang="zh">第一版的第一阶段：一个个看过会话，批准其中一个。会话是模拟的。</span><span lang="en">The first version, phase one: stepping through the sessions and approving one. The sessions are made up.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cadabra">
+  <div class="wrap">
+    <div class="pair">
+      <a href="https://phg1024.github.io/Cadabra/"><img src="/images/blog/cadabra/card-web.jpg" width="1600" height="900" alt="Cadabra, the dictation app"></a>
+      <div>
+        <h2><span lang="zh">Abra 加 Cadabra，正好一句咒语</span><span lang="en">Abra, meet Cadabra</span></h2>
+        <p><span lang="zh"><a href="https://phg1024.github.io/Cadabra/">Cadabra</a> 是我做的听写 App，语音识别在本机跑：在任何 App 里按住一个键说话，松开，字就打在光标处。Abra 的说话键按住的就是这个键。所以给一个会话回话，不用打字：按住说话键说完，再按回车发出去，手一直在小键盘上。两个项目是一起长大的，一个负责看，一个负责说。</span><span lang="en"><a href="https://phg1024.github.io/Cadabra/">Cadabra</a> is my dictation app, with speech recognition running on the machine itself: in any app, hold a key, talk, let go, and the words land at the cursor. Abra's Talk key holds exactly that key. So answering a session takes no typing: hold Talk, say it, press Return, and my hand never leaves the keypad. The two grew up together: one for watching, one for talking.</span></p>
+        <div class="cta">
+          <a class="btn primary" href="https://phg1024.github.io/Cadabra/"><span lang="zh">去看看 Cadabra</span><span lang="en">Visit Cadabra</span></a>
+          <a class="btn ghost" href="/blog/ai/cadabra/"><span lang="zh">Cadabra 的故事</span><span lang="en">The Cadabra story</span></a>
+        </div>
       </div>
     </div>
   </div>
