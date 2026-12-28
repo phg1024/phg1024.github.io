@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abra · Every session at a glance</title>
-<meta name="description" content="Abra: a desk keypad for watching and answering a dozen Claude Code sessions. A light for every session, the exact command on a screen, and a real key to approve it. 一眼看清每个会话，一键回答。">
+<meta name="description" content="Abra: a desk keypad for watching and answering Claude Code and Codex sessions. A light for every session, eight sessions on one screen, a real key, a big knob and its own microphone. 一眼看清每个会话，一键回答。">
 <meta property="og:title" content="Abra">
-<meta property="og:description" content="A desk keypad for a dozen Claude Code sessions: a light for every session, the exact command on a screen, a real key to answer.">
-<meta property="og:image" content="https://phg1024.github.io/images/blog/agent-keypad/case-web.jpg">
+<meta property="og:description" content="A desk keypad for Claude Code and Codex sessions: a light for every session, eight sessions on one screen, a real key to answer.">
+<meta property="og:image" content="https://phg1024.github.io/images/blog/agent-keypad/v2-sky-web.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322252c'/%3E%3Crect x='10' y='10' width='44' height='18' rx='4' fill='%23131b33'/%3E%3Ccircle cx='17' cy='39' r='5' fill='%23ff8c00'/%3E%3Ccircle cx='32' cy='39' r='5' fill='%233c82ff'/%3E%3Ccircle cx='47' cy='39' r='5' fill='%2328c85a'/%3E%3Ccircle cx='17' cy='52' r='5' fill='%23f03c3c'/%3E%3Ccircle cx='32' cy='52' r='5' fill='%2355585f'/%3E%3Ccircle cx='47' cy='52' r='5' fill='%23ff8c00'/%3E%3C/svg%3E">
 <script async src="/js/ga.js"></script>
 <style>
@@ -21,10 +21,11 @@
   --line: rgba(29, 31, 36, 0.1);
   --tray: #22252c;
   --screen: #131b33;
-  --wait: #ff8c00;
-  --work: #3c82ff;
-  --done: #28c85a;
-  --err: #f03c3c;
+  --wait: #f5b400;
+  --work: #38a8ff;
+  --done: #9a6bff;
+  --seen: #6e5fa6;
+  --err: #ff5a2c;
   --idle: #8a8e97;
   --accent: #e07800;
   --shadow: 0 1px 2px rgba(29, 31, 36, 0.06), 0 12px 32px rgba(29, 31, 36, 0.08);
@@ -194,17 +195,17 @@ footer a { color: var(--muted); }
       <span lang="en">Every session at a glance.<br><span class="hl">An answer at a key.</span></span>
     </h1>
     <p class="lead">
-      <span lang="zh">我平时同时开着十来个 Claude Code 会话，等我批准的那个总藏在别的窗口后面。所以我在做一个放在桌上的小键盘：哪个会话在等我，灯告诉我；要批准的命令显示在屏幕上，按一个真键回答。</span>
-      <span lang="en">I usually have ten or so Claude Code sessions open, and the one waiting for me is always behind another window. So I'm building a desk keypad: a light tells me which session is waiting, the screen shows the exact command, and a real key answers it.</span>
+      <span lang="zh">我平时同时开着一堆 Claude Code 和 Codex 会话，等我的那个总藏在别的窗口后面。Abra 是放在 Mac 旁边的小键盘：哪个会话在等我，它的键就亮成金色；用一个键、旋钮或者说话就能回答，不用离开手上的事。</span>
+      <span lang="en">I usually have a pile of Claude Code and Codex sessions open, and the one waiting for me is always behind another window. Abra is a keypad that sits beside the Mac: when a session needs me, its key turns gold, and I answer with a key, the knob, or my voice, without leaving what I'm doing.</span>
     </p>
     <div class="cta">
-      <a class="btn primary" href="#log"><span lang="zh">读开发手记</span><span lang="en">Read the build log</span></a>
+      <a class="btn primary" href="/blog/ai/agent-keypad-assembled/"><span lang="zh">认识 Abra v2</span><span lang="en">Meet Abra v2</span></a>
       <a class="btn ghost" href="#inside"><span lang="zh">看看里面</span><span lang="en">See what's inside</span></a>
     </div>
-    <p class="meta"><span lang="zh">Abra 是一个给 Claude Code 用的桌面小键盘 · 自己动手做的 · 每天在用</span><span lang="en">Abra is a desk keypad for Claude Code · built by hand · in daily use</span></p>
+    <p class="meta"><span lang="zh">Abra 是一个给 Claude Code 和 Codex 用的桌面小键盘 · 第二版 · 自己的电路板</span><span lang="en">Abra is a desk keypad for Claude Code and Codex · version two · its own circuit board</span></p>
     <figure class="photo">
-      <a href="/images/blog/agent-keypad/live.jpg"><img src="/images/blog/agent-keypad/live-web.jpg" width="1600" height="1200" alt="The finished keypad, lit: the screen shows ten session tabs, with tab 1, personal_site, asking Approve? for an edit to a file. Keys 1 and 2 glow orange, keys 3 to 6 green, Approve green and Deny red."></a>
-      <figcaption class="caption"><span lang="zh">一个真实的请求：personal_site 会话想改一个文件。1、2 号在等我（橙），3 到 6 号做完了（绿），屏幕上有请求时批准和拒绝亮起。</span><span lang="en">A real request: a personal_site session wants to edit a file. Keys 1 and 2 are waiting for me (orange), 3 to 6 are done (green), and Approve and Deny light up while a request is on screen.</span></figcaption>
+      <a href="/images/blog/agent-keypad/v2-sky.jpg"><img src="/images/blog/agent-keypad/v2-sky-web.jpg" width="1600" height="815" alt="Abra v2 in the 晴空 colour scheme, rendered from above and at an angle: a white case with a yellow ring around the middle and a blue bottom, a screen, fifteen keys, a wide Talk key and a big blue knob on a yellow collar."></a>
+      <figcaption class="caption"><span lang="zh">Abra v2 的渲染图，配色"晴空"：白色上壳、黄色腰线、蓝色底壳。</span><span lang="en">A render of Abra v2 in the 晴空 (clear sky) colours: white top, yellow ring, blue bottom.</span></figcaption>
     </figure>
   </div>
 </header>
@@ -217,49 +218,49 @@ footer a { color: var(--muted); }
       <div class="card">
         <div class="dot"><i style="--c: var(--wait)"></i></div>
         <h3><span lang="zh">一个会话一盏灯</span><span lang="en">A light for every session</span></h3>
-        <p><span lang="zh">六个会话键下面各有一颗灯，颜色就是会话的状态。</span><span lang="en">Each of the six session keys has a light under it, and its colour is that session's state.</span></p>
+        <p><span lang="zh">八个会话键各有一颗灯，颜色和屏幕上那张卡片的标记永远一致。</span><span lang="en">Each of the eight session keys has its own light, and its colour always matches the badge on that session's card.</span></p>
         <div class="legend">
-          <span><b style="--c: var(--wait)"></b><span lang="zh">等你批准（闪）</span><span lang="en">waiting for you (blinks)</span></span>
+          <span><b style="--c: var(--wait)"></b><span lang="zh">等你</span><span lang="en">waiting for you</span></span>
           <span><b style="--c: var(--work)"></b><span lang="zh">在干活</span><span lang="en">working</span></span>
           <span><b style="--c: var(--done)"></b><span lang="zh">做完了</span><span lang="en">done</span></span>
+          <span><b style="--c: var(--seen)"></b><span lang="zh">做完，看过了</span><span lang="en">done, seen</span></span>
           <span><b style="--c: var(--err)"></b><span lang="zh">出错</span><span lang="en">error</span></span>
         </div>
-        <p style="margin-top: 10px; font-size: 14px;"><span lang="zh">在 App 里等你回答问题的会话，是橙色常亮。</span><span lang="en">A session waiting on a question in the app glows orange without blinking.</span></p>
       </div>
       <div class="card">
         <div class="dot"><i style="--c: var(--work)"></i></div>
-        <h3><span lang="zh">先看清，再批准</span><span lang="en">Read it before you say yes</span></h3>
-        <p><span lang="zh">3.5 寸触摸屏上一页一个会话：它要用什么工具、要跑什么命令，命令用等宽字体显示。</span><span lang="en">The 3.5-inch touch screen shows one session per page: which tool it wants and the command it wants to run, in a monospace font.</span></p>
+        <h3><span lang="zh">八个会话一屏看完</span><span lang="en">Eight sessions on one screen</span></h3>
+        <p><span lang="zh">3.5 寸屏上两排卡片，每张正对着打开它的那个键：编号、名字、状态，和它最后说的话。按一下旋钮放大一个会话，转动就能往下读。</span><span lang="en">The 3.5-inch screen shows two rows of cards, each right above the key that opens it: number, name, state, and the start of its last reply. Press the knob to zoom into one, and turn it to read on.</span></p>
       </div>
       <div class="card">
         <div class="dot"><i style="--c: var(--done)"></i></div>
         <h3><span lang="zh">真键回答</span><span lang="en">A real key answers</span></h3>
-        <p><span lang="zh">批准和拒绝是两个机械键，有请求等着时会亮起绿灯和红灯。按下去，屏幕上那条请求就有了答案。</span><span lang="en">Approve and Deny are mechanical keys that light green and red while a request is waiting. Press one, and the request on the screen has its answer.</span></p>
+        <p><span lang="zh">权限请求用批准和拒绝两个键。会话问问题时可以给两到四个选项，显示在屏幕底部，1 到 4 号键亮成各自选项的颜色，按键选，回车确认。</span><span lang="en">Permissions get the Approve and Deny keys. When a session asks a question, it can offer two to four options along the bottom of the screen; keys 1 to 4 light up in their options' colours. Press one, then Return.</span></p>
       </div>
       <div class="card">
         <div class="dot"><i style="--c: #c9ccd2"></i></div>
-        <h3><span lang="zh">一个旋钮</span><span lang="en">One knob</span></h3>
-        <p><span lang="zh">转动选会话，桌面 App 也跟着切过去；按一下跳到下一个等你的会话；长按打断它。</span><span class="soon" lang="zh">打断还在做</span><span lang="en">Turn it to pick a session, and the desktop app switches to it too. Press it to jump to the next one waiting for you; hold it to interrupt.</span><span class="soon" lang="en">interrupt coming</span></p>
+        <h3><span lang="zh">一个大旋钮</span><span lang="en">One big knob</span></h3>
+        <p><span lang="zh">转动选会话；短按放大，再按一下回来；放大后转动是滚动；屏幕上有选项时，短按选中高亮的那个。没连 Mac 时，它就是鼠标滚轮。</span><span lang="en">Turn it to pick a session; press to zoom in, press again to come back; zoomed in, turning scrolls. With options on screen, a press picks the highlighted one. With no Mac connected, it's a mouse wheel.</span></p>
       </div>
       <div class="card">
         <div class="dot"><i style="--c: var(--wait)"></i></div>
-        <h3><span lang="zh">十几个会话也装得下</span><span lang="en">Room for a dozen</span></h3>
-        <p><span lang="zh">最多 12 个会话，等你的排最前，1–6 号键永远是前六个。安静了很久的会话也在：键盘会读桌面 App 自己的会话列表。左右滑换会话，上下滑看长消息，中英文都显示。</span><span lang="en">Up to twelve sessions, the ones waiting for you first; keys 1–6 are always the first six. Even quiet sessions show up, read from the desktop app's own list. Swipe sideways to change sessions, up and down for long replies; Chinese names display too.</span></p>
+        <h3><span lang="zh">Claude Code 和 Codex</span><span lang="en">Claude Code and Codex</span></h3>
+        <p><span lang="zh">Codex 有自己的 hooks，设计和 Claude Code 几乎一样，同一个小脚本把两边都转给键盘，命令行和 Codex App 都行。Codex 的卡片名字以 "Cx" 开头，选中它，Codex App 就切到那个对话。</span><span class="soon" lang="zh">Codex 审批还没实测</span><span lang="en">Codex has its own hooks, built almost the same way as Claude Code's, so one small script forwards both, from the Codex command line or the app. A Codex card's name starts with "Cx", and picking it brings that thread forward in the Codex app.</span><span class="soon" lang="en">Codex approvals untested</span></p>
       </div>
       <div class="card">
         <div class="dot"><i style="--c: #b58cff"></i></div>
-        <h3><span lang="zh">按住说话，按回车发出</span><span lang="en">Hold to talk, press Return</span></h3>
-        <p><span lang="zh">双倍宽的说话键就是 <a href="https://phg1024.github.io/Cadabra/">Cadabra</a> 的听写键，Abra 加 Cadabra，正好是一句咒语：按住说，松开字就打进当前窗口。最后一个键是回车，一条消息从说到发都不用离开键盘。</span><span lang="en">The double-width Talk key is <a href="https://phg1024.github.io/Cadabra/">Cadabra</a>'s dictation key (Abra and Cadabra, together at last): hold it, talk, and the words land in the window I'm in. The last key is Return, so a whole message goes out without leaving the keypad.</span></p>
+        <h3><span lang="zh">自带麦克风，有个真开关</span><span lang="en">Its own microphone, with a real switch</span></h3>
+        <p><span lang="zh">板上有麦克风，插上 Mac 就多一个输入叫 Abra Mic。听不听，由顶上那个黄色拨杆决定，不是屏幕上的一个设置：拨到关就静音，拨到开旁边的蓝灯亮。双倍宽的说话键是 <a href="https://phg1024.github.io/Cadabra/">Cadabra</a> 的听写键：按住说，松开字就打进当前窗口，再按回车发出。</span><span lang="en">There's a microphone on the board: plug it in and the Mac gets an input called Abra Mic. Whether it's listening is up to the yellow slider on top, not a setting on a screen: off is muted, on lights the blue light beside it. The double-width Talk key is <a href="https://phg1024.github.io/Cadabra/">Cadabra</a>'s dictation key: hold it, talk, and the words land in the window I'm in; then Return sends them.</span></p>
       </div>
     </div>
 
     <div class="demo">
-      <video controls playsinline muted preload="metadata" poster="/images/blog/agent-keypad/approve-deny-poster.jpg" aria-label="The breadboard keypad: a finger steps through the sessions and approves one; the screen and the lights follow.">
+      <video controls playsinline muted preload="metadata" poster="/images/blog/agent-keypad/approve-deny-poster.jpg" aria-label="The first version on a breadboard: a finger steps through the sessions and approves one; the screen and the lights follow.">
         <source src="/images/blog/agent-keypad/approve-deny.mp4" type="video/mp4">
       </video>
       <div>
-        <h3><span lang="zh">在面包板上批准一个请求</span><span lang="en">Approving a request, on the breadboard</span></h3>
-        <p><span lang="zh">第一阶段的样子：一个个看过会话，批准其中一个。会话是模拟的。</span><span lang="en">Phase one: stepping through the sessions and approving one. The sessions are made up.</span></p>
+        <h3><span lang="zh">从这里开始：面包板上的第一版</span><span lang="en">Where it started: v1 on a breadboard</span></h3>
+        <p><span lang="zh">第一版的第一阶段：一个个看过会话，批准其中一个。会话是模拟的。</span><span lang="en">The first version, phase one: stepping through the sessions and approving one. The sessions are made up.</span></p>
       </div>
     </div>
   </div>
@@ -292,21 +293,24 @@ footer a { color: var(--muted); }
   <div class="wrap build">
     <div>
       <h2><span lang="zh">里面有什么</span><span lang="en">What's inside</span></h2>
-      <p class="sub"><span lang="zh">都是现成的零件，加上打印的外壳和一个打印的键帽。所有尺寸都是拿尺子量的，不照规格书。</span><span lang="en">Off-the-shelf parts, a printed case and one printed keycap. Every dimension came from a ruler, not a datasheet.</span></p>
+      <p class="sub"><span lang="zh">第二版有了自己的电路板：Claude 用脚本在 KiCad 里画，其他模型审了十几轮，工厂做好每一个连接。外壳也是在代码里设计、打印出来的。</span><span lang="en">Version two has its own circuit board: Claude drew it with a script in KiCad, other models reviewed it more than ten times, and a factory made every connection. The case is designed in code and printed.</span></p>
       <dl class="specs">
-        <dt><span lang="zh">主控</span><span lang="en">Brain</span></dt><dd>Raspberry Pi Pico (RP2040)<span lang="zh">，USB 连 Mac</span><span lang="en">, USB to the Mac</span></dd>
-        <dt><span lang="zh">屏幕</span><span lang="en">Screen</span></dt><dd><span lang="zh">3.5 寸电容触摸屏，320 × 480</span><span lang="en">3.5" capacitive touch, 320 × 480</span></dd>
-        <dt><span lang="zh">按键</span><span lang="en">Keys</span></dt><dd><span lang="zh">10 个透明外壳的 MX 茶轴，每个键下面一颗 RGB 灯；说话键和回车键直接当 USB 键盘用</span><span lang="en">10 brown MX switches in clear housings, an RGB light under each; Talk and Return act as a USB keyboard</span></dd>
-        <dt><span lang="zh">旋钮</span><span lang="en">Knob</span></dt><dd><span lang="zh">KY-040 旋转编码器，金属旋钮</span><span lang="en">KY-040 rotary encoder, metal knob</span></dd>
-        <dt><span lang="zh">接线</span><span lang="en">Wiring</span></dt><dd><span lang="zh">手工飞线，每个键一根线直连 Pico；灯共用一根数据线，经 74AHCT125 升到 5 V</span><span lang="en">by hand, each key on its own Pico pin; the lights share one data wire, lifted to 5 V by a 74AHCT125</span></dd>
-        <dt><span lang="zh">外壳</span><span lang="en">Case</span></dt><dd><span lang="zh">3D 打印，118 × 129 mm，倾斜 6°；白色上盖，黑色底壳，螺丝从底下拧</span><span lang="en">3D printed, 118 × 129 mm, tilted 6°; white top, black tray, screws from below</span></dd>
-        <dt><span lang="zh">说话键</span><span lang="en">Talk key</span></dt><dd><span lang="zh">打印的 2u 键帽，白底嵌黑色麦克风，十字座单独打印再卡进去</span><span lang="en">a printed 2u keycap, white with a black microphone inlaid, its sockets printed separately and snapped in</span></dd>
-        <dt><span lang="zh">Mac 端</span><span lang="en">On the Mac</span></dt><dd><span lang="zh">Claude Code hooks 加一个只用 Python 标准库、开机自启的后台程序，USB 上传 JSON</span><span lang="en">Claude Code hooks and a daemon in plain Python that starts at login, JSON lines over USB</span></dd>
+        <dt><span lang="zh">主控</span><span lang="en">Brain</span></dt><dd><span lang="zh">RP2350 芯片直接焊在板上，USB-C 连 Mac；一根线同时是键盘、串口和麦克风</span><span lang="en">an RP2350 chip on the board itself, USB-C to the Mac; one cable is a keyboard, a serial port and a microphone at once</span></dd>
+        <dt><span lang="zh">电路板</span><span lang="en">Board</span></dt><dd><span lang="zh">100 × 88 mm，小零件全在背面，工厂贴好</span><span lang="en">100 × 88 mm, every small part on the back, assembled by the factory</span></dd>
+        <dt><span lang="zh">屏幕</span><span lang="en">Screen</span></dt><dd><span lang="zh">3.5 寸，480 × 320，从第一版拆下来的，八根线手焊；不用触摸</span><span lang="en">3.5", 480 × 320, moved over from v1 with eight hand-soldered wires; no touch</span></dd>
+        <dt><span lang="zh">按键</span><span lang="en">Keys</span></dt><dd><span lang="zh">15 个热插拔插座，轴不用焊；每个键下面一颗反贴的 RGB 灯，从板子背面透上来，照亮透明键帽</span><span lang="en">15 hot-swap sockets, no soldering for the switches; a reverse-mounted RGB light under each key shines up through the board into a clear keycap</span></dd>
+        <dt><span lang="zh">旋钮</span><span lang="en">Knob</span></dt><dd><span lang="zh">EC11 编码器，打印的蓝色大旋钮，黄色刻度圈</span><span lang="en">EC11 encoder, a big printed blue knob on a yellow collar</span></dd>
+        <dt><span lang="zh">麦克风</span><span lang="en">Microphone</span></dt><dd><span lang="zh">PDM 麦克风，在 Mac 上是 48 kHz 的 USB 麦克风；物理拨动开关，旁边一颗状态灯</span><span lang="en">a PDM microphone, a 48 kHz USB microphone on the Mac; a physical slide switch with a status light beside it</span></dd>
+        <dt><span lang="zh">光线</span><span lang="en">Light sensor</span></dt><dd><span lang="zh">光敏电阻藏在 2 mm 的小孔下面，房间暗了，键灯和屏幕一起变暗</span><span lang="en">a photoresistor under a 2 mm hole; when the room dims, so do the keys and the screen</span></dd>
+        <dt><span lang="zh">外壳</span><span lang="en">Case</span></dt><dd><span lang="zh">3D 打印：白色上壳、蓝色底壳、黄色腰线；蓝色的字和图标和上壳一起打，只在头三层换料。配色"晴空"，从 34 种方案里挑的</span><span lang="en">3D printed: white top, blue bottom, a yellow ring around the middle; the blue lettering prints with the top, changing colour only in the first three layers. Colour scheme 晴空 (clear sky), picked from 34</span></dd>
+        <dt><span lang="zh">Mac 端</span><span lang="en">On the Mac</span></dt><dd><span lang="zh">Claude Code 和 Codex 的 hooks，加一个开机自启的后台程序，USB 上传 JSON</span><span lang="en">Claude Code and Codex hooks and a daemon that starts at login, JSON lines over USB</span></dd>
       </dl>
     </div>
     <figure style="margin: 0;">
-      <img src="/images/blog/agent-keypad/exploded-web.jpg" width="1400" height="1260" alt="An exploded render of the case: the black tray with the Pico, the LED tray, the switches, the white top plate, and the keycaps and knob on top.">
-      <figcaption class="caption"><span lang="zh">从下往上：装 Pico 的底壳、灯托板、轴、上盖、键帽。</span><span lang="en">From the bottom: the tray with the Pico, the LED tray, the switches, the top plate, the keycaps.</span></figcaption>
+      <a href="/images/blog/agent-keypad/v2-sky-ring.jpg"><img src="/images/blog/agent-keypad/v2-sky-ring-web.jpg" width="1500" height="840" alt="A close-up render of the corner of the case: the blue knob on its yellow collar, and the yellow ring running around the case between the white top and the blue bottom."></a>
+      <figcaption class="caption"><span lang="zh">黄色腰线盖住上下两半外壳的接缝，凸出 0.8 mm；旋钮下的黄色刻度圈是同一种颜色。</span><span lang="en">The yellow ring covers the seam between the two halves and stands 0.8 mm proud; the knob's yellow collar matches it.</span></figcaption>
+      <a href="/images/blog/agent-keypad/v2-board.jpg"><img style="margin-top: 18px;" src="/images/blog/agent-keypad/v2-board-web.jpg" width="1600" height="722" alt="The bare v2 circuit board from both sides: the top with fifteen key positions and a row of pads for the screen, and the bottom with the RP2350 chip, fifteen purple hot-swap sockets and a light beside each."></a>
+      <figcaption class="caption"><span lang="zh">电路板的正面和背面。</span><span lang="en">The circuit board, top and bottom.</span></figcaption>
     </figure>
   </div>
 </section>
@@ -314,37 +318,37 @@ footer a { color: var(--muted); }
 <section id="status">
   <div class="wrap">
     <h2><span lang="zh">做到哪了</span><span lang="en">Where it stands</span></h2>
-    <p class="sub"><span lang="zh">一步一步来，每一步先验证再往下走。从面包板到每天在用，用了六天。</span><span lang="en">One step at a time, each one checked before the next. From the breadboard to daily use took six days.</span></p>
+    <p class="sub"><span lang="zh">第一版从面包板到每天在用花了六天。第二版的电路板 12 月 4 日下单，圣诞节回来，12 月 27 日装好。</span><span lang="en">The first version went from breadboard to daily use in six days. The second version's board was ordered on December 4, came back for Christmas, and was assembled on December 27.</span></p>
     <div class="steps">
       <div class="step" style="--c: var(--done)">
-        <h3><span lang="zh">软件</span><span lang="en">Software</span></h3>
+        <h3><span lang="zh">电路板</span><span lang="en">The board</span></h3>
         <div class="state"><span lang="zh">完成</span><span lang="en">Done</span></div>
-        <p><span lang="zh">hook 脚本、后台程序，还有一个终端里的假键盘，先用模拟事件测通。</span><span lang="en">The hook script, the daemon, and a stand-in keypad in a terminal, tested with fake events first.</span></p>
+        <p><span lang="zh">圣诞节回来，电源、芯片、灯、麦克风、按键一样一样单独测过，全部通过。</span><span lang="en">Back for Christmas; power, chip, lights, microphone and keys each tested on their own, and all passed.</span></p>
       </div>
       <div class="step" style="--c: var(--done)">
-        <h3><span lang="zh">面包板</span><span lang="en">Breadboard</span></h3>
+        <h3><span lang="zh">屏幕和固件</span><span lang="en">Screen and firmware</span></h3>
         <div class="state"><span lang="zh">完成</span><span lang="en">Done</span></div>
-        <p><span lang="zh">屏幕、灯、按键、旋钮一样一样接上测通。</span><span lang="en">Screen, lights, keys and knob wired and tested one at a time.</span></p>
+        <p><span lang="zh">第一版的屏幕移过来，固件从第一版移植到 RP2350，界面改成不用触摸的。</span><span lang="en">v1's screen moved over, the firmware ported from v1 to the RP2350, and the interface redone for no touch.</span></p>
       </div>
       <div class="step" style="--c: var(--done)">
         <h3><span lang="zh">外壳</span><span lang="en">The case</span></h3>
         <div class="state"><span lang="zh">完成</span><span lang="en">Done</span></div>
-        <p><span lang="zh">打印、装配、全部手工焊好，每个键、灯和旋钮都在日志里验过。</span><span lang="en">Printed, assembled and wired by hand, every key, light and the knob checked in the log.</span></p>
+        <p><span lang="zh">圣诞夜打完，三盘，没有一次失败。</span><span lang="en">Printed on Christmas evening, three plates, no failed prints.</span></p>
       </div>
       <div class="step" style="--c: var(--done)">
-        <h3><span lang="zh">真会话</span><span lang="en">Real sessions</span></h3>
+        <h3><span lang="zh">麦克风</span><span lang="en">Microphone</span></h3>
         <div class="state"><span lang="zh">完成</span><span lang="en">Done</span></div>
-        <p><span lang="zh">装好 hooks，屏幕上是我真实的会话，桌面 App 跟着键盘切换。</span><span lang="en">Hooks installed; the screen shows my real sessions, and the desktop app follows the keypad.</span></p>
+        <p><span lang="zh">在 Mac 上是 USB 麦克风 Abra Mic，物理开关静音。</span><span lang="en">A USB microphone on the Mac, Abra Mic, muted by a physical switch.</span></p>
       </div>
-      <div class="step" style="--c: var(--done)">
-        <h3><span lang="zh">说话和回车</span><span lang="en">Talk and Return</span></h3>
-        <div class="state"><span lang="zh">完成</span><span lang="en">Done</span></div>
-        <p><span lang="zh">说话键接上 Cadabra，最后一个键是回车。</span><span lang="en">The Talk key drives Cadabra, and the last key is Return.</span></p>
+      <div class="step" style="--c: var(--work)">
+        <h3>Codex</h3>
+        <div class="state"><span lang="zh">进行中</span><span lang="en">In progress</span></div>
+        <p><span lang="zh">卡片、状态、放大都通了；审批已经做好，还没在真实会话里试过。</span><span lang="en">Cards, states and zoom work; approvals are built but not yet tried on a real session.</span></p>
       </div>
       <div class="step">
-        <h3><span lang="zh">打断</span><span lang="en">Interrupt</span></h3>
+        <h3><span lang="zh">还剩的</span><span lang="en">What's left</span></h3>
         <div class="state"><span lang="zh">下一步</span><span lang="en">Next</span></div>
-        <p><span lang="zh">长按旋钮打断一个会话。</span><span lang="en">Holding the knob interrupts a session.</span></p>
+        <p><span lang="zh">打断键、更紧的开关帽，还有屏幕在窗口里没对正。</span><span lang="en">The Interrupt key, a tighter cap for the mic switch, and the screen sitting slightly off in its window.</span></p>
       </div>
     </div>
   </div>
@@ -355,6 +359,22 @@ footer a { color: var(--muted); }
     <h2><span lang="zh">开发手记</span><span lang="en">Build log</span></h2>
     <p class="sub"><span lang="zh">一路上的故事，写在我的博客里（英文）。</span><span lang="en">The story so far, on my blog.</span></p>
     <div class="posts">
+      <a class="post" href="/blog/ai/agent-keypad-assembled/">
+        <img src="/images/blog/agent-keypad/v2-assembled-web.jpg" alt="" loading="lazy" style="object-position: center 30%;">
+        <div>
+          <small>2026-12-27 · <span lang="zh">第 5 篇</span><span lang="en">Part 5</span></small>
+          <h3>Meet Abra v2</h3>
+          <p><span lang="zh">为什么做第二版，它经历了什么，现在能做什么：自己的电路板、15 个键、大旋钮、自带麦克风，也管 Codex 了。</span><span lang="en">Why a second version, what it took, and what it does now: its own board, fifteen keys, a big knob, its own microphone, and Codex too.</span></p>
+        </div>
+      </a>
+      <a class="post" href="/blog/ai/agent-keypad-v2-board/">
+        <img src="/images/blog/agent-keypad/v2-board-web.jpg" alt="" loading="lazy">
+        <div>
+          <small>2026-12-25 · <span lang="zh">第 4 篇</span><span lang="en">Part 4</span></small>
+          <h3>No Wires This Time</h3>
+          <p><span lang="zh">第一版的毛病全出在手焊的线上。第二版由 Claude 画、其他模型审、工厂做；第一天测试全过，唯一的 bug 在测试代码里。</span><span lang="en">Every problem on v1 was a hand-soldered wire. v2 was drawn by Claude, checked by other models, and made by a factory; on its first day every test passed, and the only bug was in the test code.</span></p>
+        </div>
+      </a>
       <a class="post" href="/blog/ai/agent-keypad-plugged-in/">
         <img src="/images/blog/agent-keypad/live-web.jpg" alt="" loading="lazy">
         <div>
