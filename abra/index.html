@@ -8,7 +8,7 @@
 <meta property="og:title" content="Abra">
 <meta property="og:description" content="A desk keypad for Claude Code and Codex sessions: a light for every session, eight sessions on one screen, a real key to answer.">
 <meta property="og:image" content="https://phg1024.github.io/images/blog/agent-keypad/v2-sky-web.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322252c'/%3E%3Crect x='10' y='10' width='44' height='18' rx='4' fill='%23131b33'/%3E%3Ccircle cx='17' cy='39' r='5' fill='%23ff8c00'/%3E%3Ccircle cx='32' cy='39' r='5' fill='%233c82ff'/%3E%3Ccircle cx='47' cy='39' r='5' fill='%2328c85a'/%3E%3Ccircle cx='17' cy='52' r='5' fill='%23f03c3c'/%3E%3Ccircle cx='32' cy='52' r='5' fill='%2355585f'/%3E%3Ccircle cx='47' cy='52' r='5' fill='%23ff8c00'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121016'/%3E%3Crect x='10' y='10' width='44' height='18' rx='4' fill='%230B0E1C' stroke='%232E2B36' stroke-width='.6'/%3E%3Ccircle cx='17' cy='39' r='5' fill='%23FF9600'/%3E%3Ccircle cx='32' cy='39' r='5' fill='%233D8BFF'/%3E%3Ccircle cx='47' cy='39' r='5' fill='%23A066FF'/%3E%3Ccircle cx='17' cy='52' r='5' fill='%23FF5A2A'/%3E%3Ccircle cx='32' cy='52' r='5' fill='%235E5B68'/%3E%3Ccircle cx='47' cy='52' r='5' fill='%23FF9600'/%3E%3C/svg%3E">
 <script async src="/js/ga.js"></script>
 <style>
 :root {
@@ -21,12 +21,12 @@
   --line: rgba(29, 31, 36, 0.1);
   --tray: #22252c;
   --screen: #131b33;
-  --wait: #f5b400;
-  --work: #38a8ff;
-  --done: #9a6bff;
-  --seen: #6e5fa6;
-  --err: #ff5a2c;
-  --idle: #8a8e97;
+  --wait: #ff9600;
+  --work: #3d8bff;
+  --done: #a066ff;
+  --seen: #6f5a9e;
+  --err: #ff5a2a;
+  --idle: #5e5b68;
   --accent: #e07800;
   --shadow: 0 1px 2px rgba(29, 31, 36, 0.06), 0 12px 32px rgba(29, 31, 36, 0.08);
   --radius: 18px;
@@ -170,7 +170,7 @@ footer a { color: var(--muted); }
 <nav>
   <div class="wrap">
     <a class="brand" href="#top">
-      <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#22252c"/><rect x="10" y="10" width="44" height="18" rx="4" fill="#131b33"/><circle cx="17" cy="39" r="5" fill="#ff8c00"/><circle cx="32" cy="39" r="5" fill="#3c82ff"/><circle cx="47" cy="39" r="5" fill="#28c85a"/><circle cx="17" cy="52" r="5" fill="#f03c3c"/><circle cx="32" cy="52" r="5" fill="#55585f"/><circle cx="47" cy="52" r="5" fill="#ff8c00"/></svg>
+      <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="abra-g0"><stop offset="0" stop-color="#FF9600" stop-opacity=".6"/><stop offset="1" stop-color="#FF9600" stop-opacity="0"/></radialGradient><radialGradient id="abra-g1"><stop offset="0" stop-color="#3D8BFF" stop-opacity=".6"/><stop offset="1" stop-color="#3D8BFF" stop-opacity="0"/></radialGradient><radialGradient id="abra-g2"><stop offset="0" stop-color="#A066FF" stop-opacity=".6"/><stop offset="1" stop-color="#A066FF" stop-opacity="0"/></radialGradient><radialGradient id="abra-g3"><stop offset="0" stop-color="#FF5A2A" stop-opacity=".6"/><stop offset="1" stop-color="#FF5A2A" stop-opacity="0"/></radialGradient><radialGradient id="abra-g4"><stop offset="0" stop-color="#5E5B68" stop-opacity=".6"/><stop offset="1" stop-color="#5E5B68" stop-opacity="0"/></radialGradient><radialGradient id="abra-g5"><stop offset="0" stop-color="#FF9600" stop-opacity=".6"/><stop offset="1" stop-color="#FF9600" stop-opacity="0"/></radialGradient><clipPath id="abra-t"><rect width="64" height="64" rx="16"/></clipPath></defs><rect width="64" height="64" rx="16" fill="#121016"/><g clip-path="url(#abra-t)"><circle cx="17" cy="39" r="10" fill="url(#abra-g0)"/><circle cx="32" cy="39" r="10" fill="url(#abra-g1)"/><circle cx="47" cy="39" r="10" fill="url(#abra-g2)"/><circle cx="17" cy="52" r="10" fill="url(#abra-g3)"/><circle cx="47" cy="52" r="10" fill="url(#abra-g5)"/></g><rect x="10" y="10" width="44" height="18" rx="4" fill="#0B0E1C" stroke="#2E2B36" stroke-width=".6"/><circle cx="17" cy="39" r="5" fill="#FF9600"/><circle cx="32" cy="39" r="5" fill="#3D8BFF"/><circle cx="47" cy="39" r="5" fill="#A066FF"/><circle cx="17" cy="52" r="5" fill="#FF5A2A"/><circle cx="32" cy="52" r="5" fill="#5E5B68"/><circle cx="47" cy="52" r="5" fill="#FF9600"/></svg>
       Abra
     </a>
     <div class="links">
@@ -179,6 +179,7 @@ footer a { color: var(--muted); }
       <a class="optional" href="#inside"><span lang="zh">里面有什么</span><span lang="en">Inside</span></a>
       <a class="optional" href="#status"><span lang="zh">进展</span><span lang="en">Status</span></a>
       <a href="#log"><span lang="zh">开发手记</span><span lang="en">Build log</span></a>
+      <a href="https://github.com/phg1024/abra"><span lang="zh">源码</span><span lang="en">Source</span></a>
       <button class="lang" id="lang" type="button" aria-label="Switch language"><span lang="zh">English</span><span lang="en">中文</span></button>
     </div>
   </div>
@@ -195,14 +196,14 @@ footer a { color: var(--muted); }
       <span lang="en">Every session at a glance.<br><span class="hl">An answer at a key.</span></span>
     </h1>
     <p class="lead">
-      <span lang="zh">我平时同时开着一堆 Claude Code 和 Codex 会话，等我的那个总藏在别的窗口后面。Abra 是放在 Mac 旁边的小键盘：哪个会话在等我，它的键就亮成金色；用一个键、旋钮或者说话就能回答，不用离开手上的事。</span>
-      <span lang="en">I usually have a pile of Claude Code and Codex sessions open, and the one waiting for me is always behind another window. Abra is a keypad that sits beside the Mac: when a session needs me, its key turns gold, and I answer with a key, the knob, or my voice, without leaving what I'm doing.</span>
+      <span lang="zh">我平时同时开着一堆 Claude Code 和 Codex 会话，等我的那个总藏在别的窗口后面。Abra 是放在 Mac 旁边的小键盘：哪个会话在等我，它的键就亮成琥珀色；用一个键、旋钮或者说话就能回答，不用离开手上的事。</span>
+      <span lang="en">I usually have a pile of Claude Code and Codex sessions open, and the one waiting for me is always behind another window. Abra is a keypad that sits beside the Mac: when a session needs me, its key turns amber, and I answer with a key, the knob, or my voice, without leaving what I'm doing.</span>
     </p>
     <div class="cta">
       <a class="btn primary" href="/blog/ai/agent-keypad-assembled/"><span lang="zh">认识 Abra v2</span><span lang="en">Meet Abra v2</span></a>
-      <a class="btn ghost" href="#inside"><span lang="zh">看看里面</span><span lang="en">See what's inside</span></a>
+      <a class="btn ghost" href="https://github.com/phg1024/abra"><span lang="zh">GitHub 上的源码</span><span lang="en">Source on GitHub</span></a>
     </div>
-    <p class="meta"><span lang="zh">Abra 是一个给 Claude Code 和 Codex 用的桌面小键盘 · 第二版 · 自己的电路板</span><span lang="en">Abra is a desk keypad for Claude Code and Codex · version two · its own circuit board</span></p>
+    <p class="meta"><span lang="zh">Abra 是一个给 Claude Code 和 Codex 用的桌面小键盘 · 第二版 · 自己的电路板 · 开源</span><span lang="en">Abra is a desk keypad for Claude Code and Codex · version two · its own circuit board · open source</span></p>
     <figure class="photo">
       <a href="/images/blog/agent-keypad/v2-sky.jpg"><img src="/images/blog/agent-keypad/v2-sky-web.jpg" width="1600" height="815" alt="Abra v2 in the 晴空 colour scheme, rendered from above and at an angle: a white case with a yellow ring around the middle and a blue bottom, a screen, fifteen keys, a wide Talk key and a big blue knob on a yellow collar."></a>
       <figcaption class="caption"><span lang="zh">Abra v2 的渲染图，配色"晴空"：白色上壳、黄色腰线、蓝色底壳。</span><span lang="en">A render of Abra v2 in the 晴空 (clear sky) colours: white top, yellow ring, blue bottom.</span></figcaption>
@@ -235,7 +236,7 @@ footer a { color: var(--muted); }
       <div class="card">
         <div class="dot"><i style="--c: var(--done)"></i></div>
         <h3><span lang="zh">真键回答</span><span lang="en">A real key answers</span></h3>
-        <p><span lang="zh">权限请求用批准和拒绝两个键。会话问问题时可以给两到四个选项，显示在屏幕底部，1 到 4 号键亮成各自选项的颜色，按键选，回车确认。</span><span lang="en">Permissions get the Approve and Deny keys. When a session asks a question, it can offer two to four options along the bottom of the screen; keys 1 to 4 light up in their options' colours. Press one, then Return.</span></p>
+        <p><span lang="zh">权限请求用批准和拒绝两个键。会话问问题时可以给两到四个选项，显示在屏幕底部，1 到 4 号键亮成各自选项的颜色，按键选，回车确认。每个键做什么、亮什么颜色，在 Abra 的 Mac App 里设置，不用重刷固件。</span><span lang="en">Permissions get the Approve and Deny keys. When a session asks a question, it can offer two to four options along the bottom of the screen; keys 1 to 4 light up in their options' colours. Press one, then Return. What each key does, and its colour, is set in the Abra Mac app, no reflashing.</span></p>
       </div>
       <div class="card">
         <div class="dot"><i style="--c: #c9ccd2"></i></div>
@@ -293,7 +294,7 @@ footer a { color: var(--muted); }
   <div class="wrap build">
     <div>
       <h2><span lang="zh">里面有什么</span><span lang="en">What's inside</span></h2>
-      <p class="sub"><span lang="zh">第二版有了自己的电路板：Claude 用脚本在 KiCad 里画，其他模型审了十几轮，工厂做好每一个连接。外壳也是在代码里设计、打印出来的。</span><span lang="en">Version two has its own circuit board: Claude drew it with a script in KiCad, other models reviewed it more than ten times, and a factory made every connection. The case is designed in code and printed.</span></p>
+      <p class="sub"><span lang="zh">第二版有了自己的电路板：Claude 用脚本在 KiCad 里画，其他模型审了十几轮，工厂做好每一个连接。外壳也是在代码里设计、打印出来的。全部开源，放在 <a href="https://github.com/phg1024/abra">GitHub</a> 上。</span><span lang="en">Version two has its own circuit board: Claude drew it with a script in KiCad, other models reviewed it more than ten times, and a factory made every connection. The case is designed in code and printed. All of it is open source, on <a href="https://github.com/phg1024/abra">GitHub</a>.</span></p>
       <dl class="specs">
         <dt><span lang="zh">主控</span><span lang="en">Brain</span></dt><dd><span lang="zh">RP2350 芯片直接焊在板上，USB-C 连 Mac；一根线同时是键盘、串口和麦克风</span><span lang="en">an RP2350 chip on the board itself, USB-C to the Mac; one cable is a keyboard, a serial port and a microphone at once</span></dd>
         <dt><span lang="zh">电路板</span><span lang="en">Board</span></dt><dd><span lang="zh">100 × 88 mm，小零件全在背面，工厂贴好</span><span lang="en">100 × 88 mm, every small part on the back, assembled by the factory</span></dd>
@@ -303,7 +304,8 @@ footer a { color: var(--muted); }
         <dt><span lang="zh">麦克风</span><span lang="en">Microphone</span></dt><dd><span lang="zh">PDM 麦克风，在 Mac 上是 48 kHz 的 USB 麦克风；物理拨动开关，旁边一颗状态灯</span><span lang="en">a PDM microphone, a 48 kHz USB microphone on the Mac; a physical slide switch with a status light beside it</span></dd>
         <dt><span lang="zh">光线</span><span lang="en">Light sensor</span></dt><dd><span lang="zh">光敏电阻藏在 2 mm 的小孔下面，房间暗了，键灯和屏幕一起变暗</span><span lang="en">a photoresistor under a 2 mm hole; when the room dims, so do the keys and the screen</span></dd>
         <dt><span lang="zh">外壳</span><span lang="en">Case</span></dt><dd><span lang="zh">3D 打印：白色上壳、蓝色底壳、黄色腰线；蓝色的字和图标和上壳一起打，只在头三层换料。配色"晴空"，从 34 种方案里挑的</span><span lang="en">3D printed: white top, blue bottom, a yellow ring around the middle; the blue lettering prints with the top, changing colour only in the first three layers. Colour scheme 晴空 (clear sky), picked from 34</span></dd>
-        <dt><span lang="zh">Mac 端</span><span lang="en">On the Mac</span></dt><dd><span lang="zh">Claude Code 和 Codex 的 hooks，加一个开机自启的后台程序，USB 上传 JSON</span><span lang="en">Claude Code and Codex hooks and a daemon that starts at login, JSON lines over USB</span></dd>
+        <dt><span lang="zh">Mac 端</span><span lang="en">On the Mac</span></dt><dd><span lang="zh">Claude Code 和 Codex 的 hooks，一个开机自启的后台程序（USB 上传 JSON），还有设置按键的 Abra App</span><span lang="en">Claude Code and Codex hooks, a daemon that starts at login (JSON lines over USB), and the Abra app for setting up the keys</span></dd>
+        <dt><span lang="zh">开源</span><span lang="en">Open source</span></dt><dd><span lang="zh"><a href="https://github.com/phg1024/abra">github.com/phg1024/abra</a>：固件、Mac 端程序和 hooks、App、电路板（KiCad、Gerber、BOM）、两种屏幕的外壳 STL，还有组装指南。软件 MIT，硬件 CERN-OHL-P-2.0，文档 CC BY 4.0</span><span lang="en"><a href="https://github.com/phg1024/abra">github.com/phg1024/abra</a>: firmware, the Mac daemon and hooks, the app, the board (KiCad, Gerbers, BOM), case STLs for both screens, and a build guide. Software MIT, hardware CERN-OHL-P-2.0, docs CC BY 4.0</span></dd>
       </dl>
     </div>
     <figure style="margin: 0;">
@@ -409,6 +411,7 @@ footer a { color: var(--muted); }
       <span>© 2026 Peihong Guo · <span lang="zh">自己动手的项目</span><span lang="en">A DIY project</span></span>
       <span class="links">
         <a href="#log"><span lang="zh">开发手记</span><span lang="en">Build log</span></a>
+        <a href="https://github.com/phg1024/abra"><span lang="zh">源码</span><span lang="en">Source</span></a>
         <a href="https://phg1024.github.io/Cadabra/">Cadabra</a>
         <a href="/"><span lang="zh">我的主页</span><span lang="en">Home</span></a>
       </span>
