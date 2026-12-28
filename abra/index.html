@@ -236,7 +236,7 @@ footer a { color: var(--muted); }
       <div class="card">
         <div class="dot"><i style="--c: var(--done)"></i></div>
         <h3><span lang="zh">真键回答</span><span lang="en">A real key answers</span></h3>
-        <p><span lang="zh">权限请求用批准和拒绝两个键。会话问问题时可以给两到四个选项，显示在屏幕底部，1 到 4 号键亮成各自选项的颜色，按键选，回车确认。每个键做什么、亮什么颜色，在 Abra 的 Mac App 里设置，不用重刷固件。</span><span lang="en">Permissions get the Approve and Deny keys. When a session asks a question, it can offer two to four options along the bottom of the screen; keys 1 to 4 light up in their options' colours. Press one, then Return. What each key does, and its colour, is set in the Abra Mac app, no reflashing.</span></p>
+        <p><span lang="zh">权限请求用批准和拒绝两个键。会话问问题时可以给两到四个选项，显示在屏幕底部，1 到 4 号键亮成各自选项的颜色，按键选，再按回车、批准键或旋钮确认。每个键做什么、亮什么颜色，在 Abra 的 Mac App 里设置，不用重刷固件。</span><span lang="en">Permissions get the Approve and Deny keys. When a session asks a question, it can offer two to four options along the bottom of the screen; keys 1 to 4 light up in their options' colours. Press one, then Return, Approve or the knob. What each key does, and its colour, is set in the Abra Mac app, no reflashing.</span></p>
       </div>
       <div class="card">
         <div class="dot"><i style="--c: #c9ccd2"></i></div>
@@ -276,15 +276,15 @@ footer a { color: var(--muted); }
         <li><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
           <span><b lang="zh">只有按键能说"是"。</b><b lang="en">Only a key press says yes.</b> <span lang="zh">键盘回传的是屏幕上那条请求的编号，换了请求就不算；新请求要在屏幕上停够 0.6 秒，按键才有效，免得上一条的按键批准了下一条。</span><span lang="en">The keypad sends back the id of the request on its screen, and a stale id is rejected. A new request must be on screen for 0.6 seconds before a key counts, so a press meant for the last one can't approve the next.</span></span></li>
         <li><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
-          <span><b lang="zh">其他情况一律不回答。</b><b lang="en">Anything else is no answer.</b> <span lang="zh">没插键盘、后台程序没在跑、终端里的会话、110 秒没人按：都不回答，照常由 Claude Code 自己的对话框问你。</span><span lang="en">No keypad, the daemon not running, a session in the terminal, or 110 seconds without a press: no answer, and Claude Code asks the usual way.</span></span></li>
+          <span><b lang="zh">其他情况一律不回答。</b><b lang="en">Anything else is no answer.</b> <span lang="zh">没插键盘、后台程序没在跑、终端里的 Claude Code 会话（只有桌面 App 里的会话会交给键盘）、110 秒没人按：都不回答，照常由 Claude Code 自己的对话框问你。Codex 的请求等 20 秒，没人按就交回 Codex 自己的审批提示。</span><span lang="en">No keypad, the daemon not running, a Claude Code session in the terminal (only desktop-app sessions are held for the keypad), or 110 seconds without a press: no answer, and Claude Code asks the usual way. A Codex request waits 20 seconds, then goes back to Codex's own approval prompt.</span></span></li>
         <li><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
-          <span><b lang="zh">没有"全部批准"键。</b><b lang="en">No "approve all" key.</b> <span lang="zh">也不碰任何会话的权限模式。</span><span lang="en">And nothing here touches a session's permission mode.</span></span></li>
+          <span><b lang="zh">没有"全部批准"键。</b><b lang="en">No "approve all" key.</b> <span lang="zh">也不碰任何会话的权限模式。批准键永远只批准这一次；如果 Claude Code 自己为某个请求提供了"总是允许"的规则，它会作为屏幕上的一个选项出现，选它只加这一条规则，和在 Claude Code 的对话框里选一样。</span><span lang="en">And nothing here touches a session's permission mode. Approve always means allow once; when Claude Code itself offers an "always allow" rule for a request, it appears as one of the choices on screen, and picking it adds exactly that rule, the same as in Claude Code's own dialog.</span></span></li>
         <li><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
-          <span><b lang="zh">只在这台 Mac 上。</b><b lang="en">It stays on the Mac.</b> <span lang="zh">hook 和后台程序之间走本机 HTTP，带共享密钥；后台程序和键盘之间走 USB 串口，键盘先打招呼，后台程序才会往那个端口写东西。</span><span lang="en">The hook talks to the daemon over localhost HTTP with a shared secret, and the daemon talks to the keypad over USB serial, writing to a port only after the keypad says hello.</span></span></li>
+          <span><b lang="zh">只在这台 Mac 上。</b><b lang="en">It stays on the Mac.</b> <span lang="zh">hook 和后台程序之间走本机 HTTP，带令牌；后台程序和键盘之间走 USB 串口，键盘先打招呼，后台程序才会往那个端口写东西。</span><span lang="en">The hook talks to the daemon over localhost HTTP with a token, and the daemon talks to the keypad over USB serial, writing to a port only after the keypad says hello.</span></span></li>
       </ul>
     </div>
     <div>
-      <div class="diagram"><img src="/images/blog/agent-keypad/architecture.svg" width="900" height="470" alt="How it fits together: Claude Code sessions send hook events to a hook script, which forwards them over localhost HTTP to the agentdeck daemon on the Mac; the daemon holds permission requests and talks to the keypad over USB serial, and keys come back with the request id."></div>
+      <div class="diagram"><img src="/images/blog/agent-keypad/architecture-v2.svg" width="900" height="470" alt="How it fits together: Claude Code and Codex sessions send hook events to the agentdeck-hook script, which forwards them over localhost HTTP to the agentdeck daemon on the Mac; the daemon holds requests (110 seconds for Claude, 20 for Codex) and talks to Abra v2 over USB serial, and keys come back with the request id."></div>
       <p class="caption"><span lang="zh">从权限请求到按键。</span><span lang="en">From a permission prompt to a key press.</span></p>
     </div>
   </div>
@@ -350,7 +350,7 @@ footer a { color: var(--muted); }
       <div class="step">
         <h3><span lang="zh">还剩的</span><span lang="en">What's left</span></h3>
         <div class="state"><span lang="zh">下一步</span><span lang="en">Next</span></div>
-        <p><span lang="zh">打断键、更紧的开关帽，还有屏幕在窗口里没对正。</span><span lang="en">The Interrupt key, a tighter cap for the mic switch, and the screen sitting slightly off in its window.</span></p>
+        <p><span lang="zh">在键盘上打断一个 agent、更紧的开关帽，还有屏幕在窗口里没对正。</span><span lang="en">Interrupting an agent from the keypad, a tighter cap for the mic switch, and the screen sitting slightly off in its window.</span></p>
       </div>
     </div>
   </div>
