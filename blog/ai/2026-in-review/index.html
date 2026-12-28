@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link rel="expect" href="#scripts-ready" blocking="render">
+ <style>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+ </style>
+ <script>
+  // The transition is for the hop into or out of the gallery, where the panel changes size
+  // (792px to 1148px wide); between two ordinary pages it is skipped, here on the way out.
+  // Only start a transition towards a page that will accept it. The standalone demos under
+  // /projects/<demo>/ and the redirect shims have no opt-in, and Chrome then rejects the
+  // transition inside the destination page, where nothing can catch it. Skip it here, on the
+  // way out, unless the destination is one of the pages built from this layout (the list is
+  // generated at build time). Any other cancellation (a navigation interrupting a running
+  // transition) rejects promises nobody awaits; mark those handled on both sides.
+  (function () {
+    var animated = ["/test/2013/12/04/Migrating.html","/image/processing/2014/01/04/ImageProcJS1.html","/image/processing/2014/01/05/ImageProcJS2.html","/image/processing/2014/02/24/ImageProcJS3.html","/image/processing/2014/02/26/ImageProcJS4.html","/boost/2015/11/05/BoostGraph.html","/bread/basic-bread/","/blog/ai/dreamfusion/","/bread/potato-bread/","/bread/banana-bread/","/bread/toast-bread/","/bread/rye-bread/","/bread/banana-bun/","/blog/programming/async/","/blog/ai/3d_gaussian_splitting/","/blog/ai/facial-keypoint-diffusion/","/programming/2026/04/22/site-redesign.html","/blog/programming/aos-agent-os/","/blog/programming/raytracer-refactor/","/blog/programming/raytracer-caustics/","/blog/ai/jarvis-architecture/","/blog/ai/qwen-intel-arc-vllm/","/blog/programming/home-automation/","/blog/ai/wukong-and-friends/","/blog/ai/qwen38-27b-arc-b70/","/blog/ai/strata-b70-page-reclaim/","/blog/ai/wukong-and-friends-update/","/blog/ai/quota-float/","/blog/programming/print-color-proxy/","/blog/programming/pynq-kvm/","/blog/programming/pynq-kvm-fpga/","/blog/ai/mywisper/","/blog/ai/mywisper-correction/","/blog/programming/ender-klipper/","/blog/ai/cadabra/","/blog/ai/cadabra-jarvis/","/blog/ai/agent-keypad/","/blog/ai/agent-keypad-case/","/blog/ai/agent-keypad-plugged-in/","/blog/ai/cadabra-windows/","/blog/ai/cadabra-airpods/","/blog/programming/bose-airplay/","/blog/programming/rower-watch/","/blog/ai/aos-metal-rasterizer/","/blog/programming/air-quality/","/blog/ai/the-agent-runtime/","/blog/ai/agent-keypad-v2-board/","/blog/ai/agent-keypad-assembled/","/blog/ai/2026-in-review/","/about/","/bread/","/gallery/","/gallery/alaska/","/gallery/california/","/gallery/texas/","/gallery/uk/","/","/privacy/","/projects/","/tag/ai/","/tag/graphics/","/tag/doodling/","/tag/home-lab/","/tag/agents/","/tag/hardware/","/tag/local-inference/","/tag/web/","/tag/image-processing/","/tag/rendering/","/tag/ml-research/","/tag/wukong-and-friends/","/writing/","/"];
+    function handled(event) {
+      var vt = event.viewTransition;
+      if (!vt) return;
+      [vt.ready, vt.updateCallbackDone, vt.finished].forEach(function (p) {
+        if (p && p.catch) p.catch(function () {});
+      });
+    }
+    window.addEventListener('pageswap', function (event) {
+      handled(event);
+      if (!event.viewTransition) return;
+      var entry = event.activation && event.activation.entry;
+      var to = entry && entry.url ? new URL(entry.url) : null;
+      var path = to && to.origin === location.origin ? to.pathname.replace(/index\.html$/, '') : null;
+      var gallery = function (p) { return p.indexOf('/gallery/') === 0; };
+      if (!path || animated.indexOf(path) < 0 || gallery(path) === gallery(location.pathname)) {
+        event.viewTransition.skipTransition();
+      }
+    });
+    window.addEventListener('pagereveal', handled);
+
+    // One container that resizes (proto-extra.css). On both sides of the hop, give the panel's
+    // on-screen children their own nested groups; on the new page, hand the panel's look to
+    // the transition group, which draws the container while it changes size.
+    var nested = window.CSS && CSS.supports && CSS.supports('view-transition-group: nearest');
+    function panel() {
+      return document.querySelector('.site-main > .content-page, .site-main > .blog-content');
+    }
+    function markVisibleChildren(card) {
+      var marked = [];
+      var h = window.innerHeight;
+      Array.prototype.forEach.call(card.children, function (child) {
+        var r = child.getBoundingClientRect();
+        if (r.height > 0 && r.bottom > 0 && r.top < h) {
+          child.classList.add('vt-card-item');
+          marked.push(child);
+        }
+      });
+      return marked;
+    }
+    function lendPanelLook(card) {
+      var s = getComputedStyle(card);
+      var rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--vt-card-bg-color', s.backgroundColor);
+      rootStyle.setProperty('--vt-card-bg-image', s.backgroundImage);
+      rootStyle.setProperty('--vt-card-border', s.borderTopWidth + ' ' + s.borderTopStyle + ' ' + s.borderTopColor);
+      rootStyle.setProperty('--vt-card-radius', s.borderTopLeftRadius);
+      rootStyle.setProperty('--vt-card-shadow', s.boxShadow);
+      rootStyle.setProperty('--vt-card-backdrop', s.backdropFilter || 'none');
+    }
+    window.addEventListener('pageswap', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (card) markVisibleChildren(card);
+    });
+    window.addEventListener('pagereveal', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (!card) return;
+      var marked = markVisibleChildren(card);
+      lendPanelLook(card);
+      event.viewTransition.finished.finally(function () {
+        marked.forEach(function (el) { el.classList.remove('vt-card-item'); });
+      });
+    });
+  })();
+ </script>
+ <script>
+  (function () {
+     var savedTheme = localStorage.getItem('site-theme') || 'minimalist';
+     document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+ </script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Klee+One:wght@400;600&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+ <title>2026: Building the Things That Build Things | Peihong Guo</title>
+ <meta name="description" content="I worked on 18 side projects this year, and 14 of them came after October 1. Read back in one sitting, the posts about them tell one story: in April an…">
+ <meta name="google-site-verification" content="3k8_xv-LO6SEP4WByxUQi_u4AAJXbmzHqbrOnKQ-xg4">
+ <link rel="canonical" href="https://phg1024.github.io/blog/ai/2026-in-review/">
+ <link rel="alternate" type="application/atom+xml" title="Peihong Guo: writing" href="https://phg1024.github.io/feed.xml">
+ <meta property="og:site_name" content="Peihong Guo">
+ <meta property="og:type" content="article">
+ <meta property="og:title" content="2026: Building the Things That Build Things | Peihong Guo">
+ <meta property="og:description" content="I worked on 18 side projects this year, and 14 of them came after October 1. Read back in one sitting, the posts about them tell one story: in April an…">
+ <meta property="og:url" content="https://phg1024.github.io/blog/ai/2026-in-review/">
+ <meta property="og:image" content="https://phg1024.github.io/images/covers/2026-in-review.jpg">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="2026: Building the Things That Build Things | Peihong Guo">
+ <meta name="twitter:description" content="I worked on 18 side projects this year, and 14 of them came after October 1. Read back in one sitting, the posts about them tell one story: in April an…">
+ <meta name="twitter:image" content="https://phg1024.github.io/images/covers/2026-in-review.jpg">
+ <meta property="article:published_time" content="2026-12-28T00:00:00.000Z">
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+ <link rel="stylesheet" href="/styles/proto.css">
+ 
+<script async src="/js/ga.js" data-ga-id="G-D20F5RT2LN"></script>
+
+</head><body class="proto">
+<canvas class="theme-backdrop" aria-hidden="true"></canvas>
+<canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
+<a class="skip-to-content" href="#main-content">Skip to content</a>
+<div class="site-shell">
+ <header class="site-header">
+  <div class="site-header__inner">
+   <a class="site-brand" href="/">
+    <span class="site-brand__name">Peihong Guo</span>
+    <span class="site-brand__tag">AI · Graphics · Doodling</span>
+   </a>
+   <nav class="site-nav" aria-label="Primary navigation">
+    <a class="site-nav__link is-active" href="/writing/">Writing</a>
+    <a class="site-nav__link" href="/projects/">Projects</a>
+    <a class="site-nav__link" href="/gallery/">Photos</a>
+    <a class="site-nav__link" href="/about/">About</a>
+   </nav><ul class="proto-rail__tags" aria-label="Browse by area">
+    <li><a class="proto-rail__tag" href="/tag/ai/">AI <span class="proto-rail__count">25</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/graphics/">Graphics <span class="proto-rail__count">6</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/doodling/">Doodling <span class="proto-rail__count">12</span></a></li>
+   </ul>
+   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic">
+    <li><a class="proto-rail__tag" href="/tag/home-lab/">Home lab <span class="proto-rail__count">14</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/agents/">Agents <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/hardware/">Hardware <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/local-inference/">Local inference <span class="proto-rail__count">11</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/web/">Web <span class="proto-rail__count">9</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/image-processing/">Image processing <span class="proto-rail__count">5</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/rendering/">Rendering <span class="proto-rail__count">4</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/ml-research/">ML research <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/">Wukong &amp; Friends <span class="proto-rail__count">2</span></a></li>
+   </ul><div class="proto-rail__theme">
+     <label class="theme-toggle" for="theme-toggle">
+       <span class="theme-toggle__label">Theme</span>
+       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
+     <option value="minimalist">Ink</option>
+     <option value="cyberpunk">Cyberpunk</option>
+     <option value="matrix">Matrix</option>
+     <option value="industrial">Industrial</option>
+     <option value="win31">Windows 3.1</option>
+     </select>
+     </label>
+   </div>
+  </div>
+ </header>
+
+ <main class="site-main" id="main-content" role="main">
+  
+<div class="blog-content">
+      <style>
+         .comparison-container {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+         }
+         .comparison-item {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+         }
+         .comparison-image {
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+         }
+         .comparison-label {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+         }
+         @media (max-width: 767px) {
+            .comparison-container {
+               flex-direction: column;
+            }
+         }
+      </style>
+      <div class="blog-content__inner"><h1>2026: Building the Things That Build Things</h1><p class="blog-post__date">Dec 28, 2026</p><div class="post-cover cover-art" style="--cover: url(/images/covers/2026-in-review.jpg); --cover-cyberpunk: url(/images/covers/cyberpunk/2026-in-review.jpg); --cover-matrix: url(/images/covers/matrix/2026-in-review.jpg); --cover-industrial: url(/images/covers/industrial/2026-in-review.jpg); --cover-win31: url(/images/covers/win31/2026-in-review.jpg)" aria-hidden="true"></div>
+<p>I worked on 18 side projects this year. Four of them came in the first nine months. The other 14 came after October 1.</p>
+<p>Each one got at least one post here, 33 in all, written by agents and reviewed by me. Reading them back in one sitting, the change is easy to see. In April I asked an agent to look at an old project of mine. By December, agents were writing all of the code, one of them had drawn a circuit board, and I had built a keypad just to keep track of them all. This is the year, grouped by what the projects were for rather than by date.</p>
+<h2>Where it started</h2>
+<p>The first project of the year was research. In January I treated <a href="/blog/ai/facial-keypoint-diffusion/">facial keypoints as a generative modeling problem</a>. A landmark detector usually outputs 68 points in one pass. Mine starts with 68 random points and lets the image pull them, step by step, into the shape of the face, with diffusion and flow matching guided by frozen DINOv2 features. It was also the project that showed me agents had become genuinely usable.</p>
+<p><img src="/images/blog/facial-keypoint-diffusion/dit-cropped-landmark-sampling.gif" alt="Landmarks sampled by the flow-matching model on four faces: every point starts as random noise and 25 steps carry it onto the face."></p>
+<p>In April I finally <a href="/programming/2026/04/22/site-redesign.html">rebuilt this site</a>, from an Express and SQLite app into a static Eleventy site with five themes, vibe-coded from start to finish. Then I pointed Codex at the browser ray tracer I wrote back in 2013. To the eye, its images looked fine, so in all those years I never suspected anything was wrong. Codex found it anyway: <a href="/blog/programming/raytracer-refactor/">one character, a <code>+</code> where a <code>*</code> belonged, had been quietly throwing off the lighting in every scene</a>. Then it added Monte Carlo path tracing and a WebGPU backend about ten times faster than the CPU workers. By early May the same renderer had <a href="/blog/programming/raytracer-caustics/">meshes, BVHs, Stanford bunnies and caustics</a>.</p>
+<p>That month I also started <a href="/blog/programming/aos-agent-os/">AOS</a>. I wasn't really happy with any of the agents I had tried, OpenClaw and Hermes included, and I wanted to see how they work on the inside. So I built my own: a research prototype where agents work together using ideas from operating systems, like messages, permissions and a scheduler. At the time it felt like a side project. It ended up growing into a book, <a href="/blog/ai/the-agent-runtime/">The Agent Runtime</a>, about running AI agents on your own machines.</p>
+<p>AOS came back in the autumn. On October 28, <a href="/blog/ai/aos-metal-rasterizer/">four of its agents ported a CPU rasterizer to Metal</a>. It ran 105 times as fast as the single-threaded version, and every round passed the image checks. But the better story was what a night of fixes to the runtime, the night before, did for the agents.</p>
+<p><a href="/images/blog/2026-in-review/renders.jpg"><img src="/images/blog/2026-in-review/renders-web.jpg" alt="Left: the browser ray tracer after the fix, path-traced. Right: the Stanford bunny from the Metal rasterizer the AOS agents wrote."></a></p>
+<h2>Keeping it in the house</h2>
+<p>The biggest group of projects shares one idea: my voice and my everyday questions should be handled at home, on machines I own.</p>
+<p>The models come first. I run Qwen on a 32 GB Intel Arc Pro B70 at home, and three posts are about what that takes. The first is <a href="/blog/ai/qwen-intel-arc-vllm/">serving Qwen 3.6 with vLLM and speculative decoding</a>. The second is about <a href="/blog/ai/qwen38-27b-arc-b70/">Qwen 3.8 27B, a better model that wouldn't fit</a> on the card at a context length worth having. The third is <a href="/blog/ai/strata-b70-page-reclaim/">the night Qwen 3.8 Flash Next got 40% slower with no config change</a>: it fell from 42 to 26 tokens a second, my first three diagnoses were all wrong, and the cause turned out to be how Linux reclaims memory, not the GPU.</p>
+<p>On top of the Qwen 3.6 setup sits <a href="/blog/ai/jarvis-architecture/">Jarvis</a>, a voice assistant for the house: an ordinary Android phone listens for its name, local speech models do the hearing and speaking, and Qwen answers and works the home controls.</p>
+<p>Then dictation, which became the longest thread of the year. It started as <a href="/blog/ai/mywisper/">MyWisper</a>: hold a key, talk, and the words appear at the cursor, transcribed on the Mac in 50 ms. Two days later it got <a href="/blog/ai/mywisper-correction/">a small language model that fixes what it mishears</a>, then it <a href="/blog/ai/cadabra/">learned my own words</a> and a new name, <a href="https://phg1024.github.io/Cadabra/">Cadabra</a>. A separate key <a href="/blog/ai/cadabra-jarvis/">hands what I say to Jarvis</a>. Then came <a href="/blog/ai/cadabra-windows/">a Windows version</a> written without a Windows PC, and <a href="/blog/ai/cadabra-airpods/">a fix for AirPods</a> that could only hide the problem, not remove it. Ordinary dictation never leaves the Mac. Only what I say while holding the Jarvis key goes out, and only as far as Jarvis on my home network.</p>
+<p><a href="/images/blog/2026-in-review/at-home.jpg"><img src="/images/blog/2026-in-review/at-home-web.jpg" alt="Left: Jarvis on the phone, mid-story. Middle: MyWisper's menu on the Mac. Right: Cadabra's settings on Windows."></a></p>
+<p>Even the garage door counts: <a href="/blog/programming/home-automation/">an opener for Apple Home with no vendor cloud</a>, two ESP8266 boards and a Homebridge plugin.</p>
+<h2>What the gadgets weren't telling me</h2>
+<p>Three projects started with a gadget that wasn't doing what it claimed.</p>
+<p><a href="/images/blog/2026-in-review/devices.jpg"><img src="/images/blog/2026-in-review/devices-web.jpg" alt="Three gadgets and what they weren't telling me. Left: inside the $50 monitor, with no CO2 sensor of its own. Middle: the rower's power, every sample exactly 2 × stroke rate + 18. Right: a test chart printed with third-party toner, gray striped with yellow."></a></p>
+<p>The <a href="/blog/programming/air-quality/">air monitor</a> I bought on Amazon for $50 claimed to measure five things. I opened it: inside was one cheap gas sensor that reacts to almost anything, and the CO2, TVOC and formaldehyde readings were all that one signal, scaled three ways. So I <a href="/blog/programming/air-quality/">built two monitors around a real particle sensor</a>, and on December 7 the one by the kitchen went from 1 to 380 µg/m³ of PM2.5 in a minute.</p>
+<p>Our <a href="/blog/programming/rower-watch/">rowing machine</a> has a screen full of numbers, and I believed all of them until my old Apple Watch app started saving them once a second. Then one turned out to be a formula: across 2,405 samples, the watts were exactly twice the stroke rate plus 18. A long, hard stroke and a lazy one at the same rate score the same, so the only way to raise the number is to row faster, the opposite of good technique. The number that knows how hard I worked is on my wrist: on December 7 the console's power sat flat for ten minutes while my heart rate climbed from 95 to 145.</p>
+<p>And the printer: third-party toner cost a fifth of the real thing, and <a href="/blog/programming/print-color-proxy/">every page came out yellow</a>. I put a color-correcting print queue in front of it and calibrated it with the printer's own scanner, until a picture book turned out to be a better judge than the scanner.</p>
+<h2>From the spare-board drawer</h2>
+<p>Some projects began with a board I already had.</p>
+<p>My home lab server lives under a desk, and I never wanted a monitor and keyboard sitting next to it. That's fine until it won't boot. When its system disk died, fixing it meant dragging both over and working on the floor. So an FPGA board with an HDMI input and a Pi Zero, both already in a drawer, became <a href="/blog/programming/pynq-kvm/">a KVM I open in a browser</a>: the server's screen in a tab, and a keyboard and mouse that work even in the BIOS. Its two small ARM cores encoded JPEG in software: 15 frames a second at 720p, about 5 at 1080p. So Claude wrote and tested <a href="/blog/programming/pynq-kvm-fpga/">a JPEG encoder for the FPGA</a>, and with two copies running side by side it now streams 1080p at the full 60.</p>
+<p>Nothing in that drawer stays retired for long. The Pi Zero 2 W that first did the KVM's typing was freed up when a Pi Zero W took over the job, so it moved next to our Bose speaker. The Bose only speaks Bluetooth and was always stuck to whoever had paired last; now it shows up in everyone's AirPlay list as <a href="/blog/programming/bose-airplay/">&quot;Bose Micro&quot;</a>. Then I tried its microphone for dictation, and it recorded nothing, even with the music paused. The fix wasn't in the microphone: the Pi had to let go of the music. The old Ender 3 got a second life too. It had become the slow second printer, taking almost three hours for a part the new one makes in eighty minutes, until one evening it <a href="/blog/programming/ender-klipper/">moved to Klipper</a> and could suddenly accelerate almost six times as hard.</p>
+<h2>Stories for a change</h2>
+<p>Two projects this year were experiments in making something to read rather than something to run.</p>
+<p><a href="/blog/ai/wukong-and-friends/">Wukong &amp; Friends</a> is a set of free read-aloud picture books, made to make bedtime calmer for one four-year-old. Three days after it launched, five books had become <a href="/blog/ai/wukong-and-friends-update/">nine, all bilingual</a>. Most of the work was the unglamorous part: keeping one character recognizable from book to book.</p>
+<p>The other is <a href="/blog/ai/the-agent-runtime/">The Agent Runtime</a>, the book that grew out of AOS. The Preface went up on December 24, and the chapters follow one by one as each is reviewed.</p>
+<p><a href="/images/blog/2026-in-review/reading.jpg"><img src="/images/blog/2026-in-review/reading-web.jpg" alt="Left: Wukong, Pigsy and the little rabbit walking home under a crayon night sky. Right: the cover of The Agent Runtime."></a></p>
+<h2>The keypad</h2>
+<p>By the autumn I usually had ten or so Claude Code sessions open. The first thing I built for them was small: <a href="/blog/ai/quota-float/">Quota Float</a>, a panel that keeps my Claude and Codex quota on screen so I stop checking it. It told me how much quota was left, but not which of those sessions was waiting for me. That one was always behind another window.</p>
+<p>The real fix was a keypad. <a href="/blog/ai/agent-keypad/">Abra</a> started on a breadboard on November 23, with a Pico, a screen, four keys and a knob. Two days later it <a href="/blog/ai/agent-keypad-case/">had a printed case</a>, and that weekend it <a href="/blog/ai/agent-keypad-plugged-in/">answered my real sessions</a>. Almost every problem on the way was a wire I had soldered by hand.</p>
+<p>So for the second version, <a href="/blog/ai/agent-keypad-v2-board/">Claude drew the whole circuit board</a>, other models checked it, and a factory made the board's connections. On its first day every test passed. By December 27, <a href="/blog/ai/agent-keypad-assembled/">Abra v2</a> was assembled in a case printed in one evening, keeping watch over both Claude Code and Codex.</p>
+<p><a href="/images/blog/2026-in-review/keypads.jpg"><img src="/images/blog/2026-in-review/keypads-web.jpg" alt="Left: the first keypad, plugged in and lit, asking whether to approve an edit. Right: Abra v2, with fifteen keys, a blue knob on a yellow ring, and its own microphone switch."></a></p>
+<h2>Where the year ends</h2>
+<p>As I write this, there is a keypad on my desk. An agent drew its circuit board, agents wrote its firmware and its Mac app, and its whole job is to keep an eye on other agents: when one of them needs me, its key turns gold.</p>
+<p>For me, this year fundamentally changed how I think about building things. Agents got good enough that ideas I had shelved for years, because they looked too hard or would take too long, are now within reach. Writing code has become cheap. What's expensive now is deciding what is worth building, checking that what comes back really works, and turning something that runs into something worth having. Claude drew the keypad's circuit board, but deciding whether to send it to the factory was still my call.</p>
+<p>There is one more cost, and it's what my book, The Agent Runtime, is about. Once agents do the work, someone has to decide where they run, what they're allowed to touch, and how they ask for help, which is what that gold key is for. I spent the year building things. More and more, I was building the things that build things.</p>
+
+      <footer class="post-meta">
+        <p class="post-box post-meta__tags">Filed under <a href="/tag/ai/">AI</a> · <a href="/tag/agents/">Agents</a></p>
+        <div class="post-box post-meta__related">
+          <p class="post-meta__label">Related</p>
+          <ul class="post-related">
+            <li><a href="/blog/ai/agent-keypad-v2-board/">No Wires This Time</a><span class="post-related__when">Dec 25, 2026</span></li>
+            <li><a href="/blog/ai/the-agent-runtime/">The Agent Runtime: owning your intelligence stack</a><span class="post-related__when">Dec 24, 2026</span></li>
+            <li><a href="/blog/ai/aos-metal-rasterizer/">AOS Update: Four Agents Take the Bunny to the GPU</a><span class="post-related__when">Dec 8, 2026</span></li>
+          </ul>
+        </div>
+        <nav class="post-box post-pager post-meta__chrono" aria-label="Older and newer posts"><a class="post-pager__prev" href="/blog/ai/agent-keypad-assembled/"><span class="post-pager__label">← Older</span>Meet Abra v2</a>
+        </nav>
+      </footer></div>
+</div>
+
+<div id="disqus_thread"></div>
+<script>
+     var disqus_config = function () {
+        this.page.identifier = "/blog/ai/2026-in-review/";
+      };
+
+      (function () {
+        var d = document, s = d.createElement('script');
+        s.src = 'https://pgh1024.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+         (d.head || d.body).appendChild(s);
+      })();
+</script>
+<noscript>
+    Please enable JavaScript to view the
+     <a href="https://disqus.com/?ref_noscript" rel="nofollow">
+        comments powered by Disqus.
+     </a>
+</noscript>
+
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+         },
+        svg: {
+            fontCache: 'global'
+         }
+     };
+</script>
+
+ </main>
+
+ <footer class="site-footer">
+  <div class="site-footer__inner">
+   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2026</span> Peihong Guo</p>
+   <nav class="site-footer__links" aria-label="Footer navigation">
+    <a class="site-footer__link" href="/privacy/">Privacy</a>
+   </nav>
+  </div>
+ </footer>
+</div>
+
+
+<script src="/js/main.js"></script>
+<span id="scripts-ready" hidden></span>
+
+</body>
+</html>

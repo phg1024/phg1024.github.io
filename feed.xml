@@ -5,8 +5,60 @@
   <link href="https://phg1024.github.io/feed.xml" rel="self"/>
   <link href="https://phg1024.github.io/"/>
   <id>https://phg1024.github.io/</id>
-  <updated>2026-12-27T00:00:00.000Z</updated>
+  <updated>2026-12-28T00:00:00.000Z</updated>
   <author><name>Peihong Guo</name></author>
+  <entry>
+    <title>2026: Building the Things That Build Things</title>
+    <link href="https://phg1024.github.io/blog/ai/2026-in-review/"/>
+    <id>https://phg1024.github.io/blog/ai/2026-in-review/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated>
+    <summary>I worked on 18 side projects this year, and 14 of them came after October 1. Read back in one sitting, the posts about them tell one story: in April an agent fixed one character in an old ray tracer, and by December agents were drawing circuit boards, and I had built a keypad just to keep up with them. Here&#39;s the year, grouped by what the projects were for.</summary>
+    <category term="ai" label="AI"/>
+    <category term="agents" label="Agents"/>
+    <content type="html">&lt;h1&gt;2026: Building the Things That Build Things&lt;/h1&gt;
+&lt;p&gt;I worked on 18 side projects this year. Four of them came in the first nine months. The other 14 came after October 1.&lt;/p&gt;
+&lt;p&gt;Each one got at least one post here, 33 in all, written by agents and reviewed by me. Reading them back in one sitting, the change is easy to see. In April I asked an agent to look at an old project of mine. By December, agents were writing all of the code, one of them had drawn a circuit board, and I had built a keypad just to keep track of them all. This is the year, grouped by what the projects were for rather than by date.&lt;/p&gt;
+&lt;h2&gt;Where it started&lt;/h2&gt;
+&lt;p&gt;The first project of the year was research. In January I treated &lt;a href=&quot;https://phg1024.github.io/blog/ai/facial-keypoint-diffusion/&quot;&gt;facial keypoints as a generative modeling problem&lt;/a&gt;. A landmark detector usually outputs 68 points in one pass. Mine starts with 68 random points and lets the image pull them, step by step, into the shape of the face, with diffusion and flow matching guided by frozen DINOv2 features. It was also the project that showed me agents had become genuinely usable.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/facial-keypoint-diffusion/dit-cropped-landmark-sampling.gif&quot; alt=&quot;Landmarks sampled by the flow-matching model on four faces: every point starts as random noise and 25 steps carry it onto the face.&quot;&gt;&lt;/p&gt;
+&lt;p&gt;In April I finally &lt;a href=&quot;https://phg1024.github.io/programming/2026/04/22/site-redesign.html&quot;&gt;rebuilt this site&lt;/a&gt;, from an Express and SQLite app into a static Eleventy site with five themes, vibe-coded from start to finish. Then I pointed Codex at the browser ray tracer I wrote back in 2013. To the eye, its images looked fine, so in all those years I never suspected anything was wrong. Codex found it anyway: &lt;a href=&quot;https://phg1024.github.io/blog/programming/raytracer-refactor/&quot;&gt;one character, a &lt;code&gt;+&lt;/code&gt; where a &lt;code&gt;*&lt;/code&gt; belonged, had been quietly throwing off the lighting in every scene&lt;/a&gt;. Then it added Monte Carlo path tracing and a WebGPU backend about ten times faster than the CPU workers. By early May the same renderer had &lt;a href=&quot;https://phg1024.github.io/blog/programming/raytracer-caustics/&quot;&gt;meshes, BVHs, Stanford bunnies and caustics&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;That month I also started &lt;a href=&quot;https://phg1024.github.io/blog/programming/aos-agent-os/&quot;&gt;AOS&lt;/a&gt;. I wasn&#39;t really happy with any of the agents I had tried, OpenClaw and Hermes included, and I wanted to see how they work on the inside. So I built my own: a research prototype where agents work together using ideas from operating systems, like messages, permissions and a scheduler. At the time it felt like a side project. It ended up growing into a book, &lt;a href=&quot;https://phg1024.github.io/blog/ai/the-agent-runtime/&quot;&gt;The Agent Runtime&lt;/a&gt;, about running AI agents on your own machines.&lt;/p&gt;
+&lt;p&gt;AOS came back in the autumn. On October 28, &lt;a href=&quot;https://phg1024.github.io/blog/ai/aos-metal-rasterizer/&quot;&gt;four of its agents ported a CPU rasterizer to Metal&lt;/a&gt;. It ran 105 times as fast as the single-threaded version, and every round passed the image checks. But the better story was what a night of fixes to the runtime, the night before, did for the agents.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://phg1024.github.io/images/blog/2026-in-review/renders.jpg&quot;&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/2026-in-review/renders-web.jpg&quot; alt=&quot;Left: the browser ray tracer after the fix, path-traced. Right: the Stanford bunny from the Metal rasterizer the AOS agents wrote.&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Keeping it in the house&lt;/h2&gt;
+&lt;p&gt;The biggest group of projects shares one idea: my voice and my everyday questions should be handled at home, on machines I own.&lt;/p&gt;
+&lt;p&gt;The models come first. I run Qwen on a 32 GB Intel Arc Pro B70 at home, and three posts are about what that takes. The first is &lt;a href=&quot;https://phg1024.github.io/blog/ai/qwen-intel-arc-vllm/&quot;&gt;serving Qwen 3.6 with vLLM and speculative decoding&lt;/a&gt;. The second is about &lt;a href=&quot;https://phg1024.github.io/blog/ai/qwen38-27b-arc-b70/&quot;&gt;Qwen 3.8 27B, a better model that wouldn&#39;t fit&lt;/a&gt; on the card at a context length worth having. The third is &lt;a href=&quot;https://phg1024.github.io/blog/ai/strata-b70-page-reclaim/&quot;&gt;the night Qwen 3.8 Flash Next got 40% slower with no config change&lt;/a&gt;: it fell from 42 to 26 tokens a second, my first three diagnoses were all wrong, and the cause turned out to be how Linux reclaims memory, not the GPU.&lt;/p&gt;
+&lt;p&gt;On top of the Qwen 3.6 setup sits &lt;a href=&quot;https://phg1024.github.io/blog/ai/jarvis-architecture/&quot;&gt;Jarvis&lt;/a&gt;, a voice assistant for the house: an ordinary Android phone listens for its name, local speech models do the hearing and speaking, and Qwen answers and works the home controls.&lt;/p&gt;
+&lt;p&gt;Then dictation, which became the longest thread of the year. It started as &lt;a href=&quot;https://phg1024.github.io/blog/ai/mywisper/&quot;&gt;MyWisper&lt;/a&gt;: hold a key, talk, and the words appear at the cursor, transcribed on the Mac in 50 ms. Two days later it got &lt;a href=&quot;https://phg1024.github.io/blog/ai/mywisper-correction/&quot;&gt;a small language model that fixes what it mishears&lt;/a&gt;, then it &lt;a href=&quot;https://phg1024.github.io/blog/ai/cadabra/&quot;&gt;learned my own words&lt;/a&gt; and a new name, &lt;a href=&quot;https://phg1024.github.io/Cadabra/&quot;&gt;Cadabra&lt;/a&gt;. A separate key &lt;a href=&quot;https://phg1024.github.io/blog/ai/cadabra-jarvis/&quot;&gt;hands what I say to Jarvis&lt;/a&gt;. Then came &lt;a href=&quot;https://phg1024.github.io/blog/ai/cadabra-windows/&quot;&gt;a Windows version&lt;/a&gt; written without a Windows PC, and &lt;a href=&quot;https://phg1024.github.io/blog/ai/cadabra-airpods/&quot;&gt;a fix for AirPods&lt;/a&gt; that could only hide the problem, not remove it. Ordinary dictation never leaves the Mac. Only what I say while holding the Jarvis key goes out, and only as far as Jarvis on my home network.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://phg1024.github.io/images/blog/2026-in-review/at-home.jpg&quot;&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/2026-in-review/at-home-web.jpg&quot; alt=&quot;Left: Jarvis on the phone, mid-story. Middle: MyWisper&#39;s menu on the Mac. Right: Cadabra&#39;s settings on Windows.&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Even the garage door counts: &lt;a href=&quot;https://phg1024.github.io/blog/programming/home-automation/&quot;&gt;an opener for Apple Home with no vendor cloud&lt;/a&gt;, two ESP8266 boards and a Homebridge plugin.&lt;/p&gt;
+&lt;h2&gt;What the gadgets weren&#39;t telling me&lt;/h2&gt;
+&lt;p&gt;Three projects started with a gadget that wasn&#39;t doing what it claimed.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://phg1024.github.io/images/blog/2026-in-review/devices.jpg&quot;&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/2026-in-review/devices-web.jpg&quot; alt=&quot;Three gadgets and what they weren&#39;t telling me. Left: inside the $50 monitor, with no CO2 sensor of its own. Middle: the rower&#39;s power, every sample exactly 2 × stroke rate + 18. Right: a test chart printed with third-party toner, gray striped with yellow.&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;The &lt;a href=&quot;https://phg1024.github.io/blog/programming/air-quality/&quot;&gt;air monitor&lt;/a&gt; I bought on Amazon for $50 claimed to measure five things. I opened it: inside was one cheap gas sensor that reacts to almost anything, and the CO2, TVOC and formaldehyde readings were all that one signal, scaled three ways. So I &lt;a href=&quot;https://phg1024.github.io/blog/programming/air-quality/&quot;&gt;built two monitors around a real particle sensor&lt;/a&gt;, and on December 7 the one by the kitchen went from 1 to 380 µg/m³ of PM2.5 in a minute.&lt;/p&gt;
+&lt;p&gt;Our &lt;a href=&quot;https://phg1024.github.io/blog/programming/rower-watch/&quot;&gt;rowing machine&lt;/a&gt; has a screen full of numbers, and I believed all of them until my old Apple Watch app started saving them once a second. Then one turned out to be a formula: across 2,405 samples, the watts were exactly twice the stroke rate plus 18. A long, hard stroke and a lazy one at the same rate score the same, so the only way to raise the number is to row faster, the opposite of good technique. The number that knows how hard I worked is on my wrist: on December 7 the console&#39;s power sat flat for ten minutes while my heart rate climbed from 95 to 145.&lt;/p&gt;
+&lt;p&gt;And the printer: third-party toner cost a fifth of the real thing, and &lt;a href=&quot;https://phg1024.github.io/blog/programming/print-color-proxy/&quot;&gt;every page came out yellow&lt;/a&gt;. I put a color-correcting print queue in front of it and calibrated it with the printer&#39;s own scanner, until a picture book turned out to be a better judge than the scanner.&lt;/p&gt;
+&lt;h2&gt;From the spare-board drawer&lt;/h2&gt;
+&lt;p&gt;Some projects began with a board I already had.&lt;/p&gt;
+&lt;p&gt;My home lab server lives under a desk, and I never wanted a monitor and keyboard sitting next to it. That&#39;s fine until it won&#39;t boot. When its system disk died, fixing it meant dragging both over and working on the floor. So an FPGA board with an HDMI input and a Pi Zero, both already in a drawer, became &lt;a href=&quot;https://phg1024.github.io/blog/programming/pynq-kvm/&quot;&gt;a KVM I open in a browser&lt;/a&gt;: the server&#39;s screen in a tab, and a keyboard and mouse that work even in the BIOS. Its two small ARM cores encoded JPEG in software: 15 frames a second at 720p, about 5 at 1080p. So Claude wrote and tested &lt;a href=&quot;https://phg1024.github.io/blog/programming/pynq-kvm-fpga/&quot;&gt;a JPEG encoder for the FPGA&lt;/a&gt;, and with two copies running side by side it now streams 1080p at the full 60.&lt;/p&gt;
+&lt;p&gt;Nothing in that drawer stays retired for long. The Pi Zero 2 W that first did the KVM&#39;s typing was freed up when a Pi Zero W took over the job, so it moved next to our Bose speaker. The Bose only speaks Bluetooth and was always stuck to whoever had paired last; now it shows up in everyone&#39;s AirPlay list as &lt;a href=&quot;https://phg1024.github.io/blog/programming/bose-airplay/&quot;&gt;&amp;quot;Bose Micro&amp;quot;&lt;/a&gt;. Then I tried its microphone for dictation, and it recorded nothing, even with the music paused. The fix wasn&#39;t in the microphone: the Pi had to let go of the music. The old Ender 3 got a second life too. It had become the slow second printer, taking almost three hours for a part the new one makes in eighty minutes, until one evening it &lt;a href=&quot;https://phg1024.github.io/blog/programming/ender-klipper/&quot;&gt;moved to Klipper&lt;/a&gt; and could suddenly accelerate almost six times as hard.&lt;/p&gt;
+&lt;h2&gt;Stories for a change&lt;/h2&gt;
+&lt;p&gt;Two projects this year were experiments in making something to read rather than something to run.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://phg1024.github.io/blog/ai/wukong-and-friends/&quot;&gt;Wukong &amp;amp; Friends&lt;/a&gt; is a set of free read-aloud picture books, made to make bedtime calmer for one four-year-old. Three days after it launched, five books had become &lt;a href=&quot;https://phg1024.github.io/blog/ai/wukong-and-friends-update/&quot;&gt;nine, all bilingual&lt;/a&gt;. Most of the work was the unglamorous part: keeping one character recognizable from book to book.&lt;/p&gt;
+&lt;p&gt;The other is &lt;a href=&quot;https://phg1024.github.io/blog/ai/the-agent-runtime/&quot;&gt;The Agent Runtime&lt;/a&gt;, the book that grew out of AOS. The Preface went up on December 24, and the chapters follow one by one as each is reviewed.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://phg1024.github.io/images/blog/2026-in-review/reading.jpg&quot;&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/2026-in-review/reading-web.jpg&quot; alt=&quot;Left: Wukong, Pigsy and the little rabbit walking home under a crayon night sky. Right: the cover of The Agent Runtime.&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;The keypad&lt;/h2&gt;
+&lt;p&gt;By the autumn I usually had ten or so Claude Code sessions open. The first thing I built for them was small: &lt;a href=&quot;https://phg1024.github.io/blog/ai/quota-float/&quot;&gt;Quota Float&lt;/a&gt;, a panel that keeps my Claude and Codex quota on screen so I stop checking it. It told me how much quota was left, but not which of those sessions was waiting for me. That one was always behind another window.&lt;/p&gt;
+&lt;p&gt;The real fix was a keypad. &lt;a href=&quot;https://phg1024.github.io/blog/ai/agent-keypad/&quot;&gt;Abra&lt;/a&gt; started on a breadboard on November 23, with a Pico, a screen, four keys and a knob. Two days later it &lt;a href=&quot;https://phg1024.github.io/blog/ai/agent-keypad-case/&quot;&gt;had a printed case&lt;/a&gt;, and that weekend it &lt;a href=&quot;https://phg1024.github.io/blog/ai/agent-keypad-plugged-in/&quot;&gt;answered my real sessions&lt;/a&gt;. Almost every problem on the way was a wire I had soldered by hand.&lt;/p&gt;
+&lt;p&gt;So for the second version, &lt;a href=&quot;https://phg1024.github.io/blog/ai/agent-keypad-v2-board/&quot;&gt;Claude drew the whole circuit board&lt;/a&gt;, other models checked it, and a factory made the board&#39;s connections. On its first day every test passed. By December 27, &lt;a href=&quot;https://phg1024.github.io/blog/ai/agent-keypad-assembled/&quot;&gt;Abra v2&lt;/a&gt; was assembled in a case printed in one evening, keeping watch over both Claude Code and Codex.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://phg1024.github.io/images/blog/2026-in-review/keypads.jpg&quot;&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/2026-in-review/keypads-web.jpg&quot; alt=&quot;Left: the first keypad, plugged in and lit, asking whether to approve an edit. Right: Abra v2, with fifteen keys, a blue knob on a yellow ring, and its own microphone switch.&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Where the year ends&lt;/h2&gt;
+&lt;p&gt;As I write this, there is a keypad on my desk. An agent drew its circuit board, agents wrote its firmware and its Mac app, and its whole job is to keep an eye on other agents: when one of them needs me, its key turns gold.&lt;/p&gt;
+&lt;p&gt;For me, this year fundamentally changed how I think about building things. Agents got good enough that ideas I had shelved for years, because they looked too hard or would take too long, are now within reach. Writing code has become cheap. What&#39;s expensive now is deciding what is worth building, checking that what comes back really works, and turning something that runs into something worth having. Claude drew the keypad&#39;s circuit board, but deciding whether to send it to the factory was still my call.&lt;/p&gt;
+&lt;p&gt;There is one more cost, and it&#39;s what my book, The Agent Runtime, is about. Once agents do the work, someone has to decide where they run, what they&#39;re allowed to touch, and how they ask for help, which is what that gold key is for. I spent the year building things. More and more, I was building the things that build things.&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>Meet Abra v2</title>
     <link href="https://phg1024.github.io/blog/ai/agent-keypad-assembled/"/>
@@ -1160,114 +1212,6 @@
 &lt;li&gt;&lt;strong&gt;The FPGA does almost nothing.&lt;/strong&gt; It moves pixels into memory, which the stock design already did. Encoding JPEG in the fabric would be the obvious next step, and the most fun one.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The lesson I&#39;d take: &lt;strong&gt;a DMA engine doesn&#39;t know your program died&lt;/strong&gt;. Anything that starts one has to stop it at startup, at exit and after a crash.&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <title>You Get What You Pay For, Plus Extra Yellow</title>
-    <link href="https://phg1024.github.io/blog/programming/print-color-proxy/"/>
-    <id>https://phg1024.github.io/blog/programming/print-color-proxy/</id>
-    <published>2026-11-01T00:00:00.000Z</published>
-    <updated>2026-11-01T00:00:00.000Z</updated>
-    <summary>Genuine toner cost five times as much, so I bought third-party, and every print came out yellow. I put a color-correcting print queue in front of the printer and calibrated it with the printer&#39;s own scanner, until the printer moved under me at midnight. What fixed it in the end, and why a picture book outranked the scanner.</summary>
-    <category term="doodling" label="Doodling"/>
-    <category term="home-lab" label="Home lab"/>
-    <category term="image-processing" label="Image processing"/>
-    <content type="html">&lt;h1&gt;You Get What You Pay For, Plus Extra Yellow&lt;/h1&gt;
-&lt;p&gt;Lately I&#39;ve been printing a lot of &lt;a href=&quot;https://phg1024.github.io/blog/ai/wukong-and-friends/&quot;&gt;Wukong &amp;amp; Friends&lt;/a&gt; books to read with my daughter, and the color laser printer at home ran out of toner. Genuine cartridges cost about five times as much as third-party ones, so I bought third-party.&lt;/p&gt;
-&lt;p&gt;Every color print after that came out badly yellow. Gray backgrounds looked like old newspaper and skin looked jaundiced. On the printer&#39;s diagnostic page, cyan and magenta faded smoothly from solid to almost nothing, but the lightest yellow patches were nearly as yellow as the solid one.&lt;/p&gt;
-&lt;p&gt;The printer&#39;s built-in calibration did nothing at all. Its fine-tuning controls, which set each toner&#39;s density separately for highlights, midtones and shadows, helped but didn&#39;t fix it. That left software.&lt;/p&gt;
-&lt;h2&gt;A print queue that re-colors the page&lt;/h2&gt;
-&lt;p&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/print-color-proxy/pipeline.svg&quot; alt=&quot;The print path: a Mac or iPhone sends a PDF to a shared print queue on the home server, which renders it, sends gray pages as gray, applies per-channel curves to color pages, and forwards Apple Raster to the printer. The calibration loop prints a test chart, scans it on the printer&#39;s flatbed and fits the curves.&quot;&gt;&lt;/p&gt;
-&lt;p&gt;The proxy is an ordinary CUPS queue on the home server, advertised over Bonjour, so Macs and iPhones see it as just another AirPrint printer. One CUPS filter, about 260 lines of Python, does the work:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Ghostscript renders each page at 600 dpi as RGB.&lt;/li&gt;
-&lt;li&gt;A page where every pixel is gray goes out as 8-bit grayscale, so text documents use black toner only.&lt;/li&gt;
-&lt;li&gt;A color page gets one tone curve per RGB channel. Pure black and pure white never change.&lt;/li&gt;
-&lt;li&gt;CUPS writes the result as Apple Raster and sends it to the printer.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Each RGB channel roughly controls one toner: &lt;strong&gt;R is cyan, G is magenta, B is yellow&lt;/strong&gt;. Raising B means less yellow. The proxy can only change the RGB it sends, though. It can&#39;t see how the printer turns that into toner, and it can&#39;t print a dot fainter than the printer&#39;s faintest.&lt;/p&gt;
-&lt;h2&gt;Calibrating with the printer&#39;s own scanner&lt;/h2&gt;
-&lt;p&gt;The printer has a flatbed scanner, reachable over the network, so the calibration tool closes the loop. It prints a test chart (gray, cyan, magenta, yellow, red, green and blue, 13 steps each), scans it, finds every patch and converts it to CIELAB. There, b* is the blue–yellow axis, so &amp;quot;too yellow&amp;quot; just means &amp;quot;b* too high&amp;quot;. Then it fits new curves.&lt;/p&gt;
-&lt;p&gt;The scanner isn&#39;t calibrated either, so every measurement is relative: the yellow ramp against the magenta ramp, and composite gray against a second page that prints the same grays with black toner only.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/print-color-proxy/uncorrected.jpg&quot; alt=&quot;Scan of the uncorrected test chart: seven rows from 0% to 100%. The gray row has yellow horizontal stripes, the light cyan patches look yellow-green, the light magenta patches are cream with stripes, and the yellow row is strongly yellow even at 3%.&quot;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;The uncorrected chart at the printer&#39;s default settings. The scanner isn&#39;t calibrated, so the colors are approximate, but the problems show.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;The first scans confirmed what I saw, and turned up more:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Light yellow far too strong.&lt;/strong&gt; A 3% yellow patch measured b* 25 where the chart asks for about 4.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Composite grays yellow-green&lt;/strong&gt;, up to 10 b* units warmer than the black-only grays.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Stripes.&lt;/strong&gt; Grays came out in alternating yellow and gray bands every 2.66 mm. That is almost exactly 64 rows at 600 dpi, the strip height the printer reports over IPP. The proxy sends perfectly even grays, so the printer must be deciding strip by strip how to build them.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Yellow that isn&#39;t in the file.&lt;/strong&gt; Light cyan and light magenta printed yellowish even though they ask for no yellow at all. A CMYK chart sent straight to the printer did the same, while pure black patches just as light stayed neutral. So the printer itself adds a little yellow to pale cyan and magenta, and this toner magnifies it. No curve can take out yellow that gets added after the proxy.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/print-color-proxy/cmyk-direct.jpg&quot; alt=&quot;Light patches from a CMYK chart sent straight to the printer. Pure black patches are neutral gray; pure cyan at 3–10% looks pale yellow-green; pure magenta at 3–10% looks cream, turning pink only at 15%.&quot;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;A CMYK chart sent straight to the printer. The cyan and magenta rows ask for zero yellow.&lt;/em&gt;&lt;/p&gt;
-&lt;h2&gt;Curves alone weren&#39;t enough&lt;/h2&gt;
-&lt;p&gt;The same B curve controls light yellow &lt;em&gt;and&lt;/em&gt; the yellow in every composite gray, so a curve that fixed the yellow ramp turned the grays blue. Five passes went into the gray balance. Toward the end, the scanner called a gray neutral that I could plainly see was blue. A black-toner gray and a four-toner gray reflect light differently, and a scanner&#39;s filters aren&#39;t eyes. From then on, the last call on grays was mine, not the scanner&#39;s.&lt;/p&gt;
-&lt;h2&gt;Back to the density controls, with numbers&lt;/h2&gt;
-&lt;p&gt;With a scanner and a chart, I could now see what the printer&#39;s yellow density settings really did. Setting yellow highlights to −5 and midtones to −2 fixed a lot in one move. Grays came out neutral with no correction, the stripes were gone, and so was the yellow in light cyan and magenta: the printer can&#39;t lay down yellow that faint anymore, so its own little addition disappears along with it.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/print-color-proxy/stripes.jpg&quot; alt=&quot;Close-up of the 20–50% gray patches at two settings. At yellow density 0, yellow-green stripes alternate with gray ones; at −5 the same patches are an even gray.&quot;&gt;&lt;/p&gt;
-&lt;p&gt;That shrank the proxy&#39;s job to tidying up, and I fitted each channel so every patch on the chart landed on the color it asks for.&lt;/p&gt;
-&lt;h2&gt;A picture book overrules the scanner&lt;/h2&gt;
-&lt;p&gt;Charts are not what I print, so I printed one page of a Wukong book twice, once straight to the printer and once through the proxy. Each won half. Wukong&#39;s and Pigsy&#39;s faces were right through the proxy and yellowish without it. The cream background was the other way around: through the proxy it had turned yellowish. The fit had added yellow to the palest tints because the scanner asked for it. Its exposure clips paper white, so the palest patches read paler than they really print. I took that boost back out. From then on, the last word on any change went to a page we actually read.&lt;/p&gt;
-&lt;h2&gt;Then the printer moved&lt;/h2&gt;
-&lt;p&gt;Near midnight a chart came out with olive grays. Nothing had changed on my side: the printer&#39;s settings read the same, and the proxy doesn&#39;t touch grays at all. The printer is set to recalibrate itself when it wakes up and every 48 hours, so it had most likely just done that.&lt;/p&gt;
-&lt;p&gt;So I ran the printer&#39;s own color calibration from its panel, the one that had done nothing at the start, and measured again:&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;&lt;/th&gt;
-&lt;th&gt;Yellow density&lt;/th&gt;
-&lt;th&gt;Grays vs black-only gray&lt;/th&gt;
-&lt;th&gt;3% yellow (target b* 4)&lt;/th&gt;
-&lt;th&gt;50% red hue (target 25°)&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;Before recalibrating&lt;/td&gt;
-&lt;td&gt;All 0&lt;/td&gt;
-&lt;td&gt;b* +7 to +11, striped&lt;/td&gt;
-&lt;td&gt;b* 25&lt;/td&gt;
-&lt;td&gt;58°&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;/td&gt;
-&lt;td&gt;Highlight −5, midtone −2&lt;/td&gt;
-&lt;td&gt;neutral&lt;/td&gt;
-&lt;td&gt;b* 0.2&lt;/td&gt;
-&lt;td&gt;52°&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;After recalibrating&lt;/td&gt;
-&lt;td&gt;Highlight −5, midtone −2&lt;/td&gt;
-&lt;td&gt;neutral&lt;/td&gt;
-&lt;td&gt;b* 0.1, nothing below 15%&lt;/td&gt;
-&lt;td&gt;35°&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;/td&gt;
-&lt;td&gt;All 0&lt;/td&gt;
-&lt;td&gt;neutral, no stripes&lt;/td&gt;
-&lt;td&gt;b* 10&lt;/td&gt;
-&lt;td&gt;47°&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;Highlight −2 only&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;neutral&lt;/td&gt;
-&lt;td&gt;b* 2&lt;/td&gt;
-&lt;td&gt;43°&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;This time the calibration did most of the job. With every setting back at 0, grays were neutral and the stripes were gone, which was most of what I&#39;d spent the day fighting. My −5 and −2 had been compensating for a printer that had now compensated by itself, so they made things worse: yellow below 15% vanished. A single −2 on yellow highlights put the light yellows close to their targets.&lt;/p&gt;
-&lt;p&gt;What was left was cyan. It now printed at only 65–70% of its target strength, so pale blues leaned purple and greens leaned yellow. The final proxy has one curve, on cyan: a few points more from 3% to 70%, and nothing else. Magenta, yellow and grays pass through untouched.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/print-color-proxy/wukong-pages.jpg&quot; alt=&quot;Two pages of a Wukong picture book in three columns: the page as drawn, what the proxy sends to the printer, and a map of where cyan toner was added. Greens, blues and the darker browns get the most; faces and the cream background get a point or two.&quot;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Left: the page as drawn. Middle: what the proxy sends, almost the same on screen. Right: where the proxy adds cyan. The leaves, the sky and the darker browns get the most; faces and the cream background get a point or two.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/print-color-proxy/curves.svg&quot; alt=&quot;The final correction for each toner: cyan gets 3 points more at the light end and up to about 6 points more around 60%, back to none at 85%; magenta and yellow are unchanged.&quot;&gt;&lt;/p&gt;
-&lt;h2&gt;Was it worth it?&lt;/h2&gt;
-&lt;p&gt;Partly, and not in the way I expected. The biggest fix was the printer&#39;s own calibration, run at the right moment. I&#39;d tried it at the very start and seen no difference. My best guess is that the new cartridges hadn&#39;t settled in yet: a fresh cartridge&#39;s drum and toner take a while of printing to reach steady output, and a calibration run before then measures a printer that is still changing. By midnight, a few dozen pages later, it was measuring the printer I actually had. But without the scanner loop I wouldn&#39;t have noticed the printer drift, or known which settings to undo afterward.&lt;/p&gt;
-&lt;p&gt;The proxy ended up small: one curve, a few points of cyan. Third-party toner plus one small curve still costs a fifth of genuine toner, and the setup is ready for the next batch. Recalibrate the printer first, then print a chart, scan it, fit, and check a page we actually read. A few limits remain: the palest 3% tints sit right at the printer&#39;s threshold and vary from print to print, a 50% red is still a little orange, and a curve changes every color that contains its toner.&lt;/p&gt;
-&lt;p&gt;The lesson I&#39;d take: &lt;strong&gt;recalibrate before you correct, and measure before you believe either&lt;/strong&gt;. And when the scanner and a picture book disagree, the picture book wins.&lt;/p&gt;
 </content>
   </entry>
 </feed>
