@@ -11,11 +11,11 @@
     "sheets": 5,
     "blank_pages": 0,
     "author": "Peihong Guo",
-    "version": "v1",
-    "revision": "math-cp5-approved",
+    "version": "v2",
+    "revision": "strings-and-counts",
     "publication_status": "published",
     "published": "2026-12-12",
-    "updated": "2026-12-12",
+    "updated": "2026-12-29",
     "level": "L4",
     "target_age_months": 66,
     "focus_vocabulary": [
@@ -32,12 +32,12 @@
     ],
     "math_plan_id": "M31",
     "language_reading_versions": {
-      "en": "lanterns-for-the-little-bridge/v1/en",
-      "zh-Hans": "lanterns-for-the-little-bridge/v1/zh-Hans"
+      "en": "lanterns-for-the-little-bridge/v2/en",
+      "zh-Hans": "lanterns-for-the-little-bridge/v2/zh-Hans"
     },
-    "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v1/lanterns-for-the-little-bridge-v1.pdf",
-    "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v1/lanterns-for-the-little-bridge-v1-booklet.pdf",
-    "cover": "covers/lanterns-for-the-little-bridge-v1.jpg",
+    "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v2/lanterns-for-the-little-bridge-v2.pdf",
+    "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v2/lanterns-for-the-little-bridge-v2-booklet.pdf",
+    "cover": "covers/lanterns-for-the-little-bridge-v2.jpg",
     "translations": {
       "en": {
         "title": "Lanterns for the Little Bridge",
@@ -53,14 +53,14 @@
     "keywords": "悟空 玉兔 敖丙 元宵节 灯笼 小桥 木柱 减法 减号 拿走 还剩几个 往回数 还要几个 一一对应 小黑板 算式 月亮 数学启蒙 Wukong Jade Rabbit Ao Bing Lantern Festival lanterns little bridge posts subtraction minus take away how many left count back how many more one to one chalkboard number sentence moon early math",
     "languages": {
       "en": {
-        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v1/lanterns-for-the-little-bridge-v1.pdf",
-        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v1/lanterns-for-the-little-bridge-v1-booklet.pdf",
-        "cover": "covers/lanterns-for-the-little-bridge-v1.jpg"
+        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v2/lanterns-for-the-little-bridge-v2.pdf",
+        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v2/lanterns-for-the-little-bridge-v2-booklet.pdf",
+        "cover": "covers/lanterns-for-the-little-bridge-v2.jpg"
       },
       "zh-Hans": {
-        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v1/lanterns-for-the-little-bridge-v1-zh-Hans.pdf",
-        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v1/lanterns-for-the-little-bridge-v1-zh-Hans-booklet.pdf",
-        "cover": "covers/lanterns-for-the-little-bridge-v1-zh-Hans.jpg"
+        "reading": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v2/lanterns-for-the-little-bridge-v2-zh-Hans.pdf",
+        "booklet": "https://github.com/phg1024/wukong-and-friends-releases/releases/download/lanterns-for-the-little-bridge-v2/lanterns-for-the-little-bridge-v2-zh-Hans-booklet.pdf",
+        "cover": "covers/lanterns-for-the-little-bridge-v2-zh-Hans.jpg"
       }
     }
   },

@@ -3,15 +3,15 @@
   "derivative_version": "rights-v1",
   "copyright_notice": "© 2026 Peihong Guo · CC BY-NC-ND 4.0",
   "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-  "source_pdf": "downloads/lanterns-for-the-little-bridge-v1.pdf",
-  "source_sha256": "6d54d382016a1346bf731627496bb35154178a1c431e86b26f65100d30b24072",
+  "source_pdf": "downloads/lanterns-for-the-little-bridge-v2.pdf",
+  "source_sha256": "36833644e9b64da1fc4367d86049855de2f425eb066e75d82a3e627efcda6432",
   "pixel_width": 1224,
   "pages": [
     {
       "image": "page-01.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "36e7babc5b3c4bfc2c397e79599c622416b15d482f40c5d2710b480c42f1fd58",
+      "sha256": "c47a435cba46d56453c6a26b347d679143f59914ca6f66a2c7e02faf996bd75e",
       "text": "Lanterns for the\nLittle Bridge",
       "links": []
     },
@@ -19,7 +19,7 @@
       "image": "page-02.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "a0d8db869a47276aa4b512c3b317717bc1f8e02e82a1557c6553bd45887c5dc9",
+      "sha256": "c42a17433cfaa0f7e437fc381ba5b7469ba8a2e036902eec93277ae54f8e7f13",
       "text": "It is the evening of the Lantern Festival.\nWukong and Jade Rabbit hang little red\nlanterns in the front yard.\nThe long string has ten lanterns, and the\nshort string has eight.\nThe lanterns glow softly in the\nevening light.\n2",
       "links": []
     },
@@ -27,7 +27,7 @@
       "image": "page-03.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "05ae370a180e8475b49a703fa3b849d8393fa37ab9096fbc95e8751af209e454",
+      "sha256": "3ab788d15cd2742a4a7e458e9a704b9ce81f8d63e943b60922e03a898929e7a0",
       "text": "Wukong counts all the lanterns, one\nby one.\n“Ten and eight make eighteen!” he\nsays proudly.\nJust then, Ao Bing runs into the yard.\nHe is out of breath because he ran all the\nway from the park.\n3",
       "links": []
     },
@@ -35,7 +35,7 @@
       "image": "page-04.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "3d8cbcaede6ede451f10e1a423309bb985cb5422d21d774491cb0b580499d493",
+      "sha256": "1afa95f7b3a511161c43a73468084b11359ef9caee8a2149702c1274234e698c",
       "text": "“The little bridge over the creek is so\ndark,” says Ao Bing.\n“When friends walk home at night, they\ncannot see the path.\nMay I borrow some lanterns?”\n“Take five!” says Wukong.\nSo Ao Bing takes five lanterns off the\nshort string.\n4",
       "links": []
     },
@@ -43,7 +43,7 @@
       "image": "page-05.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "71d2c5d7bc67d162db23d21262b0e892cf96a30f212794610938f3f9e23a7c00",
+      "sha256": "db78cb52c44166275c0f6831761c3fd1394133b5921240be991164b54f51d1f2",
       "text": "Jade Rabbit asks, “How many lanterns are\nleft in the yard?”\nWukong starts at the very\nbeginning again.\n“One, two, three, four, five,” he counts.\nBut the lanterns sway in the wind, and he\nforgets where he stopped.\n5",
       "links": []
     },
@@ -51,7 +51,7 @@
       "image": "page-06.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "8fc43d723d4be980260ae122d5d3d52c09b789a0f2c75b1cf007ca79d24326ee",
+      "sha256": "82d9d0cb1368bf82d8aad61863a8c798ab9a29e9dc05d826fe7601bae8f6a6a8",
       "text": "“You do not have to start at one,” says\nJade Rabbit. “Five went away, so we can\ncount back from eighteen.”\nWukong folds down a finger for each\nlantern Ao Bing took.\n“Seventeen, sixteen, fifteen, fourteen,\nthirteen!” Thirteen lanterns are left.\n6",
       "links": []
     },
@@ -59,7 +59,7 @@
       "image": "page-07.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "752b03363ce0f01f52af0df9c7111ae6f5a1a7b978235215dcb6830d28a23e65",
+      "sha256": "d6aba0ac697698c15826b5fca2217d0553580babfe3af0648efde6ceebe73459",
       "text": "18 – 5 = 13\nJade Rabbit writes it on her\nlittle chalkboard:\n18 – 5 = 13\nWukong and Ao Bing lean in close to look.\n“This little line is called minus,” she says.\n“Minus means take away.”\nEighteen take away five equals thirteen.\n7",
       "links": []
     },
@@ -67,7 +67,7 @@
       "image": "page-08.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "2880c6baa7d75a2f9dba3c4f5bab50da724b64ab11115b3c3ef45ee68e9e6ad4",
+      "sha256": "7d28e8185e836396743a6560eed2acb0582d195352c34c1455d041f6abf1929c",
       "text": "18 – 5 = 13\nWukong tilts his head at the minus sign.\n“It looks like my red staff lying down for\na nap!” he says.\nEveryone laughs, and Ao Bing laughs\nthe loudest.\nThen Wukong reads it by himself:\n“Eighteen take away five\nequals thirteen.”\n8",
       "links": []
     },
@@ -75,7 +75,7 @@
       "image": "page-09.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "2639a34f084876eb0cac5c92399e7711f0950f08662d4743ee4c9a2f51c5b5b2",
+      "sha256": "34f665e9ab4cf011e022205b7eda64fe187dc0f698c1576166d11eab8d7bc903",
       "text": "18 – 5 = 13\nWhen the sky gets dark, the three\nfriends carry the five lanterns to\nthe park.\nThe little wooden bridge has twelve short\nposts, six on each side.\nJade Rabbit brings her chalkboard, too.\n“Let’s hang one lantern on each post,”\nsays Ao Bing.\n9",
       "links": []
     },
@@ -83,7 +83,7 @@
       "image": "page-10.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "97352a07a53b2b87677afc9addda1d0ec3470057ef5a0599a1d277685323146c",
+      "sha256": "95b81839648fc59bf2e7bae61dcaeea79c77c8c5f501fdd6be7c7671093ac799",
       "text": "18 – 5 = 13\nAo Bing hangs the five lanterns, one on\neach post.\nThe bridge looks a little brighter now.\nBut the posts at the far end are\nstill dark.\n“How many more lanterns do we need?”\nasks Ao Bing.\n10",
       "links": []
     },
@@ -91,7 +91,7 @@
       "image": "page-11.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "b3d32ccec8459b2e92cbf43ac97878b85e0705a85fc515a154fc032ae0836997",
+      "sha256": "0cf86cb5d20ebc8ab4b8e7457183850a526bc5df711dafad59790dc47ce54e0f",
       "text": "Wukong looks at the lanterns and\nthe posts.\nOne lantern goes with one post, so he\nonly has to count the dark posts.\nHe hops along the bridge and taps each\ndark post. “One, two, three, four, five,\nsix, seven. We need seven more lanterns!”\n11",
       "links": []
     },
@@ -99,7 +99,7 @@
       "image": "page-12.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "f011c8429047165fc2141c1349aa78f02f5f10f106cd95b835707faacef153d0",
+      "sha256": "c401bc791e0ece29d7f8afe93f39407db55180f8b7eb2dc8231e441f02ab0afb",
       "text": "18 – 5 = 13\n12 – 5 = 7\nThis time Wukong writes on the\nchalkboard by himself:\n12 – 5 = 7\n“Twelve posts and five lanterns,” says\nJade Rabbit.\n“Twelve minus five is seven, so seven posts\nare still waiting.”\nAo Bing jumps for joy.\n12",
       "links": []
     },
@@ -107,7 +107,7 @@
       "image": "page-13.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "7e0589c71f27ca4254f29327551ace8ac8de144c31bd5fb7d624fab93ee4d9cc",
+      "sha256": "3b1601b07430b670c78cb1e7f51d641330315ecee32dd32ba20e21ba85be53d9",
       "text": "Wukong runs home to get seven\nmore lanterns.\nThe yard has thirteen, so he takes the\nthree from the short string first.\nNow one long string of ten is left.\nThen he takes four from it, and six stay\nin the yard.\n13",
       "links": []
     },
@@ -115,7 +115,7 @@
       "image": "page-14.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "5f94e77154304c4baddef80013b296e74726c402f52abda56e773f908c6787d8",
+      "sha256": "c10644c6661b8bc93df2a61ea28dc525e4db2f7d10acb30e9e04443b899f9762",
       "text": "18 – 5 = 13\n12 – 5 = 7\n13 – 7 = 6\nWukong runs back to the bridge with\nseven lanterns.\nHe writes on the chalkboard:\n13 – 7 = 6\nThen they hang a lantern on every\ndark post.\nNow all twelve posts glow, so friends can\nsee the path home.\n14",
       "links": []
     },
@@ -123,7 +123,7 @@
       "image": "page-15.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "bff192b4239f526a0335766ceb5d922dc301906b5203b887c2d30b5201490ca7",
+      "sha256": "495400655aa15507c318586dada5ef3cbc8ef572ccc531f5f45d6f6b7d4a9e25",
       "text": "Wukong looks back toward home and\nfrowns. “With only six lanterns left, will\nmy yard be too dark?”\nJade Rabbit smiles and points at the\ntreetops. “On Lantern Festival night,\nthere is one more lantern. It is the\nbiggest of all.”\n15",
       "links": []
     },
@@ -131,7 +131,7 @@
       "image": "page-16.webp",
       "width": 1224,
       "height": 1584,
-      "sha256": "caf23ae334b424afb5b231fd0ce6400fab7a65722830dfaa0010bb8110d579c9",
+      "sha256": "deee651ea72fae8b339534f1109a2bf86aaf1bed9a3a15851047093a3cda600f",
       "text": "A big round moon rises over the trees.\nIt shines on the little bridge and on\nWukong’s yard, too.\nThe three friends sit by the bridge and\nwatch the lights in the water.\nTwelve lanterns glow beside them, and\none big moon glows above.\n16",
       "links": []
     },

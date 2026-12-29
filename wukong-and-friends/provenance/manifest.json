@@ -332,6 +332,36 @@
       "bytes": 8920473
     },
     {
+      "path": "docs/downloads/lanterns-for-the-little-bridge-v2-booklet.pdf",
+      "sha256": "0245b8e791b51bc49f96452aef34ced9435f254c014e8285e2695a11bd5a50a0",
+      "bytes": 8879121
+    },
+    {
+      "path": "docs/downloads/lanterns-for-the-little-bridge-v2-core-en.pdf",
+      "sha256": "0b438a985dc1c807bd12fe0c571fcc3532e701922fdada9aba95425317bf6680",
+      "bytes": 8221009
+    },
+    {
+      "path": "docs/downloads/lanterns-for-the-little-bridge-v2-core-zh-Hans.pdf",
+      "sha256": "009c30d6101c15dd1827c553764d4d324bcdd11b2bd596193fe9209170f3f60b",
+      "bytes": 8279322
+    },
+    {
+      "path": "docs/downloads/lanterns-for-the-little-bridge-v2-zh-Hans-booklet.pdf",
+      "sha256": "843390f349df64463f7951938c29906af9919f3e95833ec330a86eb63659bf94",
+      "bytes": 8951448
+    },
+    {
+      "path": "docs/downloads/lanterns-for-the-little-bridge-v2-zh-Hans.pdf",
+      "sha256": "04763bea3b8426840fa9eabd31666b86625dd6642dbe180114d6f33235947f92",
+      "bytes": 8941256
+    },
+    {
+      "path": "docs/downloads/lanterns-for-the-little-bridge-v2.pdf",
+      "sha256": "36833644e9b64da1fc4367d86049855de2f425eb066e75d82a3e627efcda6432",
+      "bytes": 8859819
+    },
+    {
       "path": "docs/downloads/nezhas-shape-town-v1-booklet.pdf",
       "sha256": "e3104a93508b1bb482b02b65d78747ecde6df20c7e93530d54326b8553cca815",
       "bytes": 8833289
@@ -3185,6 +3215,11 @@
       "path": "stories/lanterns-for-the-little-bridge/editions/v1/prompts.txt",
       "sha256": "4a1670f0a0d29c27d4e787d9cc474cf17a0fa9bb07f67b7a3d7f1af00b9d278b",
       "bytes": 3351028
+    },
+    {
+      "path": "stories/lanterns-for-the-little-bridge/editions/v2/prompts.txt",
+      "sha256": "42e519dca67b33b6fff4020c80049c43be09b823c6910832c7f5454164d8f564",
+      "bytes": 3675517
     },
     {
       "path": "stories/nezhas-shape-town/editions/v1/prompts.txt",
