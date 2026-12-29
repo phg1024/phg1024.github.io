@@ -1049,6 +1049,9 @@ async function createDevice() {
     return adapter.requestDevice();
 }
 
+// The compute shader, for raytracer/neural/pt.js, which builds its own passes on it.
+export { computeShaderCode };
+
 export async function renderWebGPU(options) {
     var device = await createDevice();
     var width = options.width;

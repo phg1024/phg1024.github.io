@@ -7,12 +7,31 @@
     max-width: 52rem;
 }
 
-/* ── Three-column app layout ── */
+/* ── App layout ──
+   The page is a wide one (bodyClass: proto--wide), so on a large window the three columns sit
+   side by side: controls, image, tone curve. On a smaller one the tone curve goes underneath. */
 .project-app-layout {
     display: grid;
-    grid-template-columns: 300px minmax(0, 1.5fr) 280px;
-    gap: 1.25rem;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 1rem;
     align-items: start;
+}
+
+.project-app-layout .project-curve-column {
+    grid-column: 1 / -1;
+    position: static;
+    align-items: start;
+}
+
+@media (min-width: 1400px) {
+    .project-app-layout {
+        grid-template-columns: 300px minmax(0, 1.5fr) 280px;
+        gap: 1.25rem;
+    }
+
+    .project-app-layout .project-curve-column {
+        grid-column: auto;
+    }
 }
 
 .imageprocjs-panel {

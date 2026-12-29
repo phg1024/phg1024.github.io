@@ -218,3 +218,137 @@
     background: rgba(27, 33, 40, 0.8);
     border-color: rgba(166, 184, 199, 0.24);
 }
+
+/* "Fewer rays, more matrix math": the denoiser and relighting section */
+.neural {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 2.2rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--border);
+}
+
+.neural__title {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.neural__part {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.neural__part h3 {
+    margin: 0;
+    font-size: 1.08rem;
+}
+
+.neural h4 {
+    margin: 0.6rem 0 0.2rem;
+    font-size: 0.92rem;
+}
+
+.neural__lede,
+.neural__note,
+.neural__status {
+    margin: 0;
+    max-width: 46rem;
+}
+
+.neural__note,
+.neural__status {
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.55;
+}
+
+.neural__status {
+    min-height: 1.4em;
+    font-variant-numeric: tabular-nums;
+}
+
+.neural__note b {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.neural__warn {
+    color: var(--text);
+}
+
+.neural .project-controls-secondary {
+    padding-bottom: 0;
+}
+
+.neural .project-field .project-field__inline--select {
+    width: 9.5rem;
+}
+
+.neural .project-field input[type="range"] {
+    width: 8.5rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    accent-color: var(--accent-secondary);
+}
+
+.neural__views {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.neural__views--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.neural__views--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.neural__views figure {
+    margin: 0;
+}
+
+.neural__views canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    background: #050608;
+}
+
+.neural__views figcaption {
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+
+.neural table {
+    margin: 0.4rem 0 0.8rem;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.neural th,
+.neural td {
+    padding: 0.3rem 1.1rem 0.3rem 0;
+}
+
+.neural th:not(:first-child),
+.neural td:not(:first-child) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.neural td.neural__win {
+    font-weight: 700;
+}
+
+@media (max-width: 720px) {
+    .neural__views--three,
+    .neural__views--two {
+        grid-template-columns: 1fr;
+    }
+}

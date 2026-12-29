@@ -447,6 +447,17 @@
   }
 }
 
+/* ── Wide pages: a tool with several columns side by side (ImageProcJS) ───────────
+   Like the gallery, the page takes the shell's 66rem cap off, so its panel gets the room
+   the tool needs; unlike the gallery it keeps the page card, and it stops growing at 96rem.
+   Front matter: bodyClass: proto--wide. */
+@media (min-width: 960px) {
+  .proto--wide .site-shell {
+    width: min(calc(100% - 2.5rem), 96rem);
+    column-gap: 2.25rem;
+  }
+}
+
 /* Neither the page card nor the panel frame around it, at any width. Both were
    inside the >=960px block before, which left a 1px cyan hairline plus 32.8px of card
    padding reappear on the same page below that width. The panel's own hairline was the

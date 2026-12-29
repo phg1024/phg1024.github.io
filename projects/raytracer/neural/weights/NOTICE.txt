@@ -1,0 +1,12 @@
+rt_hdr_alb_nrm.tza
+
+Trained weights of the ray tracing denoising filter (HDR colour with albedo
+and normal) from Intel Open Image Denoise, unmodified.
+
+Source:    https://github.com/RenderKit/oidn-weights
+Project:   https://www.openimagedenoise.org/
+Copyright: Intel Corporation
+Licence:   Apache License, Version 2.0 (see LICENSE.txt in this folder)
+
+The ray tracer page on this site loads the file in the browser and runs the
+network through WebNN (see ../oidn.js).

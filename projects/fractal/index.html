@@ -1,369 +1,486 @@
-<!doctype html>
-<html lang="en">
-     <head>
-         <meta charset="utf-8">
-         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-         <script>
-             (function () {
-                var savedTheme = localStorage.getItem('site-theme') || 'minimalist';
-                document.documentElement.setAttribute('data-theme', savedTheme);
-             })();
-         </script>
-         <link rel="preconnect" href="https://fonts.googleapis.com">
-         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-         <title>Fractal | Peihong Guo</title>
-         <link rel="stylesheet" href="/styles/styles.css">
-         <link rel="stylesheet" href="./style.css">
-     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-     <script async src="/js/ga.js"></script>
-     </head>
-     <body>
-         <canvas class="theme-backdrop" aria-hidden="true"></canvas>
-         <canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
-         <div class="site-shell">
-             <header class="site-header">
-                 <div class="site-header__inner">
-                     <a class="site-brand" href="/">
-                         <span class="site-brand__name">Peihong Guo</span>
-                     </a>
-                     <nav class="site-nav" aria-label="Primary navigation">
-                         <a class="site-nav__link" href="/">Home</a>
-                         <a class="site-nav__link is-active" href="/project/personal_projects/">Projects</a>
-                         <a class="site-nav__link" href="/blog/">Blog</a>
-                         <a class="site-nav__link" href="/gallery">Gallery</a>
-                         <a class="site-nav__link" href="/about">About</a>
-                     </nav>
-                 </div>
-             </header>
+<!doctype html><html lang="en" data-site-layout="base">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link rel="expect" href="#scripts-ready" blocking="render">
+ <style>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+ </style>
+ <script>
+  // The transition is for the hop into or out of the gallery, where the panel changes size
+  // (792px to 1148px wide); between two ordinary pages it is skipped, here on the way out.
+  // Only start a transition towards a page that will accept it. The standalone demos under
+  // /projects/<demo>/ and the redirect shims have no opt-in, and Chrome then rejects the
+  // transition inside the destination page, where nothing can catch it. Skip it here, on the
+  // way out, unless the destination is one of the pages built from this layout (the list is
+  // generated at build time). Any other cancellation (a navigation interrupting a running
+  // transition) rejects promises nobody awaits; mark those handled on both sides.
+  (function () {
+    var animated = ["/test/2013/12/04/Migrating.html","/image/processing/2014/01/04/ImageProcJS1.html","/image/processing/2014/01/05/ImageProcJS2.html","/image/processing/2014/02/24/ImageProcJS3.html","/image/processing/2014/02/26/ImageProcJS4.html","/boost/2015/11/05/BoostGraph.html","/bread/basic-bread/","/blog/ai/dreamfusion/","/bread/potato-bread/","/bread/banana-bread/","/bread/toast-bread/","/bread/rye-bread/","/bread/banana-bun/","/blog/programming/async/","/blog/ai/3d_gaussian_splitting/","/blog/ai/facial-keypoint-diffusion/","/programming/2026/04/22/site-redesign.html","/blog/programming/aos-agent-os/","/blog/programming/raytracer-refactor/","/blog/programming/raytracer-caustics/","/blog/ai/jarvis-architecture/","/blog/ai/qwen-intel-arc-vllm/","/blog/programming/home-automation/","/blog/ai/wukong-and-friends/","/blog/ai/qwen38-27b-arc-b70/","/blog/ai/strata-b70-page-reclaim/","/blog/ai/wukong-and-friends-update/","/blog/ai/quota-float/","/blog/programming/print-color-proxy/","/blog/programming/pynq-kvm/","/blog/programming/pynq-kvm-fpga/","/blog/ai/mywisper/","/blog/ai/mywisper-correction/","/blog/programming/ender-klipper/","/blog/ai/cadabra/","/blog/ai/cadabra-jarvis/","/blog/ai/agent-keypad/","/blog/ai/agent-keypad-case/","/blog/ai/agent-keypad-plugged-in/","/blog/ai/cadabra-windows/","/blog/ai/cadabra-airpods/","/blog/programming/bose-airplay/","/blog/programming/rower-watch/","/blog/ai/aos-metal-rasterizer/","/blog/programming/air-quality/","/blog/ai/the-agent-runtime/","/blog/ai/agent-keypad-v2-board/","/blog/ai/agent-keypad-assembled/","/blog/ai/2026-in-review/","/about/","/bread/","/gallery/","/gallery/alaska/","/gallery/california/","/gallery/texas/","/gallery/uk/","/","/privacy/","/projects/fractal/","/projects/imageprocjs/","/projects/","/projects/minesweeper/","/projects/raytracer/","/tag/ai/","/tag/graphics/","/tag/doodling/","/tag/home-lab/","/tag/agents/","/tag/hardware/","/tag/local-inference/","/tag/web/","/tag/image-processing/","/tag/rendering/","/tag/ml-research/","/tag/wukong-and-friends/","/writing/","/"];
+    function handled(event) {
+      var vt = event.viewTransition;
+      if (!vt) return;
+      [vt.ready, vt.updateCallbackDone, vt.finished].forEach(function (p) {
+        if (p && p.catch) p.catch(function () {});
+      });
+    }
+    window.addEventListener('pageswap', function (event) {
+      handled(event);
+      if (!event.viewTransition) return;
+      var entry = event.activation && event.activation.entry;
+      var to = entry && entry.url ? new URL(entry.url) : null;
+      var path = to && to.origin === location.origin ? to.pathname.replace(/index\.html$/, '') : null;
+      var gallery = function (p) { return p.indexOf('/gallery/') === 0; };
+      if (!path || animated.indexOf(path) < 0 || gallery(path) === gallery(location.pathname)) {
+        event.viewTransition.skipTransition();
+      }
+    });
+    window.addEventListener('pagereveal', handled);
 
-             <main class="site-main" role="main">
-                 <section class="content-page project-page">
-                     <div class="section-heading">
-                         <p class="section-heading__eyebrow">Interactive Project</p>
-                         <h1 class="section-heading__title">Fractal</h1>
-                     </div>
+    // One container that resizes (proto-extra.css). On both sides of the hop, give the panel's
+    // on-screen children their own nested groups; on the new page, hand the panel's look to
+    // the transition group, which draws the container while it changes size.
+    var nested = window.CSS && CSS.supports && CSS.supports('view-transition-group: nearest');
+    function panel() {
+      return document.querySelector('.site-main > .content-page, .site-main > .blog-content');
+    }
+    function markVisibleChildren(card) {
+      var marked = [];
+      var h = window.innerHeight;
+      Array.prototype.forEach.call(card.children, function (child) {
+        var r = child.getBoundingClientRect();
+        if (r.height > 0 && r.bottom > 0 && r.top < h) {
+          child.classList.add('vt-card-item');
+          marked.push(child);
+        }
+      });
+      return marked;
+    }
+    function lendPanelLook(card) {
+      var s = getComputedStyle(card);
+      var rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--vt-card-bg-color', s.backgroundColor);
+      rootStyle.setProperty('--vt-card-bg-image', s.backgroundImage);
+      rootStyle.setProperty('--vt-card-border', s.borderTopWidth + ' ' + s.borderTopStyle + ' ' + s.borderTopColor);
+      rootStyle.setProperty('--vt-card-radius', s.borderTopLeftRadius);
+      rootStyle.setProperty('--vt-card-shadow', s.boxShadow);
+      rootStyle.setProperty('--vt-card-backdrop', s.backdropFilter || 'none');
+    }
+    window.addEventListener('pageswap', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (card) markVisibleChildren(card);
+    });
+    window.addEventListener('pagereveal', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (!card) return;
+      var marked = markVisibleChildren(card);
+      lendPanelLook(card);
+      event.viewTransition.finished.finally(function () {
+        marked.forEach(function (el) { el.classList.remove('vt-card-item'); });
+      });
+    });
+  })();
+ </script>
+ <script>
+  (function () {
+     var savedTheme = localStorage.getItem('site-theme') || 'minimalist';
+     document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+ </script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Klee+One:wght@400;600&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+ <title>Fractal | Peihong Guo</title>
+ <meta name="description" content="Mandelbrot and Julia sets drawn in a WebGL fragment shader, with live parameters.">
+ <meta name="google-site-verification" content="3k8_xv-LO6SEP4WByxUQi_u4AAJXbmzHqbrOnKQ-xg4">
+ <link rel="canonical" href="https://phg1024.github.io/projects/fractal/">
+ <link rel="alternate" type="application/atom+xml" title="Peihong Guo: writing" href="https://phg1024.github.io/feed.xml">
+ <meta property="og:site_name" content="Peihong Guo">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Fractal | Peihong Guo">
+ <meta property="og:description" content="Mandelbrot and Julia sets drawn in a WebGL fragment shader, with live parameters.">
+ <meta property="og:url" content="https://phg1024.github.io/projects/fractal/">
+ <meta property="og:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="Fractal | Peihong Guo">
+ <meta name="twitter:description" content="Mandelbrot and Julia sets drawn in a WebGL fragment shader, with live parameters.">
+ <meta name="twitter:image" content="https://phg1024.github.io/images/profile.jpg">
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+ <link rel="stylesheet" href="/styles/proto.css">
+ 
+<script async src="/js/ga.js" data-ga-id="G-D20F5RT2LN"></script>
 
-                     <div class="project-app-shell">
-                         <p class="project-app-intro">
-                            Explore Julia and Mandelbrot sets directly in the browser with adjustable parameters.
-                         </p>
+</head><body class="proto">
+<canvas class="theme-backdrop" aria-hidden="true"></canvas>
+<canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
+<a class="skip-to-content" href="#main-content">Skip to content</a>
+<div class="site-shell">
+ <header class="site-header">
+  <div class="site-header__inner">
+   <a class="site-brand" href="/">
+    <span class="site-brand__name">Peihong Guo</span>
+    <span class="site-brand__tag">AI · Graphics · Doodling</span>
+   </a>
+   <nav class="site-nav" aria-label="Primary navigation">
+    <a class="site-nav__link" href="/writing/">Writing</a>
+    <a class="site-nav__link is-active" href="/projects/">Projects</a>
+    <a class="site-nav__link" href="/gallery/">Photos</a>
+    <a class="site-nav__link" href="/about/">About</a>
+   </nav><ul class="proto-rail__tags" aria-label="Browse by area">
+    <li><a class="proto-rail__tag" href="/tag/ai/">AI <span class="proto-rail__count">25</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/graphics/">Graphics <span class="proto-rail__count">6</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/doodling/">Doodling <span class="proto-rail__count">12</span></a></li>
+   </ul>
+   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic">
+    <li><a class="proto-rail__tag" href="/tag/home-lab/">Home lab <span class="proto-rail__count">14</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/agents/">Agents <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/hardware/">Hardware <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/local-inference/">Local inference <span class="proto-rail__count">11</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/web/">Web <span class="proto-rail__count">9</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/image-processing/">Image processing <span class="proto-rail__count">5</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/rendering/">Rendering <span class="proto-rail__count">4</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/ml-research/">ML research <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/">Wukong &amp; Friends <span class="proto-rail__count">2</span></a></li>
+   </ul><div class="proto-rail__theme">
+     <label class="theme-toggle" for="theme-toggle">
+       <span class="theme-toggle__label">Theme</span>
+       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
+     <option value="minimalist">Ink</option>
+     <option value="cyberpunk">Cyberpunk</option>
+     <option value="matrix">Matrix</option>
+     <option value="industrial">Industrial</option>
+     <option value="win31">Windows 3.1</option>
+     </select>
+     </label>
+   </div>
+  </div>
+ </header>
 
-                         <div class="project-canvas-frame">
-                             <canvas id="lesson01-canvas" width="640" height="480"></canvas>
-                         </div>
+ <main class="site-main" id="main-content" role="main">
+  <link rel="stylesheet" href="/projects/fractal/style.css">
 
-                         <div class="project-controls-grid">
-                             <label class="project-field">
-                                 <span>Fractal Shape</span>
-                                 <select id="fractalSelect">
-                                     <option value="0">Julia</option>
-                                     <option value="1">Mandelbrot</option>
-                                 </select>
-                             </label>
-                             <label class="project-field project-field--compact">
-                                 <span>c Real <output id="cvalr-val" class="project-field__val">-0.800</output></span>
-                                 <input id="cvalr" type="range" min="-2" max="2" step="0.001" value="-0.8">
-                             </label>
-                             <label class="project-field project-field--compact">
-                                 <span>c Imaginary <output id="cvali-val" class="project-field__val">0.160</output></span>
-                                 <input id="cvali" type="range" min="-2" max="2" step="0.001" value="0.16">
-                             </label>
-                             <label class="project-field project-field--compact">
-                                 <span>Iterations <output id="maxiters-val" class="project-field__val">8192</output></span>
-                                 <input id="maxiters" type="range" min="256" max="32768" step="256" value="8192">
-                             </label>
-                             <label class="project-field project-field--compact">
-                                 <span>Blackout <output id="blackout-val" class="project-field__val">65536</output></span>
-                                 <input id="blackout" type="range" min="0" max="131072" step="256" value="65536">
-                             </label>
-                         </div>
+<section class="content-page project-page">
+        <div class="section-heading">
+            <p class="section-heading__eyebrow">Interactive Project</p>
+            <h1 class="section-heading__title">Fractal</h1>
+        </div>
 
-                         <div class="project-actions">
-                             <button id="saveButton" class="project-button" type="button" onclick="saveImage()">Save</button>
-                         </div>
-                     </div>
-                 </section>
-             </main>
+        <div class="project-app-shell">
+            <p class="project-app-intro">
+               Explore Julia and Mandelbrot sets directly in the browser with adjustable parameters.
+            </p>
 
-             <footer class="site-footer">
-                 <div class="site-footer__inner">
-                     <p class="site-footer__copy">&copy; 2009-<span id="footer-year"></span> Peihong Guo</p>
-                     <label class="theme-toggle" for="theme-toggle">
-                         <span class="theme-toggle__label">Theme</span>
-                         <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
-                             <option value="minimalist">Minimalist</option>
-                             <option value="cyberpunk">Cyberpunk</option>
-                             <option value="matrix">Matrix</option>
-                             <option value="industrial">Industrial</option>
-                             <option value="win31">Windows 3.1</option>
-                         </select>
-                     </label>
-                     <a class="site-footer__link" href="mailto:admin@phg1024.net">admin@phg1024.net</a>
-                 </div>
-             </footer>
-         </div>
+            <div class="project-canvas-frame">
+                <canvas id="lesson01-canvas" width="640" height="480"></canvas>
+            </div>
 
-         <script type="text/javascript" src="glmatrix.js"></script>
-         <!-- Legacy libs removed: jquery, FileSaver, canvas-toBlob -->
+            <div class="project-controls-grid">
+                <label class="project-field">
+                    <span>Fractal Shape</span>
+                    <select id="fractalSelect">
+                        <option value="0">Julia</option>
+                        <option value="1">Mandelbrot</option>
+                    </select>
+                </label>
+                <label class="project-field project-field--compact">
+                    <span>c Real <output id="cvalr-val" class="project-field__val">-0.800</output></span>
+                    <input id="cvalr" type="range" min="-2" max="2" step="0.001" value="-0.8">
+                </label>
+                <label class="project-field project-field--compact">
+                    <span>c Imaginary <output id="cvali-val" class="project-field__val">0.160</output></span>
+                    <input id="cvali" type="range" min="-2" max="2" step="0.001" value="0.16">
+                </label>
+                <label class="project-field project-field--compact">
+                    <span>Iterations <output id="maxiters-val" class="project-field__val">8192</output></span>
+                    <input id="maxiters" type="range" min="256" max="32768" step="256" value="8192">
+                </label>
+                <label class="project-field project-field--compact">
+                    <span>Blackout <output id="blackout-val" class="project-field__val">65536</output></span>
+                    <input id="blackout" type="range" min="0" max="131072" step="256" value="65536">
+                </label>
+            </div>
 
-         <script id="shader-fs" type="x-shader/x-fragment">
-    precision mediump float;
-    uniform vec2 viewport;
-    uniform vec2 c;
-    uniform vec3 c1, c2, c3, c4;
-    uniform int iters;
-    uniform int setIdx;
-    uniform float THRES;
+            <div class="project-actions">
+                <button id="saveButton" class="project-button" type="button" onclick="saveImage()">Save</button>
+            </div>
+        </div>
+    </section>
 
-    vec2 mul(vec2 z1, vec2 z2) {
-        return vec2(z1.x*z2.x-z1.y*z2.y,z1.x*z2.y+z1.y*z2.x);
+     <script type="text/javascript" src="glmatrix.js"></script>
+     <!-- Legacy libs removed: jquery, FileSaver, canvas-toBlob -->
+
+     <script id="shader-fs" type="x-shader/x-fragment">
+precision mediump float;
+uniform vec2 viewport;
+uniform vec2 c;
+uniform vec3 c1, c2, c3, c4;
+uniform int iters;
+uniform int setIdx;
+uniform float THRES;
+
+vec2 mul(vec2 z1, vec2 z2) {
+    return vec2(z1.x*z2.x-z1.y*z2.y,z1.x*z2.y+z1.y*z2.x);
+ }
+
+float mag(vec2 z) {
+    return z.x*z.x+z.y*z.y;
+ }
+
+int julia_iteration(vec2 inz) {
+    vec2 z = inz;
+    vec2 cval;
+    if( setIdx == 0 ) cval = c;
+    else cval = inz;
+
+    float val = mag(z);
+    int counter = 0;
+    const int maxiters = 32767;
+    for(int i=0; i<maxiters; i++) {
+        z = mul(z, z) + cval;
+        val = mag(z);
+        if( val >= THRES || i > iters ) break;
+        counter++;
      }
 
-    float mag(vec2 z) {
-        return z.x*z.x+z.y*z.y;
-     }
+    return counter;
+ }
 
-    int julia_iteration(vec2 inz) {
-        vec2 z = inz;
-        vec2 cval;
-        if( setIdx == 0 ) cval = c;
-        else cval = inz;
+vec4 iterpolate(int i) {
+    float t = float(i) / float(iters);
+    t = pow(t, 0.25);
+    vec3 color;
+    if( t >= 0.75 )
+        color = mix(c1, c2, pow((t - 0.75) / 0.25, 1.0));
+    else if( t >= 0.5 )
+        color = mix(c2, c3, pow((t - 0.5) / 0.25, 0.25));
+    else
+        color = mix(c3, c4, pow(t / 0.5, 2.0));
 
-        float val = mag(z);
-        int counter = 0;
-        const int maxiters = 32767;
-        for(int i=0; i<maxiters; i++) {
-            z = mul(z, z) + cval;
-            val = mag(z);
-            if( val >= THRES || i > iters ) break;
-            counter++;
-         }
+    return vec4(color, 1.0);
+ }
 
-        return counter;
-     }
+void main(void) {
+    vec2 coord = gl_FragCoord.xy;
+    float x = (coord.x - viewport.x*0.5) * 3.5 / viewport.x;
+    float y = (coord.y - viewport.y*0.5) * 3.5 / viewport.y;
+    int its = julia_iteration(vec2(x, y));
+    gl_FragColor = iterpolate(its);
+ }
+     </script>
 
-    vec4 iterpolate(int i) {
-        float t = float(i) / float(iters);
-        t = pow(t, 0.25);
-        vec3 color;
-        if( t >= 0.75 )
-            color = mix(c1, c2, pow((t - 0.75) / 0.25, 1.0));
-        else if( t >= 0.5 )
-            color = mix(c2, c3, pow((t - 0.5) / 0.25, 0.25));
-        else
-            color = mix(c3, c4, pow(t / 0.5, 2.0));
+     <script id="shader-vs" type="x-shader/x-vertex">
+attribute vec2 aVertex;
 
-        return vec4(color, 1.0);
-     }
+uniform mat4 uMVMatrix;
+uniform mat4 uPMatrix;
+void main(void) {
+    gl_Position = uPMatrix * uMVMatrix * vec4(aVertex, 0.0, 1.0);
+ }
+     </script>
 
-    void main(void) {
-        vec2 coord = gl_FragCoord.xy;
-        float x = (coord.x - viewport.x*0.5) * 3.5 / viewport.x;
-        float y = (coord.y - viewport.y*0.5) * 3.5 / viewport.y;
-        int its = julia_iteration(vec2(x, y));
-        gl_FragColor = iterpolate(its);
-     }
-         </script>
+     <script type="text/javascript">
+        var gl;
+        function initGL(canvas) {
+            try {
+                // Fixed legacy API usage
+                gl = canvas.getContext("webgl");
+                gl.viewportWidth = canvas.width;
+                gl.viewportHeight = canvas.height;
+              } catch (e) {
+              }
+            if (!gl) {
+                alert("Could not initialise WebGL, sorry :-(");
+            }
+        }
 
-         <script id="shader-vs" type="x-shader/x-vertex">
-    attribute vec2 aVertex;
+        function getShader(gl, id) {
+            var shaderScript = document.getElementById(id);
+            if (!shaderScript) {
+                return null;
+            }
 
-    uniform mat4 uMVMatrix;
-    uniform mat4 uPMatrix;
-    void main(void) {
-        gl_Position = uPMatrix * uMVMatrix * vec4(aVertex, 0.0, 1.0);
-     }
-         </script>
-
-         <script type="text/javascript">
-            document.getElementById('footer-year').textContent = new Date().getFullYear();
-            var gl;
-            function initGL(canvas) {
-                try {
-                    // Fixed legacy API usage
-                    gl = canvas.getContext("webgl");
-                    gl.viewportWidth = canvas.width;
-                    gl.viewportHeight = canvas.height;
-                  } catch (e) {
-                  }
-                if (!gl) {
-                    alert("Could not initialise WebGL, sorry :-(");
+            var str = "";
+            var k = shaderScript.firstChild;
+            while (k) {
+                if (k.nodeType == 3) {
+                    str += k.textContent;
                 }
+                k = k.nextSibling;
             }
 
-            function getShader(gl, id) {
-                var shaderScript = document.getElementById(id);
-                if (!shaderScript) {
-                    return null;
+            var shader;
+            if (shaderScript.type == "x-shader/x-fragment") {
+                shader = gl.createShader(gl.FRAGMENT_SHADER);
+            } else if (shaderScript.type == "x-shader/x-vertex") {
+                shader = gl.createShader(gl.VERTEX_SHADER);
+            } else {
+                return null;
+            }
+
+            gl.shaderSource(shader, str);
+            gl.compileShader(shader);
+
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                alert(gl.getShaderInfoLog(shader));
+                return null;
+            }
+
+            return shader;
+        }
+
+        var shaderProgram;
+
+        function initShaders() {
+            var vertexShader = getShader(gl, "shader-vs");
+            var fragmentShader = getShader(gl, "shader-fs");
+
+            shaderProgram = gl.createProgram();
+            gl.attachShader(shaderProgram, vertexShader);
+            gl.attachShader(shaderProgram, fragmentShader);
+            gl.linkProgram(shaderProgram);
+
+            if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
+                alert("Could not initialise shaders");
+            }
+
+            gl.useProgram(shaderProgram);
+
+            shaderProgram.pMatrixUniform = gl.getUniformLocation(shaderProgram, "uPMatrix");
+            shaderProgram.mvMatrixUniform = gl.getUniformLocation(shaderProgram, "uMVMatrix");
+
+            shaderProgram.viewport = gl.getUniformLocation(shaderProgram, 'viewport');
+            shaderProgram.c = gl.getUniformLocation(shaderProgram, 'c');
+
+            shaderProgram.iters = gl.getUniformLocation(shaderProgram, 'iters');
+            shaderProgram.setIdx = gl.getUniformLocation(shaderProgram, 'setIdx');
+            shaderProgram.thres = gl.getUniformLocation(shaderProgram, 'THRES');
+
+            shaderProgram.c1 = gl.getUniformLocation(shaderProgram, 'c1');
+            shaderProgram.c2 = gl.getUniformLocation(shaderProgram, 'c2');
+            shaderProgram.c3 = gl.getUniformLocation(shaderProgram, 'c3');
+            shaderProgram.c4 = gl.getUniformLocation(shaderProgram, 'c4');
+
+            vloc = gl.getAttribLocation(shaderProgram, 'aVertex');
+        }
+
+        var mvMatrix = mat4.create();
+        var pMatrix = mat4.create();
+
+        function setMatrixUniforms() {
+            gl.uniformMatrix4fv(shaderProgram.pMatrixUniform, false, pMatrix);
+            gl.uniformMatrix4fv(shaderProgram.mvMatrixUniform, false, mvMatrix);
+        }
+
+        var vertexBuffer;
+        var vloc;
+
+        function initBuffers() {
+            vertexBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+            var vertices = [
+                -1.0,   1.0,   -2.0,
+                -1.0,   -1.0,   -2.0,
+                 1.0, -1.0,   -2.0,
+                 1.0,  1.0,   -2.0
+            ];
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+        }
+
+        function drawScene() {
+            gl.viewport(0, 0, gl.viewportWidth, gl.viewportHeight);
+            gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+            mat4.ortho(pMatrix, -1.0, 1.0, -1.0, 1.0, 0.1, 100.0);
+            mat4.identity(mvMatrix);
+            mat4.translate(mvMatrix, mvMatrix, [0.0, 0.0, -7.0]);
+
+            setMatrixUniforms();
+
+            gl.uniform2f(shaderProgram.viewport, gl.viewportWidth, gl.viewportHeight);
+
+            // Replaced jQuery selectors with vanilla JS
+            gl.uniform2f(shaderProgram.c, parseFloat(document.getElementById('cvalr').value), parseFloat(document.getElementById('cvali').value));
+            gl.uniform1i(shaderProgram.iters, parseInt(document.getElementById('maxiters').value, 10));
+            gl.uniform1i(shaderProgram.setIdx, parseInt(document.getElementById('fractalSelect').value, 10));
+            gl.uniform1f(shaderProgram.thres, parseFloat(document.getElementById('blackout').value));
+
+            gl.uniform3f(shaderProgram.c1, 0, 0.0, 0);
+            gl.uniform3f(shaderProgram.c2, 0.05, 0.10, 0.05);
+            gl.uniform3f(shaderProgram.c3, 0.075, 0.15, 0.175);
+            gl.uniform3f(shaderProgram.c4, 0.65, 0.75, 1.0);
+
+            gl.enableVertexAttribArray(vloc);
+            gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+            gl.vertexAttribPointer(vloc, 3, gl.FLOAT, false, 0, 0);
+
+            gl.drawArrays(gl.TRIANGLE_FAN, 0, 4);
+        }
+
+        function webGLStart() {
+            var canvas = document.getElementById("lesson01-canvas");
+            initGL(canvas);
+            initShaders();
+            initBuffers();
+
+            gl.clearColor(0.0, 0.0, 0.0, 1.0);
+            gl.enable(gl.DEPTH_TEST);
+
+            drawScene();
+        }
+
+        function saveImage() {
+            var canvas = document.getElementById("lesson01-canvas");
+            // Replaced FileSaver.js with native canvas.toBlob
+            canvas.toBlob(function(blob) {
+                if (!blob) {
+                    alert("Canvas is empty or failed to export.");
+                    return;
                 }
+                var url = URL.createObjectURL(blob);
+                var link = document.createElement("a");
+                link.href = url;
+                link.download = "fractal.png";
+                link.click();
+                URL.revokeObjectURL(url);
+            }, "image/png");
+        }
 
-                var str = "";
-                var k = shaderScript.firstChild;
-                while (k) {
-                    if (k.nodeType == 3) {
-                        str += k.textContent;
-                    }
-                    k = k.nextSibling;
-                }
+        window.onload = function () {
+            webGLStart();
 
-                var shader;
-                if (shaderScript.type == "x-shader/x-fragment") {
-                    shader = gl.createShader(gl.FRAGMENT_SHADER);
-                } else if (shaderScript.type == "x-shader/x-vertex") {
-                    shader = gl.createShader(gl.VERTEX_SHADER);
-                } else {
-                    return null;
-                }
-
-                gl.shaderSource(shader, str);
-                gl.compileShader(shader);
-
-                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-                    alert(gl.getShaderInfoLog(shader));
-                    return null;
-                }
-
-                return shader;
+            // Update output displays and redraw on slider change
+            function updateSlider(id, valId, fmt) {
+                var slider = document.getElementById(id);
+                var output = document.getElementById(valId);
+                slider.addEventListener('input', function() {
+                    output.textContent = fmt(parseFloat(slider.value));
+                    drawScene();
+                });
             }
+            updateSlider('cvalr', 'cvalr-val', function(v) { return v.toFixed(3); });
+            updateSlider('cvali', 'cvali-val', function(v) { return v.toFixed(3); });
+            updateSlider('maxiters', 'maxiters-val', function(v) { return Math.round(v).toString(); });
+            updateSlider('blackout', 'blackout-val', function(v) { return Math.round(v).toString(); });
 
-            var shaderProgram;
+            document.getElementById('fractalSelect').addEventListener('change', drawScene);
+        };
+     </script>
 
-            function initShaders() {
-                var vertexShader = getShader(gl, "shader-vs");
-                var fragmentShader = getShader(gl, "shader-fs");
+ </main>
 
-                shaderProgram = gl.createProgram();
-                gl.attachShader(shaderProgram, vertexShader);
-                gl.attachShader(shaderProgram, fragmentShader);
-                gl.linkProgram(shaderProgram);
+ <footer class="site-footer">
+  <div class="site-footer__inner">
+   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2026</span> Peihong Guo</p>
+   <nav class="site-footer__links" aria-label="Footer navigation">
+    <a class="site-footer__link" href="/privacy/">Privacy</a>
+   </nav>
+  </div>
+ </footer>
+</div>
 
-                if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
-                    alert("Could not initialise shaders");
-                }
 
-                gl.useProgram(shaderProgram);
+<script src="/js/main.js"></script>
+<span id="scripts-ready" hidden></span>
 
-                shaderProgram.pMatrixUniform = gl.getUniformLocation(shaderProgram, "uPMatrix");
-                shaderProgram.mvMatrixUniform = gl.getUniformLocation(shaderProgram, "uMVMatrix");
-
-                shaderProgram.viewport = gl.getUniformLocation(shaderProgram, 'viewport');
-                shaderProgram.c = gl.getUniformLocation(shaderProgram, 'c');
-
-                shaderProgram.iters = gl.getUniformLocation(shaderProgram, 'iters');
-                shaderProgram.setIdx = gl.getUniformLocation(shaderProgram, 'setIdx');
-                shaderProgram.thres = gl.getUniformLocation(shaderProgram, 'THRES');
-
-                shaderProgram.c1 = gl.getUniformLocation(shaderProgram, 'c1');
-                shaderProgram.c2 = gl.getUniformLocation(shaderProgram, 'c2');
-                shaderProgram.c3 = gl.getUniformLocation(shaderProgram, 'c3');
-                shaderProgram.c4 = gl.getUniformLocation(shaderProgram, 'c4');
-
-                vloc = gl.getAttribLocation(shaderProgram, 'aVertex');
-            }
-
-            var mvMatrix = mat4.create();
-            var pMatrix = mat4.create();
-
-            function setMatrixUniforms() {
-                gl.uniformMatrix4fv(shaderProgram.pMatrixUniform, false, pMatrix);
-                gl.uniformMatrix4fv(shaderProgram.mvMatrixUniform, false, mvMatrix);
-            }
-
-            var vertexBuffer;
-            var vloc;
-
-            function initBuffers() {
-                vertexBuffer = gl.createBuffer();
-                gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
-                var vertices = [
-                    -1.0,   1.0,   -2.0,
-                    -1.0,   -1.0,   -2.0,
-                     1.0, -1.0,   -2.0,
-                     1.0,  1.0,   -2.0
-                ];
-                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
-            }
-
-            function drawScene() {
-                gl.viewport(0, 0, gl.viewportWidth, gl.viewportHeight);
-                gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-
-                mat4.ortho(pMatrix, -1.0, 1.0, -1.0, 1.0, 0.1, 100.0);
-                mat4.identity(mvMatrix);
-                mat4.translate(mvMatrix, mvMatrix, [0.0, 0.0, -7.0]);
-
-                setMatrixUniforms();
-
-                gl.uniform2f(shaderProgram.viewport, gl.viewportWidth, gl.viewportHeight);
-
-                // Replaced jQuery selectors with vanilla JS
-                gl.uniform2f(shaderProgram.c, parseFloat(document.getElementById('cvalr').value), parseFloat(document.getElementById('cvali').value));
-                gl.uniform1i(shaderProgram.iters, parseInt(document.getElementById('maxiters').value, 10));
-                gl.uniform1i(shaderProgram.setIdx, parseInt(document.getElementById('fractalSelect').value, 10));
-                gl.uniform1f(shaderProgram.thres, parseFloat(document.getElementById('blackout').value));
-
-                gl.uniform3f(shaderProgram.c1, 0, 0.0, 0);
-                gl.uniform3f(shaderProgram.c2, 0.05, 0.10, 0.05);
-                gl.uniform3f(shaderProgram.c3, 0.075, 0.15, 0.175);
-                gl.uniform3f(shaderProgram.c4, 0.65, 0.75, 1.0);
-
-                gl.enableVertexAttribArray(vloc);
-                gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
-                gl.vertexAttribPointer(vloc, 3, gl.FLOAT, false, 0, 0);
-
-                gl.drawArrays(gl.TRIANGLE_FAN, 0, 4);
-            }
-
-            function webGLStart() {
-                var canvas = document.getElementById("lesson01-canvas");
-                initGL(canvas);
-                initShaders();
-                initBuffers();
-
-                gl.clearColor(0.0, 0.0, 0.0, 1.0);
-                gl.enable(gl.DEPTH_TEST);
-
-                drawScene();
-            }
-
-            function saveImage() {
-                var canvas = document.getElementById("lesson01-canvas");
-                // Replaced FileSaver.js with native canvas.toBlob
-                canvas.toBlob(function(blob) {
-                    if (!blob) {
-                        alert("Canvas is empty or failed to export.");
-                        return;
-                    }
-                    var url = URL.createObjectURL(blob);
-                    var link = document.createElement("a");
-                    link.href = url;
-                    link.download = "fractal.png";
-                    link.click();
-                    URL.revokeObjectURL(url);
-                }, "image/png");
-            }
-
-            window.onload = function () {
-                webGLStart();
-
-                // Update output displays and redraw on slider change
-                function updateSlider(id, valId, fmt) {
-                    var slider = document.getElementById(id);
-                    var output = document.getElementById(valId);
-                    slider.addEventListener('input', function() {
-                        output.textContent = fmt(parseFloat(slider.value));
-                        drawScene();
-                    });
-                }
-                updateSlider('cvalr', 'cvalr-val', function(v) { return v.toFixed(3); });
-                updateSlider('cvali', 'cvali-val', function(v) { return v.toFixed(3); });
-                updateSlider('maxiters', 'maxiters-val', function(v) { return Math.round(v).toString(); });
-                updateSlider('blackout', 'blackout-val', function(v) { return Math.round(v).toString(); });
-
-                document.getElementById('fractalSelect').addEventListener('change', drawScene);
-            };
-         </script>
-         <script src="/js/main.js"></script>
-     </body>
+</body>
 </html>

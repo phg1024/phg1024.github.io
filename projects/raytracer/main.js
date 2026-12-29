@@ -516,6 +516,17 @@ function updateCanvas(x1, x2, y1, y2, buffer) {
     ctx.putImageData(img.toImageData(ctx), x1, h - y2, 0, 0, img.w, img.h);
 }
 
+// Stop the live render, so the tests further down the page have the GPU to themselves.
+// "Render" starts it again.
+export async function pause(message) {
+    latestRenderRequestId++;
+    await renderQueue.catch(function () {});
+    await stopActiveRender();
+    setFpsCounter(null);
+    setLiveProgress('Paused');
+    document.getElementById("progress").textContent = message || 'Paused.';
+}
+
 export function saveImage() {
     canvas.toBlob(function (blob) {
         if (!blob) return;
@@ -532,5 +543,6 @@ export function saveImage() {
 window.render = render;
 window.resize = resize;
 window.saveImage = saveImage;
+window.pauseRender = pause;
 
 window.addEventListener('DOMContentLoaded', init);

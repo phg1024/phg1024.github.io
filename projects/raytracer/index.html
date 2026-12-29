@@ -1,134 +1,376 @@
-<!doctype html>
-<html lang="en">
-     <head>
-         <meta charset="utf-8">
-         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-         <script>
-             (function () {
-                var savedTheme = localStorage.getItem('site-theme') || 'minimalist';
-                document.documentElement.setAttribute('data-theme', savedTheme);
-             })();
-         </script>
-         <link rel="preconnect" href="https://fonts.googleapis.com">
-         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-         <title>Ray Tracer | Peihong Guo</title>
-         <link rel="stylesheet" href="/styles/styles.css">
-         <link rel="stylesheet" href="./style.css">
-     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-     <script async src="/js/ga.js"></script>
-     </head>
-     <body>
-         <canvas class="theme-backdrop" aria-hidden="true"></canvas>
-         <canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
-         <div class="site-shell">
-             <header class="site-header">
-                 <div class="site-header__inner">
-                     <a class="site-brand" href="/">
-                         <span class="site-brand__name">Peihong Guo</span>
-                     </a>
-                     <nav class="site-nav" aria-label="Primary navigation">
-                         <a class="site-nav__link" href="/">Home</a>
-                         <a class="site-nav__link is-active" href="/project/personal_projects/">Projects</a>
-                         <a class="site-nav__link" href="/blog/">Blog</a>
-                         <a class="site-nav__link" href="/gallery">Gallery</a>
-                         <a class="site-nav__link" href="/about">About</a>
-                     </nav>
-                 </div>
-             </header>
+<!doctype html><html lang="en" data-site-layout="base">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link rel="expect" href="#scripts-ready" blocking="render">
+ <style>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+ </style>
+ <script>
+  // The transition is for the hop into or out of the gallery, where the panel changes size
+  // (792px to 1148px wide); between two ordinary pages it is skipped, here on the way out.
+  // Only start a transition towards a page that will accept it. The standalone demos under
+  // /projects/<demo>/ and the redirect shims have no opt-in, and Chrome then rejects the
+  // transition inside the destination page, where nothing can catch it. Skip it here, on the
+  // way out, unless the destination is one of the pages built from this layout (the list is
+  // generated at build time). Any other cancellation (a navigation interrupting a running
+  // transition) rejects promises nobody awaits; mark those handled on both sides.
+  (function () {
+    var animated = ["/test/2013/12/04/Migrating.html","/image/processing/2014/01/04/ImageProcJS1.html","/image/processing/2014/01/05/ImageProcJS2.html","/image/processing/2014/02/24/ImageProcJS3.html","/image/processing/2014/02/26/ImageProcJS4.html","/boost/2015/11/05/BoostGraph.html","/bread/basic-bread/","/blog/ai/dreamfusion/","/bread/potato-bread/","/bread/banana-bread/","/bread/toast-bread/","/bread/rye-bread/","/bread/banana-bun/","/blog/programming/async/","/blog/ai/3d_gaussian_splitting/","/blog/ai/facial-keypoint-diffusion/","/programming/2026/04/22/site-redesign.html","/blog/programming/aos-agent-os/","/blog/programming/raytracer-refactor/","/blog/programming/raytracer-caustics/","/blog/ai/jarvis-architecture/","/blog/ai/qwen-intel-arc-vllm/","/blog/programming/home-automation/","/blog/ai/wukong-and-friends/","/blog/ai/qwen38-27b-arc-b70/","/blog/ai/strata-b70-page-reclaim/","/blog/ai/wukong-and-friends-update/","/blog/ai/quota-float/","/blog/programming/print-color-proxy/","/blog/programming/pynq-kvm/","/blog/programming/pynq-kvm-fpga/","/blog/ai/mywisper/","/blog/ai/mywisper-correction/","/blog/programming/ender-klipper/","/blog/ai/cadabra/","/blog/ai/cadabra-jarvis/","/blog/ai/agent-keypad/","/blog/ai/agent-keypad-case/","/blog/ai/agent-keypad-plugged-in/","/blog/ai/cadabra-windows/","/blog/ai/cadabra-airpods/","/blog/programming/bose-airplay/","/blog/programming/rower-watch/","/blog/ai/aos-metal-rasterizer/","/blog/programming/air-quality/","/blog/ai/the-agent-runtime/","/blog/ai/agent-keypad-v2-board/","/blog/ai/agent-keypad-assembled/","/blog/ai/2026-in-review/","/about/","/bread/","/gallery/","/gallery/alaska/","/gallery/california/","/gallery/texas/","/gallery/uk/","/","/privacy/","/projects/fractal/","/projects/imageprocjs/","/projects/","/projects/minesweeper/","/projects/raytracer/","/tag/ai/","/tag/graphics/","/tag/doodling/","/tag/home-lab/","/tag/agents/","/tag/hardware/","/tag/local-inference/","/tag/web/","/tag/image-processing/","/tag/rendering/","/tag/ml-research/","/tag/wukong-and-friends/","/writing/","/"];
+    function handled(event) {
+      var vt = event.viewTransition;
+      if (!vt) return;
+      [vt.ready, vt.updateCallbackDone, vt.finished].forEach(function (p) {
+        if (p && p.catch) p.catch(function () {});
+      });
+    }
+    window.addEventListener('pageswap', function (event) {
+      handled(event);
+      if (!event.viewTransition) return;
+      var entry = event.activation && event.activation.entry;
+      var to = entry && entry.url ? new URL(entry.url) : null;
+      var path = to && to.origin === location.origin ? to.pathname.replace(/index\.html$/, '') : null;
+      var gallery = function (p) { return p.indexOf('/gallery/') === 0; };
+      if (!path || animated.indexOf(path) < 0 || gallery(path) === gallery(location.pathname)) {
+        event.viewTransition.skipTransition();
+      }
+    });
+    window.addEventListener('pagereveal', handled);
 
-             <main class="site-main" role="main">
-                 <section class="content-page project-page">
-                     <div class="section-heading">
-                         <p class="section-heading__eyebrow">Interactive Project</p>
-                         <h1 class="section-heading__title">JavaScript Ray Tracer</h1>
-                     </div>
+    // One container that resizes (proto-extra.css). On both sides of the hop, give the panel's
+    // on-screen children their own nested groups; on the new page, hand the panel's look to
+    // the transition group, which draws the container while it changes size.
+    var nested = window.CSS && CSS.supports && CSS.supports('view-transition-group: nearest');
+    function panel() {
+      return document.querySelector('.site-main > .content-page, .site-main > .blog-content');
+    }
+    function markVisibleChildren(card) {
+      var marked = [];
+      var h = window.innerHeight;
+      Array.prototype.forEach.call(card.children, function (child) {
+        var r = child.getBoundingClientRect();
+        if (r.height > 0 && r.bottom > 0 && r.top < h) {
+          child.classList.add('vt-card-item');
+          marked.push(child);
+        }
+      });
+      return marked;
+    }
+    function lendPanelLook(card) {
+      var s = getComputedStyle(card);
+      var rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--vt-card-bg-color', s.backgroundColor);
+      rootStyle.setProperty('--vt-card-bg-image', s.backgroundImage);
+      rootStyle.setProperty('--vt-card-border', s.borderTopWidth + ' ' + s.borderTopStyle + ' ' + s.borderTopColor);
+      rootStyle.setProperty('--vt-card-radius', s.borderTopLeftRadius);
+      rootStyle.setProperty('--vt-card-shadow', s.boxShadow);
+      rootStyle.setProperty('--vt-card-backdrop', s.backdropFilter || 'none');
+    }
+    window.addEventListener('pageswap', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (card) markVisibleChildren(card);
+    });
+    window.addEventListener('pagereveal', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (!card) return;
+      var marked = markVisibleChildren(card);
+      lendPanelLook(card);
+      event.viewTransition.finished.finally(function () {
+        marked.forEach(function (el) { el.classList.remove('vt-card-item'); });
+      });
+    });
+  })();
+ </script>
+ <script>
+  (function () {
+     var savedTheme = localStorage.getItem('site-theme') || 'minimalist';
+     document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+ </script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Klee+One:wght@400;600&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+ <title>Ray Tracer | Peihong Guo</title>
+ <meta name="description" content="A path tracer that runs in the browser, on WebGPU or on CPU workers, with a neural denoiser and light-transport relighting to try.">
+ <meta name="google-site-verification" content="3k8_xv-LO6SEP4WByxUQi_u4AAJXbmzHqbrOnKQ-xg4">
+ <link rel="canonical" href="https://phg1024.github.io/projects/raytracer/">
+ <link rel="alternate" type="application/atom+xml" title="Peihong Guo: writing" href="https://phg1024.github.io/feed.xml">
+ <meta property="og:site_name" content="Peihong Guo">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Ray Tracer | Peihong Guo">
+ <meta property="og:description" content="A path tracer that runs in the browser, on WebGPU or on CPU workers, with a neural denoiser and light-transport relighting to try.">
+ <meta property="og:url" content="https://phg1024.github.io/projects/raytracer/">
+ <meta property="og:image" content="https://phg1024.github.io/images/profile.jpg">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="Ray Tracer | Peihong Guo">
+ <meta name="twitter:description" content="A path tracer that runs in the browser, on WebGPU or on CPU workers, with a neural denoiser and light-transport relighting to try.">
+ <meta name="twitter:image" content="https://phg1024.github.io/images/profile.jpg">
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+ <link rel="stylesheet" href="/styles/proto.css">
+ 
+<script async src="/js/ga.js" data-ga-id="G-D20F5RT2LN"></script>
 
-                     <div class="project-app-shell">
-                         <p class="project-app-intro">
-                            Render a scene in the browser with configurable resolution, sampling, depth, and worker count.
-                         </p>
+</head><body class="proto">
+<canvas class="theme-backdrop" aria-hidden="true"></canvas>
+<canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
+<a class="skip-to-content" href="#main-content">Skip to content</a>
+<div class="site-shell">
+ <header class="site-header">
+  <div class="site-header__inner">
+   <a class="site-brand" href="/">
+    <span class="site-brand__name">Peihong Guo</span>
+    <span class="site-brand__tag">AI · Graphics · Doodling</span>
+   </a>
+   <nav class="site-nav" aria-label="Primary navigation">
+    <a class="site-nav__link" href="/writing/">Writing</a>
+    <a class="site-nav__link is-active" href="/projects/">Projects</a>
+    <a class="site-nav__link" href="/gallery/">Photos</a>
+    <a class="site-nav__link" href="/about/">About</a>
+   </nav><ul class="proto-rail__tags" aria-label="Browse by area">
+    <li><a class="proto-rail__tag" href="/tag/ai/">AI <span class="proto-rail__count">25</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/graphics/">Graphics <span class="proto-rail__count">6</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/doodling/">Doodling <span class="proto-rail__count">12</span></a></li>
+   </ul>
+   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic">
+    <li><a class="proto-rail__tag" href="/tag/home-lab/">Home lab <span class="proto-rail__count">14</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/agents/">Agents <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/hardware/">Hardware <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/local-inference/">Local inference <span class="proto-rail__count">11</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/web/">Web <span class="proto-rail__count">9</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/image-processing/">Image processing <span class="proto-rail__count">5</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/rendering/">Rendering <span class="proto-rail__count">4</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/ml-research/">ML research <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/">Wukong &amp; Friends <span class="proto-rail__count">2</span></a></li>
+   </ul><div class="proto-rail__theme">
+     <label class="theme-toggle" for="theme-toggle">
+       <span class="theme-toggle__label">Theme</span>
+       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
+     <option value="minimalist">Ink</option>
+     <option value="cyberpunk">Cyberpunk</option>
+     <option value="matrix">Matrix</option>
+     <option value="industrial">Industrial</option>
+     <option value="win31">Windows 3.1</option>
+     </select>
+     </label>
+   </div>
+  </div>
+ </header>
 
-                         <div class="project-canvas-frame">
-                             <canvas id="canvas" width="480" height="320"></canvas>
-                             <div id="projectionMarker" class="project-projection-marker" hidden>
-                                 <span class="project-projection-marker__dot" aria-hidden="true"></span>
-                                 <span class="project-projection-marker__label">Under sphere</span>
-                             </div>
-                             <div id="fpsCounter" class="project-fps-counter" aria-live="polite">FPS: --</div>
-                         </div>
+ <main class="site-main" id="main-content" role="main">
+  <link rel="stylesheet" href="/projects/raytracer/style.css">
 
-                         <div class="project-controls-grid">
-                             <label class="project-field project-field--compact"><span>Width <input id="width" type="text" value="480" class="project-field__inline" inputmode="numeric"></span></label>
-                             <label class="project-field project-field--compact"><span>Height <input id="height" type="text" value="320" class="project-field__inline" inputmode="numeric"></span></label>
-                             <label class="project-field project-field--compact"><span>Samples <input id="nsamples" type="text" value="1" class="project-field__inline" inputmode="numeric"></span></label>
-                             <label class="project-field project-field--compact"><span>Max Depth <input id="maxdepth" type="text" value="8" class="project-field__inline" inputmode="numeric"></span></label>
-                             <label class="project-field project-field--compact"><span>Threads <input id="threads" type="text" value="8" class="project-field__inline" inputmode="numeric"></span></label>
-                          </div>
+<section class="content-page project-page">
+    <div class="section-heading">
+        <p class="section-heading__eyebrow">Interactive Project</p>
+        <h1 class="section-heading__title">JavaScript Ray Tracer</h1>
+    </div>
 
-                         <div class="project-controls-secondary">
-                             <label class="project-field project-field--compact">
-                                 <span>Scene <select id="scene" class="project-field__inline project-field__inline--select"></select></span>
-                             </label>
-                             <label class="project-field project-field--compact">
-                                 <span>Backend <select id="backend" class="project-field__inline project-field__inline--select">
-                                     <option value="cpu">CPU Workers</option>
-                                     <option value="webgpu" selected>WebGPU</option>
-                                 </select></span>
-                             </label>
-                             <label class="project-field project-field--compact">
-                                 <span>Use BVH <input type="checkbox" id="bvhToggle" class="project-field__toggle" checked></span>
-                             </label>
-                             <label class="project-field project-field--compact">
-                                 <span>Path Trace <input type="checkbox" id="pathTraceToggle" class="project-field__toggle" checked></span>
-                             </label>
-                             <label class="project-field project-field--compact">
-                                 <span>Tracer <select id="tracerMode" class="project-field__inline project-field__inline--select">
-                                     <option value="path" selected>Path Tracer</option>
-                                 </select></span>
-                             </label>
-                             <label class="project-field project-field--compact">
-                                 <span>Caustic Only <input type="checkbox" id="causticOnlyToggle" class="project-field__toggle"></span>
-                             </label>
-                             <div class="project-actions">
-                                 <button id="renderButton" class="project-button" type="button" onclick="render()">Render</button>
-                                 <button id="saveButton" class="project-button project-button--secondary" type="button" onclick="saveImage()">Save</button>
-                                 <button id="resizeButton" class="project-button project-button--secondary" type="button" onclick="resize()">Resize</button>
-                             </div>
-                          </div>
-                         </div>
+    <div class="project-app-shell">
+        <p class="project-app-intro">
+            Render a scene in the browser with configurable resolution, sampling, depth, and worker count.
+        </p>
 
-                         <div class="project-progress-shell" aria-live="polite">
-                             <div class="project-progress-bar">
-                                 <div id="pbar" class="project-progress-fill" style="width: 0%;">
-                                     <span id="pbarvalue">0% Complete</span>
-                                 </div>
-                             </div>
-                             <p id="progress" class="project-progress-text"></p>
-                         </div>
-                     </div>
-                 </section>
-             </main>
+        <div class="project-canvas-frame">
+            <canvas id="canvas" width="480" height="320"></canvas>
+            <div id="projectionMarker" class="project-projection-marker" hidden>
+                <span class="project-projection-marker__dot" aria-hidden="true"></span>
+                <span class="project-projection-marker__label">Under sphere</span>
+            </div>
+            <div id="fpsCounter" class="project-fps-counter" aria-live="polite">FPS: --</div>
+        </div>
 
-             <footer class="site-footer">
-                 <div class="site-footer__inner">
-                     <p class="site-footer__copy">&copy; 2009-<script>document.write(new Date().getFullYear());</script> Peihong Guo</p>
-                     <label class="theme-toggle" for="theme-toggle">
-                         <span class="theme-toggle__label">Theme</span>
-                         <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
-                             <option value="minimalist">Minimalist</option>
-                             <option value="cyberpunk">Cyberpunk</option>
-                             <option value="matrix">Matrix</option>
-                             <option value="industrial">Industrial</option>
-                             <option value="win31">Windows 3.1</option>
-                         </select>
-                     </label>
-                     <a class="site-footer__link" href="mailto:admin@phg1024.net">admin@phg1024.net</a>
-                 </div>
-             </footer>
-         </div>
+        <div class="project-controls-grid">
+            <label class="project-field project-field--compact"><span>Width <input id="width" type="text" value="480" class="project-field__inline" inputmode="numeric"></span></label>
+            <label class="project-field project-field--compact"><span>Height <input id="height" type="text" value="320" class="project-field__inline" inputmode="numeric"></span></label>
+            <label class="project-field project-field--compact"><span>Samples <input id="nsamples" type="text" value="1" class="project-field__inline" inputmode="numeric"></span></label>
+            <label class="project-field project-field--compact"><span>Max Depth <input id="maxdepth" type="text" value="8" class="project-field__inline" inputmode="numeric"></span></label>
+            <label class="project-field project-field--compact"><span>Threads <input id="threads" type="text" value="8" class="project-field__inline" inputmode="numeric"></span></label>
+        </div>
 
-         <script type="module" src="main.js"></script>
-         <script src="/js/main.js"></script>
-     </body>
+        <div class="project-controls-secondary">
+            <label class="project-field project-field--compact">
+                <span>Scene <select id="scene" class="project-field__inline project-field__inline--select"></select></span>
+            </label>
+            <label class="project-field project-field--compact">
+                <span>Backend <select id="backend" class="project-field__inline project-field__inline--select">
+                    <option value="cpu">CPU Workers</option>
+                    <option value="webgpu" selected>WebGPU</option>
+                </select></span>
+            </label>
+            <label class="project-field project-field--compact">
+                <span>Use BVH <input type="checkbox" id="bvhToggle" class="project-field__toggle" checked></span>
+            </label>
+            <label class="project-field project-field--compact">
+                <span>Path Trace <input type="checkbox" id="pathTraceToggle" class="project-field__toggle" checked></span>
+            </label>
+            <label class="project-field project-field--compact">
+                <span>Tracer <select id="tracerMode" class="project-field__inline project-field__inline--select">
+                    <option value="path" selected>Path Tracer</option>
+                </select></span>
+            </label>
+            <label class="project-field project-field--compact">
+                <span>Caustic Only <input type="checkbox" id="causticOnlyToggle" class="project-field__toggle"></span>
+            </label>
+            <div class="project-actions">
+                <button id="renderButton" class="project-button" type="button" onclick="render()">Render</button>
+                <button id="saveButton" class="project-button project-button--secondary" type="button" onclick="saveImage()">Save</button>
+                <button id="resizeButton" class="project-button project-button--secondary" type="button" onclick="resize()">Resize</button>
+            </div>
+        </div>
+
+        <div class="project-progress-shell" aria-live="polite">
+            <div class="project-progress-bar">
+                <div id="pbar" class="project-progress-fill" style="width: 0%;">
+                    <span id="pbarvalue">0% Complete</span>
+                </div>
+            </div>
+            <p id="progress" class="project-progress-text"></p>
+        </div>
+    </div>
+
+    <div class="neural" id="neural">
+        <h2 class="neural__title">Fewer rays, more matrix math</h2>
+        <p class="neural__lede">
+            Two ways to get a clean picture without tracing thousands of rays per pixel. Both use the
+            scene chosen above, at 512&times;512, and both pause the live render while they run.
+        </p>
+        <p id="npCaps" class="neural__note"></p>
+        <div class="project-controls-secondary">
+            <label class="project-field project-field--compact">
+                <span>Reference <select id="npRefSpp" class="project-field__inline project-field__inline--select">
+                    <option value="1024">1,024 spp</option>
+                    <option value="4096" selected>4,096 spp</option>
+                    <option value="16384">16,384 spp</option>
+                </select></span>
+            </label>
+            <div class="project-actions">
+                <button id="npStart" class="project-button" type="button" disabled>Set up</button>
+            </div>
+        </div>
+        <p id="npStatus" class="neural__status" aria-live="polite"></p>
+
+        <section class="neural__part" id="npDenoise">
+            <h3>A few samples, then a denoiser</h3>
+            <p class="neural__note">
+                The GPU traces a few samples per pixel, plus the colour and the direction of the first
+                surface each pixel sees. A neural network (<a href="https://www.openimagedenoise.org/">Intel Open Image Denoise</a>, run through WebNN)
+                turns that into a clean frame. The reference on the right is plain path tracing with
+                thousands of samples; the scores say how close each picture is to it.
+            </p>
+            <div class="project-controls-secondary">
+                <label class="project-field project-field--compact">
+                    <span>Samples <select id="npSpp" class="project-field__inline project-field__inline--select">
+                        <option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option>
+                    </select></span>
+                </label>
+                <label class="project-field project-field--compact">
+                    <span>Denoiser on <select id="npDevice" class="project-field__inline project-field__inline--select">
+                        <option value="npu">Neural Engine</option>
+                        <option value="gpu">GPU</option>
+                        <option value="cpu">CPU</option>
+                    </select></span>
+                </label>
+                <div class="project-actions">
+                    <button id="npFrame" class="project-button" type="button" disabled>Render one frame</button>
+                    <button id="npEqual" class="project-button project-button--secondary" type="button" disabled>Equal-quality test</button>
+                    <button id="npThrough" class="project-button project-button--secondary" type="button" disabled>Frame-rate test</button>
+                </div>
+            </div>
+            <div class="neural__views neural__views--three">
+                <figure><canvas id="npNoisy" width="512" height="512"></canvas><figcaption id="npCapNoisy">Path traced</figcaption></figure>
+                <figure><canvas id="npDenoised" width="512" height="512"></canvas><figcaption id="npCapDenoised">Path traced, then denoised</figcaption></figure>
+                <figure><canvas id="npRef" width="512" height="512"></canvas><figcaption id="npCapRef">Reference</figcaption></figure>
+            </div>
+            <div id="npFrameOut" hidden>
+                <h4>This frame</h4>
+                <table id="npFrameTable"></table>
+            </div>
+            <div id="npEqualOut" hidden>
+                <h4>Equal quality: how long plain path tracing takes to look as good</h4>
+                <p class="neural__note">Quality is PSNR against the reference, on the displayed values. "Plain needs" is the sample count where plain path tracing reaches the same PSNR, read off its measured curve. Plain time is tracing only; neural time is everything from the first ray to the denoised pixels back in memory.</p>
+                <table id="npEqualTable"></table>
+                <table id="npCurveTable"></table>
+            </div>
+            <div id="npThroughOut" hidden>
+                <h4>Frame rate: independent 512&times;512 frames per second</h4>
+                <p class="neural__note">Each frame is a fresh render. The GPU keeps tracing the next frames while the denoiser works, so with the Neural Engine both run at once. "Neural Engine + GPU" runs two copies of the denoiser, one on each.</p>
+                <table id="npThroughTable"></table>
+                <p id="npThroughNote" class="neural__note"></p>
+            </div>
+        </section>
+
+        <section class="neural__part" id="npRelight">
+            <h3>Relighting with a light transport matrix</h3>
+            <p class="neural__note">
+                For a fixed scene and camera, light adds up: the image is a matrix times a lighting vector.
+                Here the lighting has 64 sky cells plus the area light. The path tracer fills in the matrix
+                once; after that a new lighting is one matrix product, with every bounce included and no new
+                noise. The camera and the objects cannot move. Sky cells that no pixel receives light from
+                (the ones under the floor) are left out of the product; untick the box to multiply by all 65
+                entries and compare the speed.
+            </p>
+            <div class="project-controls-secondary">
+                <label class="project-field project-field--compact">
+                    <span>Matrix <select id="npTSpp" class="project-field__inline project-field__inline--select">
+                        <option value="256" selected>256 spp</option>
+                        <option value="2048">2,048 spp</option>
+                        <option value="8192">8,192 spp</option>
+                    </select></span>
+                </label>
+                <label class="project-field project-field--compact">
+                    <span>Product on <select id="npRDevice" class="project-field__inline project-field__inline--select">
+                        <option value="wgsl">GPU (shader)</option>
+                        <option value="npu">Neural Engine</option>
+                        <option value="gpu">GPU (WebNN)</option>
+                    </select></span>
+                </label>
+                <label class="project-field project-field--compact">
+                    <span>Skip unused sky cells <input id="npPrune" type="checkbox" class="project-field__toggle" checked disabled></span>
+                </label>
+                <div class="project-actions">
+                    <button id="npPrecompute" class="project-button" type="button" disabled>Precompute the matrix</button>
+                </div>
+            </div>
+            <div class="project-controls-secondary">
+                <label class="project-field project-field--compact">
+                    <span>Sun direction <input id="npAz" type="range" min="0" max="6.283" step="0.01" value="2.2" disabled></span>
+                </label>
+                <label class="project-field project-field--compact">
+                    <span>Sun height <input id="npEl" type="range" min="0.05" max="1.4" step="0.01" value="0.35" disabled></span>
+                </label>
+                <div class="project-actions">
+                    <button id="npSpin" class="project-button project-button--secondary" type="button" disabled>Spin the sun</button>
+                    <button id="npRBench" class="project-button project-button--secondary" type="button" disabled>Measure speed</button>
+                    <button id="npCompare" class="project-button project-button--secondary" type="button" disabled>Path trace this lighting</button>
+                </div>
+            </div>
+            <p id="npRStatus" class="neural__status" aria-live="polite"></p>
+            <div class="neural__views neural__views--two">
+                <figure><canvas id="npRelit" width="512" height="512"></canvas><figcaption id="npCapRelit">Matrix &times; lighting</figcaption></figure>
+                <figure><canvas id="npTraced" width="512" height="512"></canvas><figcaption id="npCapTraced">Path traced with the same lighting</figcaption></figure>
+            </div>
+        </section>
+    </div>
+</section>
+
+<script type="module" src="/projects/raytracer/main.js"></script>
+<script type="module" src="/projects/raytracer/neural/neural.js"></script>
+
+ </main>
+
+ <footer class="site-footer">
+  <div class="site-footer__inner">
+   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2026</span> Peihong Guo</p>
+   <nav class="site-footer__links" aria-label="Footer navigation">
+    <a class="site-footer__link" href="/privacy/">Privacy</a>
+   </nav>
+  </div>
+ </footer>
+</div>
+
+
+<script src="/js/main.js"></script>
+<span id="scripts-ready" hidden></span>
+
+</body>
 </html>
