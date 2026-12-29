@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f2e7'/%3E%3Cpath d='M8 42 32 54 56 42 32 30Z' fill='none' stroke='%231f3a5f' stroke-width='3.5'/%3E%3Cpath d='M8 30 32 42 56 30 32 18Z' fill='none' stroke='%232a78d6' stroke-width='3.5'/%3E%3Crect x='26' y='14' width='12' height='12' fill='%23e8743b'/%3E%3C/svg%3E">
 <link rel="prev" href="/book/part-1-the-process/">
+<link rel="next" href="/book/02-agent-is-a-process/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -164,7 +165,7 @@ figcaption { font: 15px/1.5 var(--display); color: var(--muted); margin-top: 10p
       <span class="bt">The Agent Runtime</span>
     </a>
     <span class="links"><a class="optional" href="/book/part-1-the-process/" rel="prev">← Part I</a>
-      <a href="/book/#contents">Contents</a>
+      <a href="/book/#contents">Contents</a><a href="/book/02-agent-is-a-process/" rel="next">Chapter 2 →</a>
     </span>
   </div>
 </nav>
@@ -266,7 +267,7 @@ agent process needs more than a role name. It needs:</p>
 <li>an event log stored outside model context.</li>
 </ul>
 <p>In AOS, the runtime this book builds, the process states, in
-<a href="https://github.com/phg1024/aos/blob/v0.1.19/internal/kernel/types.go"><code>internal/kernel/types.go</code></a>,
+<a href="https://github.com/phg1024/aos/blob/v0.1.21/internal/kernel/types.go"><code>internal/kernel/types.go</code></a>,
 are deliberately small:</p>
 <pre class="language-go"><code class="language-go"><span class="token keyword">type</span> ProcessState <span class="token builtin">string</span>
 
@@ -549,11 +550,11 @@ model action cross a deterministic runtime boundary.</p>
 and observe what happens.</p>
 <h2 id="evidence">Evidence</h2>
 <p>The code is AOS
-<a href="https://github.com/phg1024/aos/tree/v0.1.19"><code>v0.1.19</code></a> (commit
-2726ec3). The kernel is in
-<a href="https://github.com/phg1024/aos/tree/v0.1.19/internal/kernel"><code>internal/kernel/</code></a>,
+<a href="https://github.com/phg1024/aos/tree/v0.1.21"><code>v0.1.21</code></a> (commit
+1ed9786). The kernel is in
+<a href="https://github.com/phg1024/aos/tree/v0.1.21/internal/kernel"><code>internal/kernel/</code></a>,
 and the gate in
-<a href="https://github.com/phg1024/aos/blob/v0.1.19/internal/agentflow/verification.go"><code>internal/agentflow/verification.go</code></a>.</p>
+<a href="https://github.com/phg1024/aos/blob/v0.1.21/internal/agentflow/verification.go"><code>internal/agentflow/verification.go</code></a>.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -570,8 +571,8 @@ and the gate in
 </tr>
 <tr>
 <td>The event is written before the table; a crash between them heals on the next load</td>
-<td>Implemented; at <code>v0.1.19</code> a healed exit can lose its class (fixed in <code>d10fe98</code>, <code>TestAHealedExitKeepsEveryField</code>)</td>
-<td><code>TestNewRepairsTableFromEventsAfterCrash</code></td>
+<td>Implemented</td>
+<td><code>TestNewRepairsTableFromEventsAfterCrash</code>, <code>TestAHealedExitKeepsEveryField</code></td>
 </tr>
 <tr>
 <td>Programs sharing a state directory are coordinated by one file lock (one Unix-like machine)</td>
@@ -619,7 +620,7 @@ succeeded. Each answers one piece of the same question.</p>
   </article>
   <div class="pager" role="navigation" aria-label="Book pages">
     <a class="prev" href="/book/part-1-the-process/"><span class="dir">← Previous</span><span class="t">Part I: The Process</span></a>
-    <a class="next coming" href="/book/#contents"><span class="dir">Coming</span><span class="t">Chapter 2, coming soon</span><span class="sub">Back to the contents</span></a>
+    <a class="next" href="/book/02-agent-is-a-process/"><span class="dir">Next →</span><span class="t">Chapter 2: An Agent Is a Process</span></a>
   </div>
 </main>
 

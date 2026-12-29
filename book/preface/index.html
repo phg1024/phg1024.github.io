@@ -418,19 +418,17 @@ runs with no restart and no mail. The multi-agent runs of Chapters 8,
 their records but not re-executed.</p>
 <h2 id="evidence">Evidence</h2>
 <p>The book describes AOS
-<a href="https://github.com/phg1024/aos/tree/v0.1.19"><code>v0.1.19</code></a> (commit
-2726ec3), which builds with Go 1.26, and links to its code. Chapter 9
-alone cites <code>v0.1.20</code>, which adds a driver for OpenAI's Responses API.
-Chapters with live runs name the model behind each counted run, and
-their end sections say where the runs' records are kept. Most are
-published with the code; where a chapter's are not, it says so.</p>
+<a href="https://github.com/phg1024/aos/tree/v0.1.21"><code>v0.1.21</code></a> (commit
+1ed9786), which builds with Go 1.26, and links to its code. Chapters
+with live runs name the model behind each counted run, and their end
+sections say where the runs' records are kept. Most are published with
+the code; where a chapter's are not, it says so.</p>
 <p>Each runtime chapter ends with an <strong>Evidence</strong> section that labels every
 rule:</p>
 <ul>
-<li><strong>Implemented</strong> means the behavior exists in <code>v0.1.19</code> (<code>v0.1.20</code>
-for Chapter 9) and has a relevant automated test. Behavior that is in
-the code with no such test is called <em>in code, untested</em>, and is not
-labeled Implemented.</li>
+<li><strong>Implemented</strong> means the behavior exists in <code>v0.1.21</code> and has a
+relevant automated test. Behavior that is in the code with no such
+test is called <em>in code, untested</em>, and is not labeled Implemented.</li>
 <li><strong>Demonstrated</strong> means the behavior has been exercised in a curated
 workflow or a live run but is not a stable production guarantee.</li>
 <li><strong>Proposed</strong> means it is a design direction, not an end-to-end
@@ -440,7 +438,7 @@ capability.</li>
 briefly how the design got there. Each field study ends with <strong>Run
 notes</strong>: the runs, their dates and code, and what went wrong before the
 counted runs. A field study's runs used the build its Run notes name,
-which may be older than <code>v0.1.19</code>. The body of each chapter states the
+which may be older than <code>v0.1.21</code>. The body of each chapter states the
 design and the findings; the history is there for readers who want to
 check it.</p>
 <p>The labels and the Run notes are there because a useful architecture

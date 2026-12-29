@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 2: An Agent Is a Process · The Agent Runtime</title>
+<meta name="description" content="Chapter 2: An Agent Is a Process. From The Agent Runtime: Reliable AI agents on machines you own, by Peihong Guo.">
+<link rel="canonical" href="https://phg1024.github.io/book/02-agent-is-a-process/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Chapter 2: An Agent Is a Process">
+<meta property="og:description" content="From The Agent Runtime: Reliable AI agents on machines you own, by Peihong Guo.">
+<meta property="og:url" content="https://phg1024.github.io/book/02-agent-is-a-process/">
+<meta property="og:image" content="https://phg1024.github.io/images/book/card-web.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f2e7'/%3E%3Cpath d='M8 42 32 54 56 42 32 30Z' fill='none' stroke='%231f3a5f' stroke-width='3.5'/%3E%3Cpath d='M8 30 32 42 56 30 32 18Z' fill='none' stroke='%232a78d6' stroke-width='3.5'/%3E%3Crect x='26' y='14' width='12' height='12' fill='%23e8743b'/%3E%3C/svg%3E">
+<link rel="prev" href="/book/01-agents-need-a-runtime/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script async src="/js/ga.js"></script>
+<style>
+/* Shared by /book/ (src/book.njk) and the book's pages (book-chapter.njk): the book's own look,
+   from aos-book/figures/STYLE.md and the cover. Cream paper, ink blue, model orange, runtime blue;
+   IBM Plex Sans Condensed for headings, Literata for text, JetBrains Mono for records and labels. */
+:root {
+  --bg: #f7f2e7;          /* cream paper */
+  --surface: #fbf8f1;     /* cards, lifted a little off the paper */
+  --soft: #efe8d8;        /* panels and wells */
+  --text: #1f3a5f;        /* ink blue */
+  --muted: #6b7380;
+  --faint: #8d929a;
+  --line: #d9d0bd;
+  --accent: #2a78d6;      /* runtime blue: links */
+  --orange: #e8743b;      /* model orange: eyebrows, the primary button, the subtitle */
+  --orange-ink: #c4561f;  /* orange for small text on cream */
+  --wash-blue: #dfe9f6;
+  --wash-orange: #fbe3d4;
+  --nav: rgba(239, 232, 216, 0.92);
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --serif: var(--body);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #172433;
+    --surface: #1d2d40;
+    --soft: #1b2a3b;
+    --text: #efe8d8;
+    --muted: #a7b0bc;
+    --faint: #7f8a98;
+    --line: #34465c;
+    --accent: #7fb0ea;
+    --orange-ink: #e8743b;
+    --wash-blue: #23395a;
+    --wash-orange: #4a2d1f;
+    --nav: rgba(23, 36, 51, 0.92);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--body);
+  -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 720px; margin-left: auto; margin-right: auto; }
+.wrap.narrow { max-width: 768px; }
+
+/* Nav: a cream bar, a shade darker than the paper. */
+nav { position: sticky; top: 0; z-index: 10; background: var(--nav);
+  backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 20px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 600 18px var(--display); white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 24px; height: 24px; flex: none; }
+nav .links { margin-left: auto; display: flex; gap: 22px; font: 500 15px var(--display); letter-spacing: 0.02em; }
+nav .links a { color: var(--muted); white-space: nowrap; }
+nav .links a:hover { color: var(--text); text-decoration: none; }
+@media (max-width: 720px) { nav .links a.optional { display: none; } }
+@media (max-width: 560px) { .brand .bt { display: none; } nav .links { gap: 18px; } }
+
+footer { background: var(--soft); border-top: 1px solid var(--line); color: var(--muted); font: 15px var(--display); padding: 26px 0; }
+footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a { color: var(--text); }
+footer .links { display: flex; gap: 18px; }
+
+.reader { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+.reader > header { padding: 52px 0 10px; }
+.kicker { display: flex; align-items: center; gap: 12px; font: 500 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); margin: 0 0 12px; }
+.kicker::before { content: ""; width: 28px; height: 2px; background: var(--orange); flex: none; }
+.reader h1 { font-size: clamp(34px, 5.2vw, 48px); line-height: 1.06; letter-spacing: -0.005em; margin: 0 0 8px; }
+.part-page .reader h1 { font-size: clamp(38px, 6vw, 56px); }
+article { font-size: 18px; line-height: 1.7; padding-bottom: 24px; }
+article p, article ul, article ol { margin: 0 0 1.1em; }
+article li { margin-bottom: 0.35em; }
+article h2 { font-size: 28px; line-height: 1.2; margin: 2.2em 0 0.6em; scroll-margin-top: 72px; }
+article h3 { font-size: 21px; line-height: 1.3; margin: 1.8em 0 0.5em; scroll-margin-top: 72px; }
+article a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 2px; }
+article blockquote { margin: 1.6em 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--orange); font: italic 20px/1.5 var(--serif); }
+article blockquote p { margin: 0; }
+code { font: 0.86em var(--mono); background: var(--soft); border: 1px solid var(--line); padding: 0.08em 0.32em; border-radius: 5px; overflow-wrap: anywhere; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 1.4em; overflow-x: auto; line-height: 1.5; -webkit-overflow-scrolling: touch; }
+pre code { background: none; border: 0; padding: 0; font-size: 14px; overflow-wrap: normal; white-space: pre; }
+.token.comment { color: var(--faint); }
+.token.string, .token.char { color: var(--orange-ink); }
+.token.keyword, .token.builtin { color: var(--accent); font-weight: 500; }
+.table-scroll { overflow-x: auto; margin: 0 0 1.4em; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; font-size: 15px; line-height: 1.45; min-width: 100%; }
+th, td { padding: 9px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+thead th { border-top: 0; font: 600 14px var(--display); letter-spacing: 0.03em; background: var(--soft); white-space: nowrap; }
+td code { overflow-wrap: normal; white-space: nowrap; }
+figure { margin: 2em 0; }
+/* Figures are drawn on cream; keep them on cream in dark mode too. */
+figure img { width: 100%; border-radius: 8px; background: #f7f2e7; border: 1px solid var(--line); }
+figcaption { font: 15px/1.5 var(--display); color: var(--muted); margin-top: 10px; }
+/* Notes: the number (a label for a hidden checkbox) sits in the text; the note floats into the
+   right margin on wide screens, and on narrow ones opens under its line when the number is tapped. */
+.sn-ref { font: 600 0.68em var(--display); line-height: 0; vertical-align: super; color: var(--orange-ink); padding: 0 1px; cursor: pointer; }
+.sn-toggle { display: none; }
+.sidenote { font: 15px/1.55 var(--serif); color: var(--muted); overflow-wrap: anywhere; }
+.sidenote .sn-num { font: 600 12px var(--display); color: var(--orange-ink); vertical-align: 0.25em; margin-right: 2px; }
+.sidenote a { color: inherit; }
+.sidenote code { font-size: 0.82em; }
+@media (min-width: 1220px) {
+  .sn-ref { cursor: default; }
+  .sidenote { float: right; clear: right; width: 220px; margin: 0.25em -252px 0.9em 0; padding-left: 12px; border-left: 2px solid var(--line); }
+}
+@media (max-width: 1219.98px) {
+  .sidenote { display: none; }
+  .sn-ref { background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-left: 1px; }
+  .sn-toggle:checked + .sidenote { display: block; margin: 0.6em 0 0.8em; padding: 10px 14px; background: var(--soft); border-left: 2px solid var(--orange); border-radius: 0 8px 8px 0; }
+}
+:target { scroll-margin-top: 72px; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 40px 0 64px; }
+.pager a, .pager > span { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; background: var(--surface); color: var(--text); min-width: 0; }
+.pager a:hover { border-color: var(--accent); text-decoration: none; }
+.pager .dir { display: block; font: 500 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); }
+.pager .t { display: block; font: 600 18px var(--display); margin-top: 2px; }
+.pager .next { text-align: right; grid-column: 2; }
+.pager > span { visibility: hidden; }
+.pager .coming .dir { color: var(--faint); }
+.pager .coming .sub { display: block; font: 15px var(--display); color: var(--accent); margin-top: 2px; }
+@media (max-width: 560px) {
+  .brand .bt { display: none; }
+  .reader { padding: 0 18px; }
+  article { font-size: 17px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { grid-column: 1; }
+  .pager > span { display: none; }
+}
+</style>
+</head>
+<body class="chapter-page">
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/book/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 42 32 54 56 42 32 30Z" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M8 30 32 42 56 30 32 18Z" fill="none" stroke="#2a78d6" stroke-width="3.5"/><rect x="26" y="14" width="12" height="12" fill="#e8743b"/></svg>
+      <span class="bt">The Agent Runtime</span>
+    </a>
+    <span class="links"><a class="optional" href="/book/01-agents-need-a-runtime/" rel="prev">← Chapter 1</a>
+      <a href="/book/#contents">Contents</a>
+    </span>
+  </div>
+</nav>
+
+<main class="reader">
+  <header><p class="kicker">Chapter 2</p>
+    <h1>An Agent Is a Process</h1>
+  </header>
+  <article>
+<p>A writer agent is asked to produce <code>report.md</code>. It reads its inputs,
+calls <code>write_file</code>, and the file lands on disk. Then the model call that
+should report completion stalls, and the runtime's timeout fires.</p>
+<p>From the outside, the worker never finished. A naive retry policy starts
+another writer with the same goal. The second writer reads the same
+inputs, makes slightly different choices, and writes <code>report.md</code> again.
+If the write was an append, a payment, or a message to a customer, the
+damage is real.</p>
+<p>Now try to answer a simple question: what was the first writer doing
+when the timeout fired? Was it running, waiting for something, finished,
+or dead?</p>
+<p>If the only record is the conversation, nobody can say. A harness's log
+may show the <code>write_file</code> call and its result, but the transcript ends
+in the middle of a turn, and nothing after that point says whether the
+writer is still running or has stopped. The model never got to write the
+sentence that would have said where it stopped.</p>
+<p>You could inspect the workspace instead. <code>report.md</code> is on disk, so the
+write happened. But that tells you about the file, not about the writer.
+It does not say whether the writer is still running and about to write
+again, whether the file is the finished report or a draft it meant to
+revise, or, for an append, whether the write ran once or twice. For a
+payment or a message to a customer, there may be nothing local to
+inspect at all. What you find is a clue to what happened, but it cannot
+tell you what state the writer is in.</p>
+<figure><a href="/images/book/figures/ch02-writer.png"><img src="/images/book/figures/ch02-writer-web.jpg" alt="What was the first writer doing when the timeout fired? The conversation ends in the middle of a turn and does not say whether the writer still runs. The workspace shows that report.md is on disk, but the file alone cannot say whether the writer has finished, how many times it wrote, or whether it is final. Only a process record kept by the runtime gives the writer&#x27;s last recorded state and, once it exits, how it ended." loading="lazy"></a><figcaption>What was the first writer doing when the timeout fired? The conversation ends in the middle of a turn and does not say whether the writer still runs. The workspace shows that report.md is on disk, but the file alone cannot say whether the writer has finished, how many times it wrote, or whether it is final. Only a process record kept by the runtime gives the writer's last recorded state and, once it exits, how it ended.</figcaption></figure>
+<p>This chapter is about the record that should exist instead: the facts
+about an agent that remain true when no model is running. A safe retry
+needs two answers: what state the first writer is in, and what it had
+already done. This chapter answers the question of state. Chapter 3
+takes up what the writer had already done, including whether the write
+had landed.</p>
+<h2 id="what-a-process-gives-you">What a process gives you</h2>
+<p>Operating systems solved this problem long before agents existed. A Unix
+process has an identifier, a parent, a state, and, once it ends, an exit
+status. None of these live inside the program. The program can crash,
+hang, or lie in its output, and the kernel still knows that process 4182
+was started by 4101, is currently sleeping, and has not exited.</p>
+<p>The exit status is the sharpest of these ideas. When a process ends, the
+kernel keeps a small record of how it ended until the parent collects it
+with <code>wait()</code>. The parent does not parse the child's log to learn how it
+ended. It reads a number the kernel stored. The number says how the
+child ended, not whether its work was right; in an agent runtime,
+whether the workflow accepts the work is the gate's decision (Chapter
+1).</p>
+<p>Three properties make this work:</p>
+<ul>
+<li><strong>Identity is assigned, not claimed.</strong> The kernel picks the PID. A
+program cannot become another process by printing a different name.</li>
+<li><strong>State changes go through the kernel.</strong> A program asks to sleep or
+exit. The kernel decides whether that is legal and records the result.</li>
+<li><strong>The end is final.</strong> An exited process cannot run again. A new
+attempt is a new process with a new PID.</li>
+</ul>
+<p>Give the writer from the opening such a record, and the question has an
+answer. Look up its PID: the state says whether it is running, waiting,
+or has exited, and if it exited, the exit record says how. A retry would
+be a new process with a new PID, so nobody could mistake the second
+writer for the first. The record has gaps of its own (see Limits). And
+an agent is not a Unix program, so the idea needs changes first.</p>
+<h2 id="what-changes-for-agents">What changes for agents</h2>
+<p>An agent step is not a CPU instruction. It may take minutes, cost money,
+call tools with side effects, and fail halfway through. Between steps
+there may be no model running at all: the agent may be waiting on a
+message, a human, or a scheduler that has not picked it yet.</p>
+<p>Whatever must be true about an agent between model calls cannot live in
+the model's context, because between model calls there is no context
+being processed. It has to live in a record the runtime owns.</p>
+<p>There is also a naming trap. It is tempting to identify an agent by its
+role: &quot;the writer,&quot; &quot;the reviewer.&quot; But a role is configuration. If the
+writer times out and is retried, there are now two writers, and they are
+not the same thing. One of them ended; one of them is running. Their
+side effects, costs, and exit records belong to different attempts.
+Identity has to be per attempt.</p>
+<h2 id="the-runtime-contract">The runtime contract</h2>
+<p>The runtime keeps one record for each attempt, and only the runtime
+writes it. The record holds an identifier the runtime assigns, a parent,
+a lifecycle state, what the process may touch, and timestamps. Beside
+the record, outside the model's context, the runtime keeps an event log
+of every change to it. When the process ends, the record gains an exit:
+a code, a reason, and whether the code that wrote it marked the failure
+as retryable.</p>
+<p>The runtime also has to enforce four rules:</p>
+<ol>
+<li><strong>Legal moves only.</strong> Only the runtime changes state, and only along
+legal transitions.</li>
+<li><strong>One way out.</strong> Exit is reached through one path, and that path
+always writes an exit record.</li>
+<li><strong>A final exit.</strong> An exit record, once written, does not change.</li>
+<li><strong>Retries are new processes.</strong> A retry is a new process, linked to
+the attempt it replaces.</li>
+</ol>
+<p>With these rules, the opening question has an answer: the writer's
+record shows whether it is still running or how it ended, and a retry
+gets a record of its own. The rest of the chapter shows how AOS builds
+the record and enforces the rules, starting with the record itself.</p>
+<h2 id="the-aos-process-record">The AOS process record</h2>
+<p>In AOS the record is a Go struct, <code>Process</code>, defined in
+<a href="https://github.com/phg1024/aos/blob/v0.1.21/internal/kernel/types.go#L63-L144"><code>internal/kernel/types.go</code></a>:</p>
+<pre class="language-go"><code class="language-go"><span class="token keyword">type</span> Process <span class="token keyword">struct</span> <span class="token punctuation">{</span>
+    PID           <span class="token builtin">string</span>             <span class="token comment">// assigned by the kernel</span>
+    ParentPID     <span class="token builtin">string</span>             <span class="token comment">// the process that spawned it, if any</span>
+    Role          <span class="token builtin">string</span>             <span class="token comment">// a label, e.g. "agent:writer"</span>
+    State         ProcessState       <span class="token comment">// ready, running, blocked, sleeping, exited</span>
+    Metadata      <span class="token keyword">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token builtin">string</span>  <span class="token comment">// labels such as agent_id, resumed_from</span>
+    Mounts        <span class="token punctuation">[</span><span class="token punctuation">]</span>capability<span class="token punctuation">.</span>Mount <span class="token comment">// directories it is given</span>
+    CapabilitySet capability<span class="token punctuation">.</span>Set     <span class="token comment">// what it may do</span>
+    Delegable     capability<span class="token punctuation">.</span>Set     <span class="token comment">// what it may pass on to children</span>
+    CreatedAt     time<span class="token punctuation">.</span>Time          <span class="token comment">// when it was spawned</span>
+    UpdatedAt     time<span class="token punctuation">.</span>Time          <span class="token comment">// when the record last changed</span>
+    ExitStatus    <span class="token operator">*</span>ExitStatus        <span class="token comment">// nil until the process exits</span>
+    SupersededBy  <span class="token builtin">string</span>             <span class="token comment">// the successor that took over, if any</span>
+    Closed        <span class="token builtin">bool</span>               <span class="token comment">// no successor will come</span>
+    BlockedOn     <span class="token builtin">string</span>             <span class="token comment">// what a blocked process waits for</span>
+    LastEventID   <span class="token builtin">string</span>             <span class="token comment">// the last event applied to this record</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">type</span> ExitStatus <span class="token keyword">struct</span> <span class="token punctuation">{</span>
+    Code       <span class="token builtin">int</span>    <span class="token comment">// 0 for success</span>
+    Reason     <span class="token builtin">string</span> <span class="token comment">// why it ended, in words</span>
+    Retryable  <span class="token builtin">bool</span>   <span class="token comment">// marked by whoever wrote the exit</span>
+    Origin     <span class="token builtin">string</span> <span class="token comment">// who decided: "agent", "runtime" or "engine"</span>
+    Class      <span class="token builtin">string</span> <span class="token comment">// "refused": a model call refused for good</span>
+    Checkpoint <span class="token builtin">string</span> <span class="token comment">// the saved session a recovery resumes from</span>
+    Stopped    <span class="token builtin">string</span> <span class="token comment">// leftover commands that aos reap killed</span>
+    DiedBy     <span class="token builtin">string</span> <span class="token comment">// when, at the latest, a reaped run was alive</span>
+<span class="token punctuation">}</span></code></pre>
+<p>JSON tags are omitted and the comments shortened. The kernel allocates
+PIDs as <code>pid-000001</code>, <code>pid-000002</code>, and so on. The role is only a label
+for whoever reads the records; the kernel decides nothing by it.
+<code>Metadata</code> holds string labels that the rest of AOS attaches. The
+workflow engine, the part of AOS that runs a workflow's agents and the
+delegations between them, sets <code>agent_id</code>, which agent of the workflow a
+process runs; <code>resumed_from</code> comes up in “Retries are new processes”.
+Mounts, capabilities, and the authority a process may pass on to its
+children (<code>Delegable</code>) belong to Chapter 4; they are on the record
+because authority belongs to the process, not to the prompt.</p>
+<p>Apart from <code>BlockedOn</code>, which says what a blocked process waits for
+(“The lifecycle” explains it), the last fields of <code>Process</code> deal with
+how it ends and with crash repair:</p>
+<ul>
+<li><code>ExitStatus</code> is a pointer, not a plain value, because a process that
+has not exited has no exit record, and the zero value <code>{Code: 0}</code>
+would read as success.</li>
+<li><code>SupersededBy</code> names the one successor that took over an exited
+process's work, and <code>Closed</code> says that none will. The attempts linked
+this way form a chain (Chapter 7).</li>
+<li><code>LastEventID</code> names the last event applied to the record, which is how
+the kernel repairs its table from the event log after a crash (Chapter
+1).</li>
+</ul>
+<p>The exit record also says who decided the exit. When an agent ends its
+own run with an <code>exit</code> action, the runtime marks the record's origin as
+<code>agent</code>, overwriting anything the model put there. The runtime marks
+exits it decides itself, such as a step limit, a spent budget or a
+termination signal, with <code>runtime</code>. A plain cancellation does not end
+the process at all: the runtime saves a checkpoint and moves the process
+back to <code>ready</code>. The engine marks exits it decides with <code>engine</code>: the
+exit of a workflow's root, the process the engine creates for the whole
+run, and the exits of delegated children it cancels or abandons. A
+process closed by <code>aos reap</code> after the <code>aos run</code> that drove it died has
+no origin. The difference matters to anything that reads the record
+later: a verifier that chose to fail made a judgment, while a verifier
+that ran out of steps did not.</p>
+<p><code>Reason</code> is free text from whoever wrote the exit: the model's own words
+when an agent exits, an error message, or a short status such as
+<code>workflow completed</code>, when the runtime or the engine ends the process,
+and the fixed text <code>orphaned: owning run is gone</code> from <code>aos reap</code>. It is
+written for people to read. AOS also matches a few fixed texts of its
+own, such as the reap text, to recognize those exits later. <code>Class</code>
+sorts a runtime exit by what a restart could do about it: <code>refused</code>
+marks a model call the server refused for good, which a restart would
+only send again (Chapter 9). <code>Checkpoint</code> names the saved session, the
+conversation and state a process can be continued from, where a recovery
+resumes; Chapter 3 says what it holds. When <code>aos reap</code> closes the
+processes of a dead <code>aos run</code>, it lists the commands it stopped in
+<code>Stopped</code>, and, when the runner's heartbeat is readable, records in
+<code>DiedBy</code> an upper bound on when the runner died: its last heartbeat plus
+one interval. A recovery charges the run's time up to that bound
+(Chapters 5 and 7).</p>
+<p>That is the whole record. The kernel keeps it on disk, outside any
+model's context, so it stays true between model calls. The field that
+changes most often is <code>State</code>, and the kernel allows it only a few
+moves.</p>
+<h2 id="the-lifecycle">The lifecycle</h2>
+<p><code>State</code> holds one of five states, and the full transition table is short
+enough to read at a glance. It lists moves to a different state; a move
+to the same live state is also allowed, and logged. No move leaves
+<code>exited</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>May move to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ready</code></td>
+<td><code>running</code>, <code>blocked</code>, <code>sleeping</code>, <code>exited</code></td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td><code>ready</code>, <code>blocked</code>, <code>sleeping</code>, <code>exited</code></td>
+</tr>
+<tr>
+<td><code>blocked</code></td>
+<td><code>ready</code>, <code>running</code>, <code>exited</code></td>
+</tr>
+<tr>
+<td><code>sleeping</code></td>
+<td><code>ready</code>, <code>running</code>, <code>exited</code></td>
+</tr>
+<tr>
+<td><code>exited</code></td>
+<td>nothing</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="/images/book/figures/ch01-process-states.png"><img src="/images/book/figures/ch01-process-states-web.jpg" alt="The process states. A state change moves a process among the four live states. Only the exit operation reaches exited, it always writes the exit record, and nothing leaves exited." loading="lazy"></a><figcaption>The process states. A state change moves a process among the four live states. Only the exit operation reaches exited, it always writes the exit record, and nothing leaves exited.</figcaption></figure>
+<p>A few details are easy to miss. A blocked or sleeping process may return
+directly to <code>running</code>. But there is no direct move between <code>blocked</code> and
+<code>sleeping</code>: a process in one has to return to <code>ready</code> or <code>running</code>
+before it can enter the other. The one fixed rule is that <code>exited</code> has
+no way out.</p>
+<p>Five states is few on purpose. Every new state adds rows to the
+transition table and cases to every <code>switch</code> that reads it. <code>sleeping</code>
+shows the cost of adding one early: no code outside tests enters it, so
+nobody has yet had to work out how it should behave.</p>
+<p><code>blocked</code> is one state for every kind of wait, so the record also says
+which wait it is. <code>Kernel.Block</code> moves a process to <code>blocked</code> and
+records the reason in <code>BlockedOn</code>, and the transition event carries it
+as <code>blocked_on</code>. Today only the wait action blocks a process, with the
+reason <code>answer</code>. A lease is never waited on: an agent that asks for a
+held lease is told who holds it and carries on. Leaving <code>blocked</code>, or
+exiting, clears the reason. A plain <code>Transition</code> to <code>blocked</code>, like the
+one in the test later in this chapter, records none, and neither do
+records written before the field existed.</p>
+<p>Every live state may reach <code>exited</code>, but those arrows belong to a single
+operation, as the next section shows.</p>
+<h2 id="one-way-in-one-way-out">One way in, one way out</h2>
+<p>The kernel enforces the rules in the operations that change a process,
+and it leaves no other way to make those changes. A rule checked only on
+the usual path holds only for code that takes that path. An error
+handler that calls <code>Exit</code> a second time, for example, could turn a
+worker's non-retryable exit into a retryable one. Early AOS had four
+such bypasses until review closed them; “How it got here” at the end of
+the chapter lists them. For an ordinary attempt, three kernel operations
+change a process:</p>
+<ul>
+<li><code>Spawn</code> allocates a PID, appends <code>process.spawned</code> carrying the new
+record, and stores the record in <code>ready</code>.</li>
+<li><code>Transition</code> validates a state change, appends <code>process.transition</code>
+with the new state, and stores it.</li>
+<li><code>Exit</code> moves the process to <code>exited</code>, appends <code>process.exited</code> with
+the exit status, from the code, reason and retry flag to the origin,
+class, checkpoint, stopped commands and <code>died_by</code> when they are set,
+and stores the exit record.</li>
+</ul>
+<p><code>Supersede</code> and <code>Close</code> change the records that link attempts into a
+chain. <code>Supersede</code> creates a successor and links it to the attempt it
+replaces, as “Retries are new processes” shows. <code>Close</code> marks the chain
+final without creating a successor.</p>
+<figure><a href="/images/book/figures/ch02-one-way.png"><img src="/images/book/figures/ch02-one-way-web.jpg" alt="The three operations that change an ordinary attempt. The kernel holds its lock while each one loads and checks the records, appends its event to the log, and then stores the record. A second exit stops at the check: a repeat of the same status does nothing, and a different one is refused. Only Exit reaches exited." loading="lazy"></a><figcaption>The three operations that change an ordinary attempt. The kernel holds its lock while each one loads and checks the records, appends its event to the log, and then stores the record. A second exit stops at the check: a repeat of the same status does nothing, and a different one is refused. Only Exit reaches exited.</figcaption></figure>
+<p>Each operation holds the kernel's lock while it loads the records,
+checks the change, and writes the event log and then the table. It never
+holds the lock across a model call or a tool call, but loading and
+writing take longer as the log grows. As in Chapter 1, each file is
+replaced atomically, and a crash between the two is repaired on the next
+load. Around these operations, the kernel closes every other route to
+the same change:</p>
+<ul>
+<li><strong>Only <code>Exit</code> reaches <code>exited</code>.</strong> <code>Transition</code> refuses <code>exited</code> as a
+target and refuses to move a process that has already exited. So every
+exited process has an exit record that a parent can read.</li>
+<li><strong>The kernel's event types are reserved.</strong> <code>LogEvent</code> is how other
+components add to the log. It refuses types beginning with <code>process.</code>,
+so no caller can log a <code>process.exited</code> with <code>code=0</code> for a process
+that is still running.</li>
+<li><strong>Only the kernel can write the records.</strong> The kernel's file store is
+private to the kernel's Go package, so no other part of AOS can write
+to it, and every change goes through the kernel's operations. The
+compiler enforces this for Go code, not for the files on disk; the
+Limits section says what protects the files.</li>
+</ul>
+<p><code>Exit</code> is where the final-exit rule is enforced. Here <code>process</code> is the
+record <code>Exit</code> has just loaded, and <code>status</code> is the exit being recorded:</p>
+<pre class="language-go"><code class="language-go"><span class="token keyword">if</span> process<span class="token punctuation">.</span>State <span class="token operator">==</span> StateExited <span class="token punctuation">{</span>
+    <span class="token comment">// Exit is terminal: repeating the same status is a no-op, any other</span>
+    <span class="token comment">// status is refused so a recorded exit can never be rewritten.</span>
+    <span class="token keyword">if</span> process<span class="token punctuation">.</span>ExitStatus <span class="token operator">!=</span> <span class="token boolean">nil</span> <span class="token operator">&amp;&amp;</span> <span class="token operator">*</span>process<span class="token punctuation">.</span>ExitStatus <span class="token operator">==</span> status <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token boolean">nil</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> ErrProcessAlreadyExited
+<span class="token punctuation">}</span></code></pre>
+<p>Neither the repeat nor the refusal adds an event. The guard keeps any
+later code, such as an error handler, from rewriting a non-retryable
+exit as retryable, which would invite a restart policy to retry work the
+worker had said must not be retried. The refused caller gets
+<code>ErrProcessAlreadyExited</code> back, and the first exit stands. If <code>Exit</code>
+cannot write the log at all, on a full disk for example, no exit is
+recorded: the process stays live in the records until an operator closes
+it with <code>aos reap</code> (see Limits).</p>
+<p>A parent reads the record with <code>Await</code>, which returns the exit status of
+an exited process and <code>ErrProcessNotExited</code> otherwise. Like <code>wait()</code>, it
+reads a stored fact. It does not ask the child how things went.</p>
+<h2 id="retries-are-new-processes">Retries are new processes</h2>
+<p>If an exited writer can never run again under its PID, a retry has to be
+a different process. <strong>A retry gets a new PID, and a link to the attempt
+it replaces.</strong> In AOS a retry is a recovery. The engine's restart
+policy, <code>aos recover</code> after a killed run (both in Chapter 7), or a
+program an operator writes against the Go API, calls <code>Recover</code> on an
+exited process.</p>
+<p><code>Recover</code> decides from the records, not from the conversation. The
+process must have exited with a retryable, non-zero status; its chain
+must not have been closed; and nobody may have recovered it already.
+Then it loads the checkpoint the exit names and checks that the
+checkpoint belongs to this process. Recovering from any other checkpoint
+is a rollback, and the caller has to ask for it. Only then does it ask
+the kernel for a successor, in
+<a href="https://github.com/phg1024/aos/blob/v0.1.21/internal/runtime/runtime.go#L729-L767"><code>internal/runtime/runtime.go</code></a>.
+In this excerpt:</p>
+<ul>
+<li><code>r</code> is the agent runtime, and <code>pid</code> is the failed attempt's PID.</li>
+<li><code>process</code> is that attempt's record, read at the start with
+<code>r.Kernel.Get(pid)</code>.</li>
+<li><code>parent</code> is the record's parent, unless the caller names another.</li>
+<li><code>recoveredMetadata</code> copies the old metadata and sets <code>resumed_from</code> to
+<code>pid</code>.</li>
+<li><code>superseded</code> is the data the <code>process.superseded</code> event will carry:
+the checkpoint, and for a rollback the checkpoint the exit had named.</li>
+</ul>
+<pre class="language-go"><code class="language-go">recovered<span class="token punctuation">,</span> err <span class="token operator">:=</span> r<span class="token punctuation">.</span>Kernel<span class="token punctuation">.</span><span class="token function">Supersede</span><span class="token punctuation">(</span>pid<span class="token punctuation">,</span> kernel<span class="token punctuation">.</span>ProcessSpec<span class="token punctuation">{</span>
+    ParentPID<span class="token punctuation">:</span>     parent<span class="token punctuation">,</span>
+    Role<span class="token punctuation">:</span>          process<span class="token punctuation">.</span>Role<span class="token punctuation">,</span>
+    Metadata<span class="token punctuation">:</span>      <span class="token function">recoveredMetadata</span><span class="token punctuation">(</span>process<span class="token punctuation">.</span>Metadata<span class="token punctuation">,</span> pid<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    Mounts<span class="token punctuation">:</span>        <span class="token function">append</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">]</span>capability<span class="token punctuation">.</span><span class="token function">Mount</span><span class="token punctuation">(</span><span class="token boolean">nil</span><span class="token punctuation">)</span><span class="token punctuation">,</span> process<span class="token punctuation">.</span>Mounts<span class="token operator">...</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    CapabilitySet<span class="token punctuation">:</span> process<span class="token punctuation">.</span>CapabilitySet<span class="token punctuation">,</span>
+    Delegable<span class="token punctuation">:</span>     process<span class="token punctuation">.</span>Delegable<span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> superseded<span class="token punctuation">)</span></code></pre>
+<p>The successor is a new process with the same role, mounts and
+capabilities, and the same <code>Delegable</code> set. <code>resumed_from</code> in its
+metadata names the PID it replaces. By default its parent is the old
+process's parent; when <code>aos recover</code> continues a whole run, the
+successor of the entry agent, the agent the workflow starts with, goes
+under the run's new root instead. In the same transaction that creates
+the successor, the kernel appends a <code>process.superseded</code> event and
+records the successor on the old process as <code>superseded_by</code>, so a second
+recovery is refused and names the successor instead. Only that step is
+atomic. If a later step of the handover fails, such as moving the old
+process's mail and leases to the successor, the successor exits
+retryable, and it is the one the next recovery picks up. Otherwise the
+successor continues from the checkpoint.</p>
+<p>The old exit stays intact: the failed attempt keeps its exit code and
+its reason, and its record gains the link to its successor. A restart by
+the engine also records <code>supervisor.restart</code> on the successor, naming
+the predecessor and the attempt. The engine restarts only an agent whose
+workflow spec gives it a restart policy. Without one, the failure goes
+to the parent.</p>
+<figure><a href="/images/book/figures/ch02-retry.png"><img src="/images/book/figures/ch02-retry-web.jpg" alt="A retry is a new process. Recover reads the failed attempt&#x27;s process record, checks that its checkpoint belongs to it, then asks the kernel for one successor, by default under the same parent, in one transaction: the successor&#x27;s resumed_from names the failed PID, and the failed attempt&#x27;s record gains superseded_by and keeps its own exit. A restart by the engine also records supervisor.restart. PIDs are illustrative." loading="lazy"></a><figcaption>A retry is a new process. Recover reads the failed attempt's process record, checks that its checkpoint belongs to it, then asks the kernel for one successor, by default under the same parent, in one transaction: the successor's resumed_from names the failed PID, and the failed attempt's record gains superseded_by and keeps its own exit. A restart by the engine also records supervisor.restart. PIDs are illustrative.</figcaption></figure>
+<h2 id="the-process-table-refuses-a-second-delegation">The process table refuses a second delegation</h2>
+<p>A retry is one way to get a second writer. The other is a parent that
+delegates to the same agent twice. The engine uses the process table to
+stop that. When an agent delegates to another agent and waits for the
+answer, the engine first lists the delegator's children and refuses to
+start a second copy of that agent while one is still alive. In the code,
+<code>e</code> is the engine, <code>parent</code> is the delegator's process record,
+<code>call.AgentID</code> is the agent the delegation names, and <code>agent_id</code> in each
+child's metadata is the agent that child runs. <code>BlockedOn</code> is the reason
+recorded when the child blocked, and <code>kernel.BlockedOnAnswer</code> is the one
+the wait action records. <code>parked</code> ends up pointing at a waiting copy of
+the agent, if there is one, which the text after the code explains.</p>
+<pre class="language-go"><code class="language-go">children<span class="token punctuation">,</span> err <span class="token operator">:=</span> e<span class="token punctuation">.</span>Kernel<span class="token punctuation">.</span><span class="token function">Children</span><span class="token punctuation">(</span>parent<span class="token punctuation">.</span>PID<span class="token punctuation">)</span>
+<span class="token comment">// ...</span>
+<span class="token keyword">var</span> parked <span class="token operator">*</span>kernel<span class="token punctuation">.</span>Process
+<span class="token keyword">for</span> <span class="token boolean">_</span><span class="token punctuation">,</span> child <span class="token operator">:=</span> <span class="token keyword">range</span> children <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> child<span class="token punctuation">.</span>State <span class="token operator">==</span> kernel<span class="token punctuation">.</span>StateExited <span class="token operator">||</span>
+        child<span class="token punctuation">.</span>Metadata<span class="token punctuation">[</span><span class="token string">"agent_id"</span><span class="token punctuation">]</span> <span class="token operator">!=</span> call<span class="token punctuation">.</span>AgentID <span class="token punctuation">{</span>
+        <span class="token keyword">continue</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">if</span> child<span class="token punctuation">.</span>State <span class="token operator">!=</span> kernel<span class="token punctuation">.</span>StateBlocked <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> runtime<span class="token punctuation">.</span>DelegateResult<span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+            fmt<span class="token punctuation">.</span><span class="token function">Errorf</span><span class="token punctuation">(</span><span class="token string">"%w: %s"</span><span class="token punctuation">,</span> ErrDelegateAlreadyActive<span class="token punctuation">,</span> call<span class="token punctuation">.</span>AgentID<span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">if</span> child<span class="token punctuation">.</span>BlockedOn <span class="token operator">!=</span> <span class="token string">""</span> <span class="token operator">&amp;&amp;</span>
+        child<span class="token punctuation">.</span>BlockedOn <span class="token operator">!=</span> kernel<span class="token punctuation">.</span>BlockedOnAnswer <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> runtime<span class="token punctuation">.</span>DelegateResult<span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">,</span> fmt<span class="token punctuation">.</span><span class="token function">Errorf</span><span class="token punctuation">(</span>
+            <span class="token string">"%w: %s (%s) is blocked on a %s, not waiting for an answer"</span><span class="token punctuation">,</span>
+            ErrDelegateAlreadyActive<span class="token punctuation">,</span> call<span class="token punctuation">.</span>AgentID<span class="token punctuation">,</span> child<span class="token punctuation">.</span>PID<span class="token punctuation">,</span> child<span class="token punctuation">.</span>BlockedOn<span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+    parked <span class="token operator">=</span> <span class="token operator">&amp;</span>child
+<span class="token punctuation">}</span></code></pre>
+<p>The check is in
+<a href="https://github.com/phg1024/aos/blob/v0.1.21/internal/agentflow/engine.go#L1067-L1088"><code>engine.go</code></a>.
+The refusal applies to one parent delegating to the same agent and
+waiting; a delegation the parent does not wait for takes another path.
+The refusal of a child blocked for another reason is tested; no
+automated test exercises the refusal of a running child, so the
+Evidence section lists that case as in code, untested.</p>
+<p>A child that is <code>blocked</code> and waiting for an answer is the one
+exception. It is parked, stopped at a saved checkpoint, waiting for an
+answer from the agent that delegated to it, so delegating to it again
+resumes that same process from its blocked checkpoint, with the answer,
+instead of starting a new one. The engine checks the reason on the
+record: a child blocked for any other recorded reason is refused as
+already active, and a child with no recorded reason, as in records
+written before the field existed, is taken to be waiting for an answer.
+If the parent finishes without answering, the engine closes the waiting
+child with a retryable &quot;abandoned while waiting&quot; exit, so no process is
+left stranded.</p>
+<figure><a href="/images/book/figures/ch02-delegate.png"><img src="/images/book/figures/ch02-delegate-web.jpg" alt="A repeat delegation. When a delegator delegates to the same agent again and waits, the engine lists the delegator&#x27;s children in the process table and looks for a live child running that agent. A child that is running, ready or sleeping is refused, and no second copy starts. A child blocked waiting for an answer is resumed from its blocked checkpoint with this delegation as the answer. A child blocked for another recorded reason is refused and left as it is; a block with no recorded reason counts as a wait for an answer. With no live child, a new one is spawned." loading="lazy"></a><figcaption>A repeat delegation. When a delegator delegates to the same agent again and waits, the engine lists the delegator's children in the process table and looks for a live child running that agent. A child that is running, ready or sleeping is refused, and no second copy starts. A child blocked waiting for an answer is resumed from its blocked checkpoint with this delegation as the answer. A child blocked for another recorded reason is refused and left as it is; a block with no recorded reason counts as a wait for an answer. With no live child, a new one is spawned.</figcaption></figure>
+<p>The parent model may have forgotten that it already delegated to the
+writer. It may have summarized that fact away. The table has not. The
+refusal comes from a recorded state, not from the model's recollection.</p>
+<p>The same check shows why the one-way-out rule matters. If a delegated
+child stops and nobody writes its exit record, the child stays live in
+the records forever, and every later delegation from that parent to that
+agent is refused. So when a delegated child is canceled, the engine
+exits it with a retryable record, using code 130, and the parent can be
+resumed. When a child's run returns an error without an exit, the engine
+tries to record one for it.</p>
+<h2 id="watching-the-contract-hold">Watching the contract hold</h2>
+<p>So far the kernel's rules have appeared as code. A short test shows them
+at work: it drives one process through the lifecycle, has it exit, and
+then tries to run it again. The test is not part of the AOS suite:</p>
+<pre class="language-go"><code class="language-go"><span class="token keyword">func</span> <span class="token function">TestLifecycle</span><span class="token punctuation">(</span>t <span class="token operator">*</span>testing<span class="token punctuation">.</span>T<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    k<span class="token punctuation">,</span> <span class="token boolean">_</span> <span class="token operator">:=</span> kernel<span class="token punctuation">.</span><span class="token function">New</span><span class="token punctuation">(</span>t<span class="token punctuation">.</span><span class="token function">TempDir</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    p<span class="token punctuation">,</span> <span class="token boolean">_</span> <span class="token operator">:=</span> k<span class="token punctuation">.</span><span class="token function">Spawn</span><span class="token punctuation">(</span>kernel<span class="token punctuation">.</span>ProcessSpec<span class="token punctuation">{</span>Role<span class="token punctuation">:</span> <span class="token string">"writer"</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+    <span class="token keyword">for</span> <span class="token boolean">_</span><span class="token punctuation">,</span> s <span class="token operator">:=</span> <span class="token keyword">range</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>kernel<span class="token punctuation">.</span>ProcessState<span class="token punctuation">{</span>
+        kernel<span class="token punctuation">.</span>StateRunning<span class="token punctuation">,</span> kernel<span class="token punctuation">.</span>StateBlocked<span class="token punctuation">,</span> kernel<span class="token punctuation">.</span>StateReady<span class="token punctuation">,</span>
+    <span class="token punctuation">}</span> <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token boolean">_</span><span class="token punctuation">,</span> err <span class="token operator">:=</span> k<span class="token punctuation">.</span><span class="token function">Transition</span><span class="token punctuation">(</span>p<span class="token punctuation">.</span>PID<span class="token punctuation">,</span> s<span class="token punctuation">)</span><span class="token punctuation">;</span> err <span class="token operator">!=</span> <span class="token boolean">nil</span> <span class="token punctuation">{</span>
+            t<span class="token punctuation">.</span><span class="token function">Fatalf</span><span class="token punctuation">(</span><span class="token string">"%s: %v"</span><span class="token punctuation">,</span> s<span class="token punctuation">,</span> err<span class="token punctuation">)</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">if</span> <span class="token boolean">_</span><span class="token punctuation">,</span> err <span class="token operator">:=</span> k<span class="token punctuation">.</span><span class="token function">Exit</span><span class="token punctuation">(</span>p<span class="token punctuation">.</span>PID<span class="token punctuation">,</span> kernel<span class="token punctuation">.</span>ExitStatus<span class="token punctuation">{</span>Code<span class="token punctuation">:</span> <span class="token number">0</span><span class="token punctuation">,</span> Reason<span class="token punctuation">:</span> <span class="token string">"done"</span><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span> err <span class="token operator">!=</span> <span class="token boolean">nil</span> <span class="token punctuation">{</span>
+        t<span class="token punctuation">.</span><span class="token function">Fatal</span><span class="token punctuation">(</span>err<span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+    <span class="token boolean">_</span><span class="token punctuation">,</span> err <span class="token operator">:=</span> k<span class="token punctuation">.</span><span class="token function">Transition</span><span class="token punctuation">(</span>p<span class="token punctuation">.</span>PID<span class="token punctuation">,</span> kernel<span class="token punctuation">.</span>StateRunning<span class="token punctuation">)</span>
+    <span class="token keyword">if</span> <span class="token operator">!</span>errors<span class="token punctuation">.</span><span class="token function">Is</span><span class="token punctuation">(</span>err<span class="token punctuation">,</span> kernel<span class="token punctuation">.</span>ErrInvalidTransition<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        t<span class="token punctuation">.</span><span class="token function">Fatalf</span><span class="token punctuation">(</span><span class="token string">"want ErrInvalidTransition, got %v"</span><span class="token punctuation">,</span> err<span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>To run it, put it in a file such as
+<code>internal/kernel/lifecycle_example_test.go</code>, in package <code>kernel_test</code>,
+importing <code>errors</code>, <code>testing</code> and <code>aos/internal/kernel</code>, and run <code>go test -run '^TestLifecycle$' ./internal/kernel</code>. Error handling for <code>New</code>
+and <code>Spawn</code> is elided. The refusal is checked with <code>errors.Is</code> because
+the kernel wraps <code>ErrInvalidTransition</code> in a more specific error,
+<code>ErrProcessAlreadyExited</code>. The event log afterward, read separately and
+trimmed to its fields, contains exactly the accepted changes:</p>
+<pre class="language-text"><code class="language-text">evt-000001  process.spawned     pid-000001  role=writer process={...}
+evt-000002  process.transition  pid-000001  state=running
+evt-000003  process.transition  pid-000001  state=blocked
+evt-000004  process.transition  pid-000001  state=ready
+evt-000005  process.exited      pid-000001  code=0 reason=done retryable=false</code></pre>
+<p>The spawn event carries the whole new record, elided here, because the
+log is what the table is rebuilt from. The rejected attempt to run again
+left no event. That absence is the evidence: the log records what the
+runtime accepted, not what a caller asked for.</p>
+<h2 id="limits">Limits</h2>
+<p>The process record answers &quot;what happened to this attempt.&quot; It does not
+answer every question the opening failure raises, and it has limits of
+its own.</p>
+<ul>
+<li><strong>The process record does not make retries safe on its own.</strong> The
+record says what state the first attempt is in, not what that attempt
+had already done. For the writer that timed out after writing
+<code>report.md</code>, the new PID tells the two attempts apart, and the first
+attempt's record says whether its exit was marked retryable. Whether
+the write landed is kept elsewhere, in the runtime's record of each
+tool call (Chapter 3). Here that record answers it, because the write
+finished before the model call stalled. A crash in the middle of a
+write can still leave it unknown.</li>
+<li><strong>&quot;Retryable&quot; is a recommendation, not a proof.</strong> The code that writes
+the exit record decides the flag. The record says whether the agent,
+the runtime or the engine decided, except for an exit written by <code>aos reap</code>, which has no origin, and the kernel stores each faithfully, but
+it cannot check any of them. A retryable exit can still be final: an
+exit with code 0, a closed chain, or an attempt already superseded is
+never recovered.</li>
+<li><strong>After a crash, a person has to step in.</strong> When the message bus, the
+model backend or artifact storage returns an error, the runtime still
+ends the process with an exit record. But if the kernel itself cannot
+be written, or <code>aos run</code> dies, live processes are left behind, and
+nothing continues the run on its own. Once the run is dead, the
+operator runs <code>aos reap</code> by hand to close what it left open with
+retryable exits, then <code>aos recover</code> to continue it from its last
+checkpoint, on the same host, if its records show it can be continued.
+Neither command touches a run that is still alive, and running <code>aos run</code> again starts a new run. Recovery is not automatic yet because a
+command that was halfway through when the run died could run a second
+time; Chapter 7 gives the details.</li>
+<li><strong>The process table is built for a few agents on one machine.</strong> That
+is what AOS targets today; large numbers of agents running together
+are not its focus. The store is a set of JSON files behind one
+advisory file lock, with no replication or consensus across machines.
+Every kernel operation that touches the store, reads included, takes
+that lock and reads the whole event log and table, and every change
+rewrites the log whole, so the work per operation grows with the run's
+history. Runs with many agents or long logs have not been measured.</li>
+<li><strong>Enforcement is left to Chapter 4.</strong> No code outside the kernel can
+write its records, but anything that can write the state directory
+directly can rewrite the JSON files. And a process record lists mounts
+and capabilities, but whether they constrain anything depends on
+checks at every tool call. Chapter 4's sandbox covers both.</li>
+</ul>
+<h2 id="the-portable-pattern">The portable pattern</h2>
+<blockquote>
+<p>Give every attempt its own runtime-assigned identity, keep its
+lifecycle in a small validated state machine, and end it through
+exactly one operation that writes an immutable exit record.</p>
+</blockquote>
+<p>In practice:</p>
+<ul>
+<li>Keep states few. Put the reason for a state in event data or in the
+artifact that will resume it.</li>
+<li>Route every path to &quot;done&quot; through one function, and make that
+function refuse to rewrite a finished record.</li>
+<li>Reserve your lifecycle event types for the runtime, and make the store
+unreachable except through it.</li>
+<li>Make retries new processes that point at the attempt they replace.</li>
+<li>Decide retries from structured exit records, never from parsing prose.</li>
+</ul>
+<h2 id="evidence">Evidence</h2>
+<p>The code is AOS
+<a href="https://github.com/phg1024/aos/tree/v0.1.21"><code>v0.1.21</code></a> (commit
+1ed9786). The kernel is in
+<a href="https://github.com/phg1024/aos/tree/v0.1.21/internal/kernel"><code>internal/kernel/</code></a>,
+recovery in
+<a href="https://github.com/phg1024/aos/blob/v0.1.21/internal/runtime/runtime.go"><code>internal/runtime/runtime.go</code></a>,
+and the engine's restart policy in
+<a href="https://github.com/phg1024/aos/blob/v0.1.21/internal/agentflow/restart.go"><code>internal/agentflow/restart.go</code></a>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Status</th>
+<th>Tests and probes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Only the runtime changes state, along legal transitions</td>
+<td>Implemented</td>
+<td><code>TestKernelSpawnTransitionExitAndPersistence</code>, <code>TestInvalidTransitionRejected</code>, <code>TestLogEventRejectsKernelReservedTypes</code>; the compiler keeps the store unexported</td>
+</tr>
+<tr>
+<td>2. Only <code>Exit</code> reaches <code>exited</code>, and it always writes a record</td>
+<td>Implemented</td>
+<td><code>TestTransitionCannotReachOrLeaveExited</code>, <code>TestSchedulerRecordsExitWhenRunnerOmitsStatus</code> (the scheduler, a first-in, first-out run queue that only tests use, records a non-retryable exit when a test runner says <code>exited</code> without a status)</td>
+</tr>
+<tr>
+<td>3. A recorded exit is not replaced by a different one</td>
+<td>Implemented</td>
+<td><code>TestExitIsTerminal</code>, <code>TestSchedulerKeepsExitRecordedByRunner</code></td>
+</tr>
+<tr>
+<td>An exit's origin is recorded and survives a crash</td>
+<td>Implemented</td>
+<td><code>TestExitOriginIsRecordedAndReplayed</code>, <code>TestAHealedExitKeepsEveryField</code></td>
+</tr>
+<tr>
+<td>4. A retry is a new process, linked to the one it replaces</td>
+<td>Implemented</td>
+<td><code>TestTransientChildRestartsFromCheckpoint</code>, <code>TestAgentRuntimeCanRecoverRetryableProcessFromCheckpoint</code>; the rest in Chapter 7</td>
+</tr>
+<tr>
+<td>A parent that waits for a delegation does not start a second copy of a live child</td>
+<td>In code, untested for a running child; tested for a child blocked for another reason</td>
+<td><code>TestARepeatDelegationRefusesAChildBlockedOnSomethingElse</code></td>
+</tr>
+<tr>
+<td>A canceled delegated child exits with code 130, and its parent can resume</td>
+<td>Implemented</td>
+<td><code>TestEngineDelegateHandlerCancelLeavesParentResumable</code></td>
+</tr>
+<tr>
+<td>A waiting child is parked, then answered or abandoned</td>
+<td>Implemented</td>
+<td><code>TestWaitingChildIsAnsweredAndResumed</code>, <code>TestParkedChildIsAbandonedWhenItsLeadExits</code></td>
+</tr>
+<tr>
+<td>The tested infrastructure errors end the process with an exit while the kernel can be written; leftovers can be reaped</td>
+<td>Implemented</td>
+<td><code>TestInfrastructureFailuresCloseTheProcess</code>, <code>TestKernelFailureIsReapable</code></td>
+</tr>
+<tr>
+<td>A turn can end at a checkpoint without ending the process</td>
+<td>Implemented</td>
+<td><code>TestExitEndsTurnKeepsTheProcess</code></td>
+</tr>
+<tr>
+<td>The lifecycle test in this chapter</td>
+<td>Demonstrated</td>
+<td>Passes against <code>v0.1.21</code> when placed in <code>internal/kernel</code>, with the event log shown; not part of the AOS suite</td>
+</tr>
+<tr>
+<td><code>Kernel.Block</code> records what a process waits for; a repeat delegation resumes a child waiting for an answer, refuses other recorded reasons, and treats an unrecorded one as a wait for an answer</td>
+<td>Implemented</td>
+<td><code>TestBlockRecordsWhatTheProcessWaitsFor</code>, <code>TestARepeatDelegationResumesAChildWaitingForAnAnswer</code>, <code>TestARepeatDelegationRefusesAChildBlockedOnSomethingElse</code>, <code>TestARepeatDelegationTreatsAnUnrecordedBlockAsBefore</code></td>
+</tr>
+<tr>
+<td>A held lease is refused, never waited on</td>
+<td>Implemented</td>
+<td><code>TestScenarioRunnerParallelRefactor</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How it got here.</strong> By <code>v0.1.0</code> (commit <code>76710c0</code>), review had found
+and closed four bypasses while this chapter was being written. A second
+<code>Exit</code> replaced the first record, and the scheduler's error path reached
+that bypass by recording a retryable exit over a worker's non-retryable
+one. <code>Transition(pid, exited)</code> stored an exited process with no record,
+which <code>Await</code> called not exited and <code>Exit</code> refused to close. <code>LogEvent</code>
+accepted <code>process.</code> events. And because the store was exported, code
+outside the kernel could write a forged exit or a forged <code>process.</code>
+event straight into the files. Retries were first a small supervisor
+that spawned a fresh process with <code>retry_of</code> in its metadata; nothing
+that ran real agents used it, and <code>v0.1.3</code> replaced it with the engine's
+restart policy (Chapter 7). Agent-chosen exits already carried the
+origin <code>agent</code> in <code>v0.1.0</code>; the labels <code>runtime</code> and <code>engine</code> arrived in
+<code>v0.1.9</code>. An exit recorded by <code>aos reap</code> still leaves the origin empty.
+Until <code>v0.1.21</code> a blocked process did not say what it waited for: the
+engine took any blocked child to be waiting for an answer, and a
+blocking lease acquire, used only by tests and a scripted demo, could
+block a process too. <code>v0.1.21</code> records the reason and removes that
+acquire; the same release keeps an exit's class when a crash is healed.</p>
+<h2 id="next">Next</h2>
+<p>A process record says that the writer's first attempt ended, how, and
+whether the exit was marked retryable. It does not say whether its write
+to <code>report.md</code> landed, what it saw before it stopped, or how a new
+attempt could pick up where it left off.</p>
+<p>The answers lie in the data around a process: its working context, its
+checkpoints, its events, and the artifacts it leaves behind. The next
+chapter separates them.</p>
+
+  </article>
+  <div class="pager" role="navigation" aria-label="Book pages">
+    <a class="prev" href="/book/01-agents-need-a-runtime/"><span class="dir">← Previous</span><span class="t">Chapter 1: Agents Need a Runtime, Not a Bigger Prompt</span></a>
+    <a class="next coming" href="/book/#contents"><span class="dir">Coming</span><span class="t">Chapter 3, coming soon</span><span class="sub">Back to the contents</span></a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Peihong Guo</span>
+      <span class="links">
+        <a href="/book/">The book</a>
+        <a href="/book/#contents">Contents</a>
+        <a href="/">Home</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
