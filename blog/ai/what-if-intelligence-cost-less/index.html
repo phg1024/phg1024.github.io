@@ -1,0 +1,376 @@
+<!doctype html><html lang="en" data-site-layout="base" data-alt="/blog/ai/what-if-intelligence-cost-less/zh/">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link rel="expect" href="#scripts-ready" blocking="render">
+ <style>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+ </style>
+ <script>
+  // The transition is for the hop into or out of the gallery, where the panel changes size
+  // (792px to 1148px wide); between two ordinary pages it is skipped, here on the way out.
+  // Only start a transition towards a page that will accept it. The standalone demos under
+  // /projects/<demo>/ and the redirect shims have no opt-in, and Chrome then rejects the
+  // transition inside the destination page, where nothing can catch it. Skip it here, on the
+  // way out, unless the destination is one of the pages built from this layout (the list is
+  // generated at build time). Any other cancellation (a navigation interrupting a running
+  // transition) rejects promises nobody awaits; mark those handled on both sides.
+  (function () {
+    var animated = ["/test/2013/12/04/Migrating.html","/image/processing/2014/01/04/ImageProcJS1.html","/image/processing/2014/01/05/ImageProcJS2.html","/image/processing/2014/02/24/ImageProcJS3.html","/image/processing/2014/02/26/ImageProcJS4.html","/boost/2015/11/05/BoostGraph.html","/bread/basic-bread/","/blog/ai/dreamfusion/","/bread/potato-bread/","/bread/banana-bread/","/bread/toast-bread/","/bread/rye-bread/","/bread/banana-bun/","/blog/programming/async/","/blog/ai/3d_gaussian_splitting/","/blog/ai/facial-keypoint-diffusion/","/programming/2026/04/22/site-redesign.html","/blog/programming/aos-agent-os/","/blog/programming/raytracer-refactor/","/blog/programming/raytracer-caustics/","/blog/ai/jarvis-architecture/","/blog/ai/qwen-intel-arc-vllm/","/blog/programming/home-automation/","/blog/ai/wukong-and-friends/","/blog/ai/qwen38-27b-arc-b70/","/blog/ai/strata-b70-page-reclaim/","/blog/ai/wukong-and-friends-update/","/blog/ai/quota-float/","/blog/programming/print-color-proxy/","/blog/programming/pynq-kvm/","/blog/programming/pynq-kvm-fpga/","/blog/ai/mywisper/","/blog/ai/mywisper-correction/","/blog/programming/ender-klipper/","/blog/ai/cadabra/","/blog/ai/cadabra-jarvis/","/blog/ai/agent-keypad/","/blog/ai/agent-keypad-case/","/blog/ai/agent-keypad-plugged-in/","/blog/ai/cadabra-windows/","/blog/ai/cadabra-airpods/","/blog/programming/bose-airplay/","/blog/programming/rower-watch/","/blog/ai/aos-metal-rasterizer/","/blog/programming/air-quality/","/blog/ai/the-agent-runtime/","/blog/ai/agent-keypad-v2-board/","/blog/ai/agent-keypad-assembled/","/blog/ai/2026-in-review/","/blog/ai/what-if-intelligence-cost-less/","/about/","/blog/ai/what-if-intelligence-cost-less/zh/","/bread/","/gallery/","/gallery/alaska/","/gallery/california/","/gallery/texas/","/gallery/uk/","/","/privacy/","/projects/fractal/","/projects/imageprocjs/","/projects/","/projects/minesweeper/","/projects/raytracer/","/tag/ai/","/tag/graphics/","/tag/doodling/","/tag/home-lab/","/tag/agents/","/tag/hardware/","/tag/local-inference/","/tag/web/","/tag/image-processing/","/tag/rendering/","/tag/ml-research/","/tag/wukong-and-friends/","/writing/","/"];
+    function handled(event) {
+      var vt = event.viewTransition;
+      if (!vt) return;
+      [vt.ready, vt.updateCallbackDone, vt.finished].forEach(function (p) {
+        if (p && p.catch) p.catch(function () {});
+      });
+    }
+    window.addEventListener('pageswap', function (event) {
+      handled(event);
+      if (!event.viewTransition) return;
+      var entry = event.activation && event.activation.entry;
+      var to = entry && entry.url ? new URL(entry.url) : null;
+      var path = to && to.origin === location.origin ? to.pathname.replace(/index\.html$/, '') : null;
+      var gallery = function (p) { return p.indexOf('/gallery/') === 0; };
+      if (!path || animated.indexOf(path) < 0 || gallery(path) === gallery(location.pathname)) {
+        event.viewTransition.skipTransition();
+      }
+    });
+    window.addEventListener('pagereveal', handled);
+
+    // One container that resizes (proto-extra.css). On both sides of the hop, give the panel's
+    // on-screen children their own nested groups; on the new page, hand the panel's look to
+    // the transition group, which draws the container while it changes size.
+    var nested = window.CSS && CSS.supports && CSS.supports('view-transition-group: nearest');
+    function panel() {
+      return document.querySelector('.site-main > .content-page, .site-main > .blog-content');
+    }
+    function markVisibleChildren(card) {
+      var marked = [];
+      var h = window.innerHeight;
+      Array.prototype.forEach.call(card.children, function (child) {
+        var r = child.getBoundingClientRect();
+        if (r.height > 0 && r.bottom > 0 && r.top < h) {
+          child.classList.add('vt-card-item');
+          marked.push(child);
+        }
+      });
+      return marked;
+    }
+    function lendPanelLook(card) {
+      var s = getComputedStyle(card);
+      var rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--vt-card-bg-color', s.backgroundColor);
+      rootStyle.setProperty('--vt-card-bg-image', s.backgroundImage);
+      rootStyle.setProperty('--vt-card-border', s.borderTopWidth + ' ' + s.borderTopStyle + ' ' + s.borderTopColor);
+      rootStyle.setProperty('--vt-card-radius', s.borderTopLeftRadius);
+      rootStyle.setProperty('--vt-card-shadow', s.boxShadow);
+      rootStyle.setProperty('--vt-card-backdrop', s.backdropFilter || 'none');
+    }
+    window.addEventListener('pageswap', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (card) markVisibleChildren(card);
+    });
+    window.addEventListener('pagereveal', function (event) {
+      var card = nested && event.viewTransition && panel();
+      if (!card) return;
+      var marked = markVisibleChildren(card);
+      lendPanelLook(card);
+      event.viewTransition.finished.finally(function () {
+        marked.forEach(function (el) { el.classList.remove('vt-card-item'); });
+      });
+    });
+  })();
+ </script>
+ <script>
+  (function () {
+     var savedTheme = localStorage.getItem('site-theme') || 'minimalist';
+     document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+ </script>
+ <script>
+  // The interface language (see "The interface in two languages" in eleventy.config.js): the
+  // reader's choice from the Language menu, else the browser's language. It is set here, before
+  // the first paint, so the page never shows in the wrong language first.
+  //  - A post's Chinese version (<html lang="zh-Hans">) is a Chinese page whatever the setting.
+  //  - A post that has a Chinese version (data-alt) hands a Chinese reader over to it.
+  (function () {
+    var root = document.documentElement;
+    var pageIsChinese = root.lang.indexOf('zh') === 0;
+    var saved = null;
+    try { saved = localStorage.getItem('site-lang'); } catch (e) {}
+    var want = (saved === 'zh' || saved === 'en') ? saved : (/^zh\b/i.test(navigator.language || '') ? 'zh' : 'en');
+    var alt = root.getAttribute('data-alt');
+    if (pageIsChinese) want = 'zh';
+    else if (want === 'zh' && alt) location.replace(alt + location.hash);
+    root.setAttribute('data-ui', want);
+    // Chinese text needs its own font in the Ink theme; only readers who see Chinese load it.
+    if (want === 'zh' && !pageIsChinese) document.write('<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..700&display=swap" rel="stylesheet">');
+  })();
+ </script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+ <title>What If Intelligence Cost Less? | Peihong Guo</title>
+ <meta name="description" content="Is it worth building software for just one person?">
+ <meta name="google-site-verification" content="3k8_xv-LO6SEP4WByxUQi_u4AAJXbmzHqbrOnKQ-xg4">
+ <link rel="canonical" href="https://phg1024.github.io/blog/ai/what-if-intelligence-cost-less/">
+ <link rel="alternate" hreflang="en" href="https://phg1024.github.io/blog/ai/what-if-intelligence-cost-less/">
+ <link rel="alternate" hreflang="zh-Hans" href="https://phg1024.github.io/blog/ai/what-if-intelligence-cost-less/zh/">
+ <link rel="alternate" hreflang="x-default" href="https://phg1024.github.io/blog/ai/what-if-intelligence-cost-less/">
+ <link rel="alternate" type="application/atom+xml" title="Peihong Guo: writing" href="https://phg1024.github.io/feed.xml">
+ <meta property="og:site_name" content="Peihong Guo">
+ <meta property="og:type" content="article">
+ <meta property="og:locale" content="en_US">
+ <meta property="og:title" content="What If Intelligence Cost Less? | Peihong Guo">
+ <meta property="og:description" content="Is it worth building software for just one person?">
+ <meta property="og:url" content="https://phg1024.github.io/blog/ai/what-if-intelligence-cost-less/">
+ <meta property="og:image" content="https://phg1024.github.io/images/covers/what-if-intelligence-cost-less.jpg">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="What If Intelligence Cost Less? | Peihong Guo">
+ <meta name="twitter:description" content="Is it worth building software for just one person?">
+ <meta name="twitter:image" content="https://phg1024.github.io/images/covers/what-if-intelligence-cost-less.jpg">
+ <meta property="article:published_time" content="2027-01-01T00:00:00.000Z">
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+ <link rel="stylesheet" href="/styles/proto.css">
+ 
+<script async src="/js/ga.js" data-ga-id="G-D20F5RT2LN"></script>
+
+</head><body class="proto">
+<canvas class="theme-backdrop" aria-hidden="true"></canvas>
+<canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
+<a class="skip-to-content" href="#main-content"><span data-l="en">Skip to content</span><span data-l="zh" lang="zh-Hans">跳到正文</span></a>
+<div class="site-shell">
+ <header class="site-header">
+  <div class="site-header__inner">
+   <a class="site-brand" href="/">
+    <span class="site-brand__name">Peihong Guo</span>
+    <span class="site-brand__tag"><span data-l="en">AI · Graphics · Doodling</span><span data-l="zh" lang="zh-Hans">AI · 图形学 · 折腾</span></span>
+   </a>
+   <nav class="site-nav" aria-label="Primary navigation" data-zh-aria-label="主导航">
+    <a class="site-nav__link is-active" href="/writing/"><span data-l="en">Writing</span><span data-l="zh" lang="zh-Hans">文章</span></a>
+    <a class="site-nav__link" href="/projects/"><span data-l="en">Projects</span><span data-l="zh" lang="zh-Hans">项目</span></a>
+    <a class="site-nav__link" href="/gallery/"><span data-l="en">Photos</span><span data-l="zh" lang="zh-Hans">照片</span></a>
+    <a class="site-nav__link" href="/about/"><span data-l="en">About</span><span data-l="zh" lang="zh-Hans">关于</span></a>
+   </nav><ul class="proto-rail__tags" aria-label="Browse by area" data-zh-aria-label="按领域浏览">
+    <li><a class="proto-rail__tag" href="/tag/ai/">AI <span class="proto-rail__count">26</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/graphics/"><span data-l="en">Graphics</span><span data-l="zh" lang="zh-Hans">图形学</span> <span class="proto-rail__count">6</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span> <span class="proto-rail__count">12</span></a></li>
+   </ul>
+   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic" data-zh-aria-label="按主题浏览">
+    <li><a class="proto-rail__tag" href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span> <span class="proto-rail__count">14</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/agents/"><span data-l="en">Agents</span><span data-l="zh" lang="zh-Hans">Agent</span> <span class="proto-rail__count">13</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/hardware/"><span data-l="en">Hardware</span><span data-l="zh" lang="zh-Hans">硬件</span> <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/local-inference/"><span data-l="en">Local inference</span><span data-l="zh" lang="zh-Hans">本地推理</span> <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/web/">Web <span class="proto-rail__count">9</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/image-processing/"><span data-l="en">Image processing</span><span data-l="zh" lang="zh-Hans">图像处理</span> <span class="proto-rail__count">5</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/rendering/"><span data-l="en">Rendering</span><span data-l="zh" lang="zh-Hans">渲染</span> <span class="proto-rail__count">4</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/ml-research/"><span data-l="en">ML research</span><span data-l="zh" lang="zh-Hans">机器学习研究</span> <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/"><span data-l="en">Wukong &amp; Friends</span><span data-l="zh" lang="zh-Hans">悟空和朋友们</span> <span class="proto-rail__count">2</span></a></li>
+   </ul><div class="proto-rail__theme"><div class="lang-switch" role="group" aria-label="Language" data-zh-aria-label="语言">
+       <button class="lang-switch__btn" type="button" data-lang="en" lang="en">EN</button>
+       <button class="lang-switch__btn" type="button" data-lang="zh" lang="zh-Hans">中文</button>
+     </div>
+     <label class="theme-toggle" for="theme-toggle">
+       <span class="theme-toggle__label"><span data-l="en">Theme</span><span data-l="zh" lang="zh-Hans">主题</span></span>
+       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme" data-zh-aria-label="选择主题">
+     <option value="minimalist" data-zh="水墨">Ink</option>
+     <option value="cyberpunk" data-zh="赛博朋克">Cyberpunk</option>
+     <option value="matrix" data-zh="黑客帝国">Matrix</option>
+     <option value="industrial" data-zh="工业">Industrial</option>
+     <option value="win31" data-zh="Windows 3.1">Windows 3.1</option>
+     </select>
+     </label>
+   </div>
+  </div>
+ </header>
+
+ <main class="site-main" id="main-content" role="main">
+  
+<div class="blog-content">
+      <style>
+         .comparison-container {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+         }
+         .comparison-item {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+         }
+         .comparison-image {
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+         }
+         .comparison-label {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+         }
+         @media (max-width: 767px) {
+            .comparison-container {
+               flex-direction: column;
+            }
+         }
+      </style>
+      <div class="blog-content__inner"><h1>What If Intelligence Cost Less?</h1><p class="blog-post__subtitle">Is it worth building software for just one person?</p><p class="blog-post__date"><span data-l="en">Jan 1, 2027</span><span data-l="zh" lang="zh-Hans">2027年1月1日</span> <span class="blog-post__lang">· <a href="/blog/ai/what-if-intelligence-cost-less/zh/" lang="zh-Hans" hreflang="zh-Hans" rel="alternate" data-set-lang="zh">中文</a></span></p><div class="post-cover cover-art" style="--cover: url(/images/covers/what-if-intelligence-cost-less.jpg); --cover-cyberpunk: url(/images/covers/cyberpunk/what-if-intelligence-cost-less.jpg); --cover-matrix: url(/images/covers/matrix/what-if-intelligence-cost-less.jpg); --cover-industrial: url(/images/covers/industrial/what-if-intelligence-cost-less.jpg); --cover-win31: url(/images/covers/win31/what-if-intelligence-cost-less.jpg)" aria-hidden="true"></div>
+<p>One of my favorite things to do with an AI agent these days is to ask it to try something I’m fairly sure won’t work.</p>
+<p>Every now and then, I get a faster system.</p>
+<p>I spent a good part of last year figuring out how to use agents to speed up AI systems. I can point one at a training pipeline and leave it to dig through traces, find bottlenecks and try a few changes. By the time I check back, the experiments are often done. What I want to know is how many samples per second we’re getting, where we could still pick up speed and roughly how much.</p>
+<p>It’s easy to say “Go ahead and try it” when I don’t have to spend the afternoon setting up the experiment. Would I be so quick to say it if I had to pay for the compute myself?</p>
+<h2>A bad idea or just a lot of work?</h2>
+<p>When I had to make every change and run every experiment myself, I’d open a trace and immediately start crossing things off in my head. I’ve seen this one before. That one’s going to be a pain to implement. This other one might help a little, but there goes my afternoon.</p>
+<p>For years I called that engineering intuition. Some of it was. Some of it, I’ve come to realize, was a fairly elaborate estimate of how I’d like to spend my afternoon.</p>
+<p>Take a gap in a GPU trace. Say I suspect the GPU is waiting for the next batch of training data. I might start by looking at how many workers the data loader is using and how far ahead they’re prefetching. Both are easy to change.</p>
+<p>What about the way the samples are laid out on disk? I’m already doing the math in my head. How much data would I have to rewrite? How long would that take? I’ll probably try a few other things first.</p>
+<p><a href="/images/blog/what-if-intelligence-cost-less/gpu.png"><img src="/images/blog/what-if-intelligence-cost-less/gpu-web.jpg" alt="The agent traces a gap in GPU activity to the layout of samples on disk, then checks the trace again."></a></p>
+<p>Suppose an agent takes a representative subset of the data, lays out the samples two different ways and reads them in the same order. Does the next batch arrive any sooner? If so, try a training run with the new layout. Does the gap shrink? More importantly, do we actually train on more samples per second?</p>
+<p>My math was fine. I’d just done it a little too early. Rewriting the entire dataset would take a while. A small sample might be enough to tell me whether it was worth the trouble.</p>
+<p>I still think some of those ideas are long shots. These days, before I cross one off the list, I try to ask myself one more question.</p>
+<p><strong>What’s the cheapest experiment that would change my mind?</strong></p>
+<p>That depends on whose time I’m counting. Spend a few hours writing code and run it ten times to get one reliable number by midnight? I’ll probably pass. Have an agent do it and give me the number in the morning? <strong>“Sure, give it a shot.”</strong></p>
+<h2>Who decides what to try next?</h2>
+<p>Suppose the experiment finishes at three in the morning. The reads are faster. Training is exactly as slow as it was before.</p>
+<p>Does the agent really have to wait for me to wake up and say, “Take another look”?</p>
+<p>Suppose, for the moment, that the agent is smart enough to follow up on its own and has all the compute it wants. I’d expect it to go back to the trace. Was the batch ready well before the GPU needed it? If prefetching already hid the cost of the reads, faster reads won’t help.</p>
+<p>So what <em>was</em> holding up the next kernel? I’d want the agent to follow that lead. I’d be quite happy to wake up to a good explanation of why my idea didn’t work.</p>
+<p>In <a href="/blog/ai/aos-metal-rasterizer/">a graphics experiment</a> with AOS, my agent runtime, I left it to four agents to decide what to optimize next. Their job was to port a CPU rasterizer to Metal and draw the Stanford bunny as fast as possible while matching a reference image within a specified tolerance.</p>
+<p>By the second round, a frame took 1.86 milliseconds. The GPU was busy for just 0.46 milliseconds. The other 1.4 went to preparing the work on the CPU, submitting it to the GPU in several batches and copying the image back.</p>
+<p>In the next round, the agents put all the GPU work into a single command buffer and submitted it once. The GPU wrote the image straight into memory the CPU could read. The agents also changed how they built the list of triangles for each tile, so the GPU could skip a kernel that computed a prefix sum. The whole frame took 0.43 milliseconds. A round earlier, the GPU alone would still have been working on the bunny.</p>
+<p>In my benchmark, the clock kept running until the CPU could read the finished image. If I’d timed only the GPU, the agents could have saved all 1.4 milliseconds without changing the score. I doubt they’d have bothered.</p>
+<p>I’d been awfully careful about timing the bunny. There was one thing I hadn’t added up, though. How much compute had the four agents spent to save me a little over a millisecond per frame?</p>
+<h2>What if I’m paying for the compute?</h2>
+<p>The bunny experiment used two machines. My Mac did the rendering. A GPU server at home ran the model all four agents shared. What if I only had the Mac?</p>
+<p>It takes me a lot less work to set up an experiment now. It can still take just as much compute to run it. And now I have to run the agent, too.</p>
+<p>With everything running on that Mac, I’d want the model to take a break while I’m timing the kernel it’s helping me optimize. Even then, it’s taking up memory. Would a smaller model leave enough room for both? Sometimes a little program could answer the next question and save me a model call altogether.</p>
+<p>I spend a lot of time figuring out how to make programs run faster on the same hardware. I rarely stop to work out what it costs me to say “Go ahead and try it.” That’s quite a luxury.</p>
+<p>I’d hesitate if I had to buy another GPU or pay for a night’s worth of calls to a frontier model. How many more people could try this if the computer they already owned was enough?</p>
+<p><strong>What would it take for people to produce the intelligence they need on their own computers?</strong></p>
+<p>I’d quite like to see how much of this I can put together on the computer I already own. I could swap models, plug in my own tools and reuse the tests and little programs I’ve built along the way.</p>
+<p>But when it comes to improving software for my own use, the things I’d most like to change might work just fine for everyone else.</p>
+<p>Is it still worth the effort?</p>
+<h2>What kind of software do we actually need?</h2>
+<p><strong>I’ve come to see software as a way of mass-producing intelligence.</strong></p>
+<p>Someone figures out how to solve a problem and writes the solution down in code. Millions of people can then benefit from that work at a price they can afford.</p>
+<p>This has worked remarkably well for decades. But as anyone who’s built software knows, the more users you have, the harder it gets to satisfy everyone.</p>
+<p>One person uses a feature a hundred times a day. Someone else would be happier if it didn’t even show up in the menu.</p>
+<p>You can always make it an option. Do that a few hundred times and you may need a small team just to design the settings page.</p>
+<p>We’ve always been able to write custom software for one person. Most of us couldn’t afford to have it done.</p>
+<p>Last year I had AI help me write a dictation app of my own, <a href="/blog/ai/cadabra/">Cadabra</a>.</p>
+<p>I’d tried quite a few dictation apps with disappointing results. A few models worked very well, but I had to send my audio to the cloud. Voice recordings can be sensitive. I’d rather keep mine on my computer.</p>
+<p>Cadabra does all the transcription and correction on my Mac. It also remembers words I’ve corrected. The first one it learned was 支撑 (supports). I was talking about a 3D print, and Cadabra had heard 职称 (job title). The two sound almost identical in Mandarin. After a while, I could tell the transcriptions were getting better.</p>
+<p><a href="/images/blog/what-if-intelligence-cost-less/cadabra.png"><img src="/images/blog/what-if-intelligence-cost-less/cadabra-web.jpg" alt="Cadabra corrects 职称 (job title) to 支撑 (supports). A red line points to the supports under the front paws of a 3D-printed rabbit."></a></p>
+<p>There’s something else I’ve wanted to try ever since I built Cadabra. Could it figure out for itself which model to run and how best to use my old recordings? I’d like it to try a few things and then check its work on fresh recordings. Would I have fewer words to fix?</p>
+<p>I doubt anyone else wants a copy of Cadabra tuned to my voice. What might be worth sharing is the ability to run those experiments on your own computer, with your own recordings.</p>
+<p>I’ve come to think that <strong>intelligence is at the heart of software.</strong></p>
+<p>We used to have to work out in advance how to solve a problem and write a program to do it. AI can already solve many of these problems directly. As we get closer to AGI, I think it could gradually replace most of the software we use today.</p>
+<p>I can imagine a future where much of the software we use is generated on demand. A program might be used once and thrown away, or kept and refined over time. Since it’s written for a particular person solving a particular problem, personalization comes naturally.</p>
+<p><strong>Which software engineering problems will still be worth putting serious effort into?</strong></p>
+<p>The one I keep coming back to is efficiency.</p>
+<p>A few hundred engineers can spend a year building an application and spread the cost across tens of millions of users. The math changes when each person’s computer is writing code and running experiments just for them.</p>
+<p>If I had to rent a few dozen GPUs for a week to train a model to understand my accent a little better, I’d have to think pretty hard about how much I’d pay to correct a few misheard words.</p>
+<p>In fact, one reason I could afford to build Cadabra in the first place is that I get a lot of compute for what I pay the AI companies each month. It’s a pretty good deal.</p>
+<p>Still, I’m curious. If I let the Mac on my desk spend the night experimenting with my old recordings, how many fewer words would I have to fix in the morning?</p>
+<p>In 2027, I’d like to see how far I can get with an AI agent on a computer most of us can afford.</p>
+<p><strong>Maybe I’m the only person in the world who wants a particular problem solved. I hope one day that’s reason enough to solve it.</strong></p>
+
+      <footer class="post-meta">
+        <p class="post-box post-meta__tags"><span data-l="en">Filed under</span><span data-l="zh" lang="zh-Hans">归类于</span> <a href="/tag/ai/">AI</a> · <a href="/tag/agents/"><span data-l="en">Agents</span><span data-l="zh" lang="zh-Hans">Agent</span></a> · <a href="/tag/local-inference/"><span data-l="en">Local inference</span><span data-l="zh" lang="zh-Hans">本地推理</span></a></p>
+        <div class="post-box post-meta__related">
+          <p class="post-meta__label"><span data-l="en">Related</span><span data-l="zh" lang="zh-Hans">相关文章</span></p>
+          <ul class="post-related">
+            <li><a href="/blog/ai/aos-metal-rasterizer/">AOS Update: Four Agents Take the Bunny to the GPU</a><span class="post-related__when"><span data-l="en">Dec 8, 2026</span><span data-l="zh" lang="zh-Hans">2026年12月8日</span></span></li>
+            <li><a href="/blog/ai/cadabra-jarvis/">Hold a Key and Talk to Jarvis</a><span class="post-related__when"><span data-l="en">Nov 19, 2026</span><span data-l="zh" lang="zh-Hans">2026年11月19日</span></span></li>
+            <li><a href="/blog/ai/jarvis-architecture/">Building Jarvis: A Local Voice Assistant with Android and Hermes</a><span class="post-related__when"><span data-l="en">Oct 6, 2026</span><span data-l="zh" lang="zh-Hans">2026年10月6日</span></span></li>
+          </ul>
+        </div>
+        <nav class="post-box post-pager post-meta__chrono" aria-label="Older and newer posts" data-zh-aria-label="上一篇和下一篇"><a class="post-pager__prev" href="/blog/ai/2026-in-review/"><span class="post-pager__label">← <span data-l="en">Older</span><span data-l="zh" lang="zh-Hans">上一篇</span></span>2026: Building the Things That Build Things</a>
+        </nav>
+      </footer><section class="post-comments is-loading" id="comments" aria-label="Comments" data-zh-aria-label="评论"><p class="post-comments__loading" role="status">
+          <span class="comments-loader" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="post-comments__loading-text"><span data-l="en">Loading comments…</span><span data-l="zh" lang="zh-Hans">正在加载评论…</span></span>
+        </p>
+        <div class="giscus"></div>
+        <noscript><p class="post-comments__note"><span data-l="en">Comments need JavaScript. They are GitHub Discussions, shown here by giscus.</span><span data-l="zh" lang="zh-Hans">评论需要 JavaScript。评论放在 GitHub Discussions 里，由 giscus 显示在这里。</span></p></noscript>
+      </section>
+      <script>
+        (function () {
+          var root = document.documentElement;
+          var files = { minimalist: 'ink', cyberpunk: 'cyberpunk', matrix: 'matrix', industrial: 'industrial', win31: 'win31' };
+          // giscus fetches the stylesheet itself, from its own https page, so it needs an https
+          // address: this site when it is served that way, else (a preview on the LAN or on
+          // this machine) the live site's copy, which shows a change only once it is deployed.
+          var here = location.protocol === 'https:';
+          var look = function () {
+            return (here ? location.origin : "https://phg1024.github.io") + '/styles/giscus/' + (files[root.getAttribute('data-theme')] || 'ink') + '.css';
+          };
+          var s = document.createElement('script');
+          s.src = 'https://giscus.app/client.js';
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          var set = {
+            repo: 'phg1024/phg1024.github.io', 'repo-id': 'MDEwOlJlcG9zaXRvcnkxMjkzMTI4Mg==',
+            category: 'Announcements', 'category-id': 'DIC_kwDOAMVQ0s4C7kuQ',
+            mapping: 'specific', term: "/blog/ai/what-if-intelligence-cost-less/", strict: '1',
+            'reactions-enabled': '1', 'emit-metadata': '1', 'input-position': 'top', loading: 'lazy',
+            theme: look(), lang: root.getAttribute('data-ui') === 'zh' ? 'zh-CN' : 'en'
+          };
+          Object.keys(set).forEach(function (k) { s.setAttribute('data-' + k, set[k]); });
+          document.querySelector('.post-comments .giscus').after(s);
+          // Our loading animation stays until giscus reports the thread (emit-metadata) or that
+          // the post has none yet ("Discussion not found", which it sends as an error); ten
+          // seconds after its frame first speaks, show whatever it has.
+          var box = document.getElementById('comments');
+          var done = function () { box.classList.remove('is-loading'); };
+          var waiting = null;
+          window.addEventListener('message', function (event) {
+            if (event.origin !== 'https://giscus.app' || !event.data || typeof event.data !== 'object' || !event.data.giscus) return;
+            if (event.data.giscus.discussion || event.data.giscus.error) done();
+            else if (!waiting) waiting = setTimeout(done, 10000);
+          });
+          s.onerror = done;
+          // Follow the Theme menu without reloading the thread.
+          new MutationObserver(function () {
+            var frame = document.querySelector('iframe.giscus-frame');
+            if (frame && frame.contentWindow) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: look() } } }, 'https://giscus.app');
+          }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script></div>
+</div>
+
+
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+         },
+        svg: {
+            fontCache: 'global'
+         }
+     };
+</script>
+
+ </main>
+
+ <footer class="site-footer">
+  <div class="site-footer__inner">
+   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2027</span> Peihong Guo</p>
+   <nav class="site-footer__links" aria-label="Footer navigation" data-zh-aria-label="页脚导航">
+    <a class="site-footer__link" href="/privacy/"><span data-l="en">Privacy</span><span data-l="zh" lang="zh-Hans">隐私</span></a>
+   </nav>
+  </div>
+ </footer>
+</div>
+
+
+<script src="/js/lang.js"></script>
+<script src="/js/main.js"></script>
+<span id="scripts-ready" hidden></span>
+
+</body>
+</html>

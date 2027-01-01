@@ -62,8 +62,18 @@ main {
   line-height: 1.6;
   color: var(--site-text);
 }
+/* The first load is covered by the page's own animation (blog-post.njk). What giscus shows for
+   later waits inside the frame: a plain pulse in the theme's colours, no octocat. */
 main .gsc-loading-image {
-  background-image: url(https://github.githubassets.com/images/mona-loading-default.gif);
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: var(--site-avatar-radius, 50%);
+  background: var(--site-accent);
+  animation: site-pulse 1.1s ease-in-out infinite;
+}
+@keyframes site-pulse {
+  0%, 100% { transform: scale(0.5); opacity: 0.35; }
+  50% { transform: scale(1); opacity: 1; }
 }
 
 /* Type: the page's own faces, in every control. */

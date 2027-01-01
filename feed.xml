@@ -5,8 +5,80 @@
   <link href="https://phg1024.github.io/feed.xml" rel="self"/>
   <link href="https://phg1024.github.io/"/>
   <id>https://phg1024.github.io/</id>
-  <updated>2026-12-28T00:00:00.000Z</updated>
+  <updated>2027-01-01T00:00:00.000Z</updated>
   <author><name>Peihong Guo</name></author>
+  <entry>
+    <title>What If Intelligence Cost Less?</title>
+    <link href="https://phg1024.github.io/blog/ai/what-if-intelligence-cost-less/"/>
+    <id>https://phg1024.github.io/blog/ai/what-if-intelligence-cost-less/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated>
+    <summary>Is it worth building software for just one person?</summary>
+    <category term="ai" label="AI"/>
+    <category term="agents" label="Agents"/>
+    <category term="local-inference" label="Local inference"/>
+    <content type="html">&lt;h1&gt;What If Intelligence Cost Less?&lt;/h1&gt;
+&lt;p&gt;One of my favorite things to do with an AI agent these days is to ask it to try something I’m fairly sure won’t work.&lt;/p&gt;
+&lt;p&gt;Every now and then, I get a faster system.&lt;/p&gt;
+&lt;p&gt;I spent a good part of last year figuring out how to use agents to speed up AI systems. I can point one at a training pipeline and leave it to dig through traces, find bottlenecks and try a few changes. By the time I check back, the experiments are often done. What I want to know is how many samples per second we’re getting, where we could still pick up speed and roughly how much.&lt;/p&gt;
+&lt;p&gt;It’s easy to say “Go ahead and try it” when I don’t have to spend the afternoon setting up the experiment. Would I be so quick to say it if I had to pay for the compute myself?&lt;/p&gt;
+&lt;h2&gt;A bad idea or just a lot of work?&lt;/h2&gt;
+&lt;p&gt;When I had to make every change and run every experiment myself, I’d open a trace and immediately start crossing things off in my head. I’ve seen this one before. That one’s going to be a pain to implement. This other one might help a little, but there goes my afternoon.&lt;/p&gt;
+&lt;p&gt;For years I called that engineering intuition. Some of it was. Some of it, I’ve come to realize, was a fairly elaborate estimate of how I’d like to spend my afternoon.&lt;/p&gt;
+&lt;p&gt;Take a gap in a GPU trace. Say I suspect the GPU is waiting for the next batch of training data. I might start by looking at how many workers the data loader is using and how far ahead they’re prefetching. Both are easy to change.&lt;/p&gt;
+&lt;p&gt;What about the way the samples are laid out on disk? I’m already doing the math in my head. How much data would I have to rewrite? How long would that take? I’ll probably try a few other things first.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://phg1024.github.io/images/blog/what-if-intelligence-cost-less/gpu.png&quot;&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/what-if-intelligence-cost-less/gpu-web.jpg&quot; alt=&quot;The agent traces a gap in GPU activity to the layout of samples on disk, then checks the trace again.&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Suppose an agent takes a representative subset of the data, lays out the samples two different ways and reads them in the same order. Does the next batch arrive any sooner? If so, try a training run with the new layout. Does the gap shrink? More importantly, do we actually train on more samples per second?&lt;/p&gt;
+&lt;p&gt;My math was fine. I’d just done it a little too early. Rewriting the entire dataset would take a while. A small sample might be enough to tell me whether it was worth the trouble.&lt;/p&gt;
+&lt;p&gt;I still think some of those ideas are long shots. These days, before I cross one off the list, I try to ask myself one more question.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;What’s the cheapest experiment that would change my mind?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;That depends on whose time I’m counting. Spend a few hours writing code and run it ten times to get one reliable number by midnight? I’ll probably pass. Have an agent do it and give me the number in the morning? &lt;strong&gt;“Sure, give it a shot.”&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;Who decides what to try next?&lt;/h2&gt;
+&lt;p&gt;Suppose the experiment finishes at three in the morning. The reads are faster. Training is exactly as slow as it was before.&lt;/p&gt;
+&lt;p&gt;Does the agent really have to wait for me to wake up and say, “Take another look”?&lt;/p&gt;
+&lt;p&gt;Suppose, for the moment, that the agent is smart enough to follow up on its own and has all the compute it wants. I’d expect it to go back to the trace. Was the batch ready well before the GPU needed it? If prefetching already hid the cost of the reads, faster reads won’t help.&lt;/p&gt;
+&lt;p&gt;So what &lt;em&gt;was&lt;/em&gt; holding up the next kernel? I’d want the agent to follow that lead. I’d be quite happy to wake up to a good explanation of why my idea didn’t work.&lt;/p&gt;
+&lt;p&gt;In &lt;a href=&quot;https://phg1024.github.io/blog/ai/aos-metal-rasterizer/&quot;&gt;a graphics experiment&lt;/a&gt; with AOS, my agent runtime, I left it to four agents to decide what to optimize next. Their job was to port a CPU rasterizer to Metal and draw the Stanford bunny as fast as possible while matching a reference image within a specified tolerance.&lt;/p&gt;
+&lt;p&gt;By the second round, a frame took 1.86 milliseconds. The GPU was busy for just 0.46 milliseconds. The other 1.4 went to preparing the work on the CPU, submitting it to the GPU in several batches and copying the image back.&lt;/p&gt;
+&lt;p&gt;In the next round, the agents put all the GPU work into a single command buffer and submitted it once. The GPU wrote the image straight into memory the CPU could read. The agents also changed how they built the list of triangles for each tile, so the GPU could skip a kernel that computed a prefix sum. The whole frame took 0.43 milliseconds. A round earlier, the GPU alone would still have been working on the bunny.&lt;/p&gt;
+&lt;p&gt;In my benchmark, the clock kept running until the CPU could read the finished image. If I’d timed only the GPU, the agents could have saved all 1.4 milliseconds without changing the score. I doubt they’d have bothered.&lt;/p&gt;
+&lt;p&gt;I’d been awfully careful about timing the bunny. There was one thing I hadn’t added up, though. How much compute had the four agents spent to save me a little over a millisecond per frame?&lt;/p&gt;
+&lt;h2&gt;What if I’m paying for the compute?&lt;/h2&gt;
+&lt;p&gt;The bunny experiment used two machines. My Mac did the rendering. A GPU server at home ran the model all four agents shared. What if I only had the Mac?&lt;/p&gt;
+&lt;p&gt;It takes me a lot less work to set up an experiment now. It can still take just as much compute to run it. And now I have to run the agent, too.&lt;/p&gt;
+&lt;p&gt;With everything running on that Mac, I’d want the model to take a break while I’m timing the kernel it’s helping me optimize. Even then, it’s taking up memory. Would a smaller model leave enough room for both? Sometimes a little program could answer the next question and save me a model call altogether.&lt;/p&gt;
+&lt;p&gt;I spend a lot of time figuring out how to make programs run faster on the same hardware. I rarely stop to work out what it costs me to say “Go ahead and try it.” That’s quite a luxury.&lt;/p&gt;
+&lt;p&gt;I’d hesitate if I had to buy another GPU or pay for a night’s worth of calls to a frontier model. How many more people could try this if the computer they already owned was enough?&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;What would it take for people to produce the intelligence they need on their own computers?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;I’d quite like to see how much of this I can put together on the computer I already own. I could swap models, plug in my own tools and reuse the tests and little programs I’ve built along the way.&lt;/p&gt;
+&lt;p&gt;But when it comes to improving software for my own use, the things I’d most like to change might work just fine for everyone else.&lt;/p&gt;
+&lt;p&gt;Is it still worth the effort?&lt;/p&gt;
+&lt;h2&gt;What kind of software do we actually need?&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;I’ve come to see software as a way of mass-producing intelligence.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Someone figures out how to solve a problem and writes the solution down in code. Millions of people can then benefit from that work at a price they can afford.&lt;/p&gt;
+&lt;p&gt;This has worked remarkably well for decades. But as anyone who’s built software knows, the more users you have, the harder it gets to satisfy everyone.&lt;/p&gt;
+&lt;p&gt;One person uses a feature a hundred times a day. Someone else would be happier if it didn’t even show up in the menu.&lt;/p&gt;
+&lt;p&gt;You can always make it an option. Do that a few hundred times and you may need a small team just to design the settings page.&lt;/p&gt;
+&lt;p&gt;We’ve always been able to write custom software for one person. Most of us couldn’t afford to have it done.&lt;/p&gt;
+&lt;p&gt;Last year I had AI help me write a dictation app of my own, &lt;a href=&quot;https://phg1024.github.io/blog/ai/cadabra/&quot;&gt;Cadabra&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;I’d tried quite a few dictation apps with disappointing results. A few models worked very well, but I had to send my audio to the cloud. Voice recordings can be sensitive. I’d rather keep mine on my computer.&lt;/p&gt;
+&lt;p&gt;Cadabra does all the transcription and correction on my Mac. It also remembers words I’ve corrected. The first one it learned was 支撑 (supports). I was talking about a 3D print, and Cadabra had heard 职称 (job title). The two sound almost identical in Mandarin. After a while, I could tell the transcriptions were getting better.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://phg1024.github.io/images/blog/what-if-intelligence-cost-less/cadabra.png&quot;&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/what-if-intelligence-cost-less/cadabra-web.jpg&quot; alt=&quot;Cadabra corrects 职称 (job title) to 支撑 (supports). A red line points to the supports under the front paws of a 3D-printed rabbit.&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;There’s something else I’ve wanted to try ever since I built Cadabra. Could it figure out for itself which model to run and how best to use my old recordings? I’d like it to try a few things and then check its work on fresh recordings. Would I have fewer words to fix?&lt;/p&gt;
+&lt;p&gt;I doubt anyone else wants a copy of Cadabra tuned to my voice. What might be worth sharing is the ability to run those experiments on your own computer, with your own recordings.&lt;/p&gt;
+&lt;p&gt;I’ve come to think that &lt;strong&gt;intelligence is at the heart of software.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;We used to have to work out in advance how to solve a problem and write a program to do it. AI can already solve many of these problems directly. As we get closer to AGI, I think it could gradually replace most of the software we use today.&lt;/p&gt;
+&lt;p&gt;I can imagine a future where much of the software we use is generated on demand. A program might be used once and thrown away, or kept and refined over time. Since it’s written for a particular person solving a particular problem, personalization comes naturally.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Which software engineering problems will still be worth putting serious effort into?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The one I keep coming back to is efficiency.&lt;/p&gt;
+&lt;p&gt;A few hundred engineers can spend a year building an application and spread the cost across tens of millions of users. The math changes when each person’s computer is writing code and running experiments just for them.&lt;/p&gt;
+&lt;p&gt;If I had to rent a few dozen GPUs for a week to train a model to understand my accent a little better, I’d have to think pretty hard about how much I’d pay to correct a few misheard words.&lt;/p&gt;
+&lt;p&gt;In fact, one reason I could afford to build Cadabra in the first place is that I get a lot of compute for what I pay the AI companies each month. It’s a pretty good deal.&lt;/p&gt;
+&lt;p&gt;Still, I’m curious. If I let the Mac on my desk spend the night experimenting with my old recordings, how many fewer words would I have to fix in the morning?&lt;/p&gt;
+&lt;p&gt;In 2027, I’d like to see how far I can get with an AI agent on a computer most of us can afford.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Maybe I’m the only person in the world who wants a particular problem solved. I hope one day that’s reason enough to solve it.&lt;/strong&gt;&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>2026: Building the Things That Build Things</title>
     <link href="https://phg1024.github.io/blog/ai/2026-in-review/"/>
@@ -1151,67 +1223,6 @@
 &lt;li&gt;&lt;strong&gt;The browser has a say.&lt;/strong&gt; The board streams 60; what you see also depends on the network and how fast the browser decodes.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The lesson I&#39;d take: &lt;strong&gt;in HLS, the C++ is the easy part&lt;/strong&gt;. A correct encoder came out of simulation in well under an hour. Fitting it to the clock, the chip and the toolchain took the rest of the evening, most of it waiting on 40-minute builds. And the last 10% of the frame rate wasn&#39;t in the hardware at all. It was one &lt;code&gt;sleep()&lt;/code&gt; in Python, found only after measuring every stage of the loop.&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <title>A KVM From the Spare-Board Drawer</title>
-    <link href="https://phg1024.github.io/blog/programming/pynq-kvm/"/>
-    <id>https://phg1024.github.io/blog/programming/pynq-kvm/</id>
-    <published>2026-11-02T00:00:00.000Z</published>
-    <updated>2026-11-02T00:00:00.000Z</updated>
-    <summary>My home server has no monitor and no keyboard, and the one time it needed both, I was on the floor beside it. So I turned an FPGA board with an HDMI input and a Pi Zero into a KVM I can open in a browser. What the FPGA did, what it didn&#39;t, and the DMA that kept writing after its program died.</summary>
-    <category term="doodling" label="Doodling"/>
-    <category term="home-lab" label="Home lab"/>
-    <category term="hardware" label="Hardware"/>
-    <content type="html">&lt;h1&gt;A KVM From the Spare-Board Drawer&lt;/h1&gt;
-&lt;p&gt;My home server lives under a desk with no monitor and no keyboard. That&#39;s fine until it won&#39;t boot. The night before this project, its system disk died. Fixing it meant dragging over a monitor and a keyboard and booting it from a USB stick, on the floor.&lt;/p&gt;
-&lt;p&gt;A KVM fixes that: it captures the screen and fakes a keyboard and mouse, so you can work the console from another computer, BIOS included. You can buy one, or build a PiKVM. But I already had the parts in a drawer: a &lt;strong&gt;PYNQ-Z2&lt;/strong&gt;, an FPGA board with an HDMI &lt;em&gt;input&lt;/em&gt;, and a &lt;strong&gt;Pi Zero 2 W&lt;/strong&gt;. The same day I&#39;d 3D-printed cases for both, so they needed a job.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/pynq-kvm/kvm-path.svg&quot; alt=&quot;The KVM: the server&#39;s HDMI goes into the PYNQ-Z2, where the FPGA writes frames into RAM, the two CPU cores encode them as JPEG, and a small web server streams them to the browser. Keys and clicks from the browser go back to the PYNQ, over Wi-Fi to a Pi Zero 2 W, which acts as a USB keyboard and mouse on one cable into the server.&quot;&gt;&lt;/p&gt;
-&lt;h2&gt;Seeing the screen&lt;/h2&gt;
-&lt;p&gt;The PYNQ-Z2 pairs a Xilinx Zynq FPGA with two 650 MHz ARM cores running Linux and Python. Its stock &amp;quot;base&amp;quot; design already includes an HDMI receiver and a video DMA engine that writes every incoming frame into RAM. So the video side needed no FPGA work at all. One Python program, about 500 lines, does the rest:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Load the base design, start HDMI capture (the board asks for 1280×720, so that&#39;s what the server sends).&lt;/li&gt;
-&lt;li&gt;Copy each frame out of the DMA buffer and encode it as JPEG with OpenCV.&lt;/li&gt;
-&lt;li&gt;Serve the JPEGs as an MJPEG stream behind a password, plus a snapshot and a status endpoint.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;The first version ran at about 10 frames a second and worked, for a minute or two. Then things started crashing: the KVM itself, random other programs, and once even my SSH session to the board.&lt;/p&gt;
-&lt;h2&gt;The DMA that outlived its program&lt;/h2&gt;
-&lt;p&gt;The cause was the video DMA. Once started, it writes a 2.7 MB frame 60 times a second into the buffers it was given, and nothing stops it but a register write. When the program crashed, or I restarted it, that write never happened. The DMA kept writing into memory that Linux had already freed and handed to other processes. Every crash corrupted something else, which caused the next crash.&lt;/p&gt;
-&lt;p&gt;A second bug kept starting the chain. Calling the library&#39;s &lt;code&gt;freebuffer()&lt;/code&gt; on a frame, as I had, returned that buffer twice: once by hand and once when Python cleaned up the frame object. The DMA and the program then shared one buffer. The library&#39;s own example notebook has that line commented out.&lt;/p&gt;
-&lt;p&gt;The fixes:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Copy each frame into the program&#39;s own array and drop the library&#39;s frame at once, with no manual free.&lt;/li&gt;
-&lt;li&gt;Halt the DMA in three places: first thing at startup, on normal exit, and from systemd after any exit, crashes included. A 60-line script writes the halt bit straight through &lt;code&gt;/dev/mem&lt;/code&gt;, but only if the base design is loaded; on any other design that address can hang the bus.&lt;/li&gt;
-&lt;li&gt;Do all the FPGA setup in the main thread, before the web server&#39;s threads start. Doing it elsewhere crashed too.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;After a reboot to clear whatever had already been corrupted, it ran without a single crash.&lt;/p&gt;
-&lt;p&gt;The picture was black, though: the pixels maxed out at 9. The server&#39;s login screen had blanked itself after a few idle minutes, the way it would on a real monitor. A few settings on the server turned that off and woke its HDMI output.&lt;/p&gt;
-&lt;h2&gt;Faster, but not much faster&lt;/h2&gt;
-&lt;p&gt;10 fps feels sluggish, and 1024×768 wouldn&#39;t help much: it&#39;s only 15% fewer pixels than 720p. Where the time went:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Reading the frame.&lt;/strong&gt; DMA buffers are uncached by default, and copying 2.7 MB from uncached memory on these cores is slow. Marking the frame buffers cacheable fixed that.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;JPEG encoding.&lt;/strong&gt; About 80 ms per frame on one core. OpenCV releases Python&#39;s global lock while it encodes, so two encoder threads keep both cores busy.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;That brought it to about &lt;strong&gt;15 fps&lt;/strong&gt;, and that&#39;s where it stays: the two CPU cores are the limit. Why not real video, then? The browser&#39;s &lt;code&gt;&amp;lt;video&amp;gt;&lt;/code&gt; needs H.264 or similar, and this chip has no hardware video encoder. Software H.264 on these cores would be slower than JPEG. An encoder in the FPGA itself would be a project of its own. MJPEG also suits a KVM: every frame stands alone, so a dropped frame is just skipped. When nobody&#39;s watching, it encodes nothing.&lt;/p&gt;
-&lt;h2&gt;Typing&lt;/h2&gt;
-&lt;p&gt;The PYNQ&#39;s USB port can&#39;t act as a keyboard: it&#39;s a host port that supplies 5 V, and the board&#39;s Linux lacks the USB gadget keyboard driver. That&#39;s what the Pi Zero is for. Its USB controller can act as a USB &lt;em&gt;device&lt;/em&gt;, so with a few lines of Linux configuration it becomes two:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A boot-protocol keyboard.&lt;/strong&gt; That&#39;s the simple kind a BIOS understands, so it should work before any OS loads.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;An absolute mouse.&lt;/strong&gt; It reports positions, not movements, so a click on the picture in my browser lands on exactly the same pixel on the server. In testing, asking for a quarter of the way across and down put the pointer at (320, 180) on the 1280×720 screen.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The browser sends keys and clicks to the PYNQ under the same login as the video. The PYNQ turns them into USB reports and forwards them over Wi-Fi to a small relay on the Pi. The relay accepts one address and a shared secret, and writes the reports to the USB gadget. One USB cable from the server to the Pi carries both the Pi&#39;s power and the keystrokes. The server sees a keyboard and mouse it has never met and just uses them.&lt;/p&gt;
-&lt;p&gt;Setting up the Pi had its own snag. I wrote its first-boot configuration by hand instead of using the Raspberry Pi Imager, and Imager is what turns SSH on. The Pi came up on Wi-Fi with SSH refusing connections. An empty file named &lt;code&gt;ssh&lt;/code&gt; on the boot partition fixed it.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://phg1024.github.io/images/blog/pynq-kvm/first-login.jpg&quot; alt=&quot;The server&#39;s desktop as seen through the KVM, right after the first login typed through it: an Ubuntu dialog says Ubuntu 22.04 has experienced an internal error and offers to send a problem report.&quot;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;The first login typed through the KVM. The server greeted it with a crash report.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;The first login also taught me what this thing is. Claude, the coding agent doing most of the legwork, was testing the keyboard at the same moment I was logging in from my browser, and some of its test keystrokes probably landed in my session. Nothing broke. But anything that can type into the server&#39;s console &lt;em&gt;is&lt;/em&gt; the server&#39;s console, so the KVM sits behind a login, and the relay takes input from nowhere but the PYNQ.&lt;/p&gt;
-&lt;h2&gt;Was it worth it?&lt;/h2&gt;
-&lt;p&gt;It cost nothing but an evening. Two idle boards became a KVM, and I can now see and type into the server from any browser in the house. It&#39;s not fast: 720p at 15 frames a second is fine for a login screen and a terminal, not for anything that moves. A few things remain:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;The BIOS is still untested.&lt;/strong&gt; The Pi takes its power from the server&#39;s USB port, so if the server cuts USB power during a reboot, the Pi reboots too, about 30 seconds behind. That could miss the moment to press Del. The fix would be separate power for the Pi.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The server can still turn off its HDMI output&lt;/strong&gt; when its display server restarts. Then the picture freezes on the last frame until something wakes it.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The FPGA does almost nothing.&lt;/strong&gt; It moves pixels into memory, which the stock design already did. Encoding JPEG in the fabric would be the obvious next step, and the most fun one.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The lesson I&#39;d take: &lt;strong&gt;a DMA engine doesn&#39;t know your program died&lt;/strong&gt;. Anything that starts one has to stop it at startup, at exit and after a crash.&lt;/p&gt;
 </content>
   </entry>
 </feed>

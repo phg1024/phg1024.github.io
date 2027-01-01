@@ -437,6 +437,160 @@
   padding-top: 1.4rem;
   border-top: 1px solid var(--border);
 }
+
+/* While the thread loads: giscus's frame is kept out of sight and a small animation stands in,
+   one per theme, each made of the theme's own things. The markup is five <i> in a
+   .comments-loader; a theme uses them or draws on the loader itself.
+     default, Cyberpunk  neon bars rising and falling
+     Ink                 three ink drops blooming into the paper
+     Matrix              a run of terminal blocks
+     Industrial          a moving hazard stripe
+     Windows 3.1         a setup-style progress bar filling block by block */
+.post-comments.is-loading .giscus {
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+.post-comments .giscus {
+  transition: opacity 0.35s ease;
+}
+.proto .blog-content__inner p.post-comments__loading {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: none;
+  margin: 0;
+  padding: 1.6rem 0 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+.proto .blog-content__inner .post-comments.is-loading p.post-comments__loading {
+  display: flex;
+}
+.comments-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 1.6rem;
+}
+.comments-loader i {
+  display: block;
+  width: 3px;
+  height: 1.5rem;
+  background: var(--accent-secondary);
+  box-shadow: 0 0 8px var(--accent-secondary);
+  transform-origin: 50% 100%;
+  animation: comments-neon 1s ease-in-out infinite;
+}
+.comments-loader i:nth-child(even) {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+.comments-loader i:nth-child(2) { animation-delay: -0.8s; }
+.comments-loader i:nth-child(3) { animation-delay: -0.6s; }
+.comments-loader i:nth-child(4) { animation-delay: -0.4s; }
+.comments-loader i:nth-child(5) { animation-delay: -0.2s; }
+@keyframes comments-neon {
+  0%, 100% { transform: scaleY(0.2); opacity: 0.45; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+[data-theme="minimalist"] .comments-loader {
+  gap: 1.5rem;
+}
+[data-theme="minimalist"] .comments-loader i {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(27, 26, 24, 0.9) 0, rgba(27, 26, 24, 0.6) 42%, rgba(27, 26, 24, 0) 72%);
+  box-shadow: none;
+  transform-origin: 50% 50%;
+  animation: comments-ink 2.1s ease-out infinite;
+}
+[data-theme="minimalist"] .comments-loader i:nth-child(2) { animation-delay: 0.35s; }
+[data-theme="minimalist"] .comments-loader i:nth-child(3) { animation-delay: 0.7s; }
+[data-theme="minimalist"] .comments-loader i:nth-child(n + 4) { display: none; }
+@keyframes comments-ink {
+  0% { transform: scale(0.2); opacity: 0; filter: blur(0); }
+  12% { transform: scale(0.55); opacity: 0.95; filter: blur(0); }
+  70% { transform: scale(1.9); opacity: 0.22; filter: blur(1.5px); }
+  100% { transform: scale(2.3); opacity: 0; filter: blur(3px); }
+}
+
+[data-theme="matrix"] .comments-loader {
+  gap: 0.3rem;
+}
+[data-theme="matrix"] .comments-loader i {
+  width: 0.62rem;
+  height: 1.1rem;
+  background: var(--accent);
+  box-shadow: 0 0 7px rgba(124, 255, 157, 0.55);
+  animation: comments-term 1.5s steps(1, end) infinite;
+}
+[data-theme="matrix"] .comments-loader i:nth-child(even) {
+  background: var(--accent);
+  box-shadow: 0 0 7px rgba(124, 255, 157, 0.55);
+}
+[data-theme="matrix"] .comments-loader i:nth-child(1) { animation-delay: 0s; }
+[data-theme="matrix"] .comments-loader i:nth-child(2) { animation-delay: 0.3s; }
+[data-theme="matrix"] .comments-loader i:nth-child(3) { animation-delay: 0.6s; }
+[data-theme="matrix"] .comments-loader i:nth-child(4) { animation-delay: 0.9s; }
+[data-theme="matrix"] .comments-loader i:nth-child(5) { animation-delay: 1.2s; }
+@keyframes comments-term {
+  0% { opacity: 1; }
+  40% { opacity: 0.14; }
+  100% { opacity: 0.14; }
+}
+
+[data-theme="industrial"] .comments-loader,
+[data-theme="win31"] .comments-loader {
+  display: block;
+  box-sizing: border-box;
+  width: 11rem;
+}
+[data-theme="industrial"] .comments-loader i,
+[data-theme="win31"] .comments-loader i {
+  display: none;
+}
+[data-theme="industrial"] .comments-loader {
+  height: 0.7rem;
+  border: 1px solid var(--text);
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 0.5rem, var(--text) 0.5rem 1rem);
+  background-size: 1.4142rem 100%;
+  animation: comments-stripe 0.7s linear infinite;
+}
+@keyframes comments-stripe {
+  to { background-position: 1.4142rem 0; }
+}
+[data-theme="win31"] .comments-loader {
+  height: 1.25rem;
+  padding: 2px;
+  border: 2px solid;
+  border-color: #7b7b7b #ffffff #ffffff #7b7b7b;
+  background: #ffffff;
+}
+[data-theme="win31"] .comments-loader::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #000080 0 0.6rem, transparent 0.6rem 0.75rem);
+  animation: comments-setup 2.4s steps(14, end) infinite;
+}
+@keyframes comments-setup {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comments-loader,
+  .comments-loader i,
+  .comments-loader::before {
+    animation: none !important;
+  }
+}
+
 .proto .blog-content__inner p.post-comments__note {
   color: var(--muted);
   font-size: 0.9rem;
