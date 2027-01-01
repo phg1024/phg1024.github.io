@@ -735,6 +735,19 @@
   border: 1px solid rgba(78, 246, 255, 0.12);
 }
 
+/* A post's Chinese version (/…/zh/, <html lang="zh-Hans">): Han characters need more room
+   between lines than the Latin headings were set for. */
+html[lang^="zh"] .blog-content h1,
+html[lang^="zh"] .blog-content h2,
+html[lang^="zh"] .blog-content h3 {
+  line-height: 1.35;
+}
+
+/* The link to the same post in the other language, beside the date. */
+.blog-post__lang a {
+  letter-spacing: 0;
+}
+
 .blog-post__date {
   text-align: center;
   color: var(--muted);

@@ -1,0 +1,22 @@
+/* giscus in the Ink (minimalist) theme. Ink: paper, ink greys and one cinnabar red; Source Serif 4 with Noto Serif SC.
+   The colours are the theme's own (src/styles/themes/); base.css explains the rest. */
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Noto+Serif+SC:wght@400..700&display=swap");
+@import url("syntax-light.css");
+@import url("base.css");
+main {
+  --site-text: #1b1a18;
+  --site-muted: #46433e;
+  --site-soft: #8a867e;
+  --site-border: rgba(20, 19, 17, 0.18);
+  --site-tint: rgba(20, 19, 17, 0.045);
+  --site-solid: #f6f3ec;
+  --site-accent: #a8352b;
+  --site-link: #1b1a18;
+  --site-on-accent: #f6f3ec;
+  --site-ok: #3f6b3a;
+  --site-warn: #8a5a00;
+  --site-bad: #a8352b;
+  --site-radius: 2px;
+  --site-font: "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --site-size: 15.5px;
+}

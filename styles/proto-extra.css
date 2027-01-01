@@ -391,6 +391,66 @@
   }
 }
 
+/* The language switch: "EN 中文" on the Theme label's line, so the rail grows no taller. */
+.proto-rail__theme {
+  position: relative;
+}
+.lang-switch {
+  display: inline-flex;
+  gap: 0.15rem;
+  margin-right: 0.9rem;
+  vertical-align: middle;
+}
+.lang-switch__btn {
+  padding: 0.1rem 0.3rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.lang-switch__btn:hover {
+  color: var(--text);
+}
+.lang-switch__btn[aria-pressed="true"] {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (min-width: 960px) {
+  .proto .proto-rail__theme .lang-switch {
+    position: absolute;
+    top: 0.75rem;
+    right: 0;
+    margin-right: 0;
+  }
+}
+
+/* ── Comments under a post ────────────────────────────────────────────
+   giscus draws them in its own frame; its look comes from styles/giscus/ (one file per theme).
+   Here: only the rule above them, matching the post footer's. */
+.post-comments {
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+.proto .blog-content__inner p.post-comments__note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ── The interface in two languages ───────────────────────────────────────
+   Every interface string is in the page twice, as [data-l="en"] and [data-l="zh"]
+   (eleventy.config.js, "The interface in two languages"). <html data-ui> says which one the
+   reader chose; without it (no JavaScript) the page is in English. */
+html:not([data-ui="zh"]) [data-l="zh"],
+html[data-ui="zh"] [data-l="en"] {
+  display: none !important;
+}
+
 /* ── Sub-heading inside a panel ───────────────────────────────────────────
    .section-heading__title is a page title: clamp(2.5rem, 5vw, 4rem), i.e. up to
    64px. Using it for the demo block inside a panel made one line shout over the
@@ -717,6 +777,19 @@ html:not([data-theme="win31"]) .proto .about-panel:hover {
    floated under the middle of a left-aligned title. */
 .proto .blog-post__date {
   text-align: left;
+}
+
+/* A post's subtitle (front matter `subtitle`): under the title, above the date and the cover.
+   After the paragraph rules above on purpose: same specificity, so the later one wins. */
+.proto .blog-content__inner > p.blog-post__subtitle {
+  max-width: var(--measure, 38rem);
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--text) 80%, var(--muted));
+}
+@media (max-width: 767px) {
+  .proto .blog-content__inner > p.blog-post__subtitle { font-size: 1.3rem; }
 }
 
 /* Wide tables in posts and on the privacy page pushed the whole page sideways on phones

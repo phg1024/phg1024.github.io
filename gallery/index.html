@@ -87,16 +87,38 @@
      document.documentElement.setAttribute('data-theme', savedTheme);
   })();
  </script>
+ <script>
+  // The interface language (see "The interface in two languages" in eleventy.config.js): the
+  // reader's choice from the Language menu, else the browser's language. It is set here, before
+  // the first paint, so the page never shows in the wrong language first.
+  //  - A post's Chinese version (<html lang="zh-Hans">) is a Chinese page whatever the setting.
+  //  - A post that has a Chinese version (data-alt) hands a Chinese reader over to it.
+  (function () {
+    var root = document.documentElement;
+    var pageIsChinese = root.lang.indexOf('zh') === 0;
+    var saved = null;
+    try { saved = localStorage.getItem('site-lang'); } catch (e) {}
+    var want = (saved === 'zh' || saved === 'en') ? saved : (/^zh\b/i.test(navigator.language || '') ? 'zh' : 'en');
+    var alt = root.getAttribute('data-alt');
+    if (pageIsChinese) want = 'zh';
+    else if (want === 'zh' && alt) location.replace(alt + location.hash);
+    root.setAttribute('data-ui', want);
+    // Chinese text needs its own font in the Ink theme; only readers who see Chinese load it.
+    if (want === 'zh' && !pageIsChinese) document.write('<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..700&display=swap" rel="stylesheet">');
+  })();
+ </script>
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Klee+One:wght@400;600&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
  <title>Photo Gallery | Peihong Guo</title>
+ <script>if (document.documentElement.getAttribute('data-ui') === 'zh') document.title = "照片 | Peihong Guo";</script>
  <meta name="description" content="Photographic studies from Alaska, California, Texas and the UK, presented as tabbed carousels with location context.">
  <meta name="google-site-verification" content="3k8_xv-LO6SEP4WByxUQi_u4AAJXbmzHqbrOnKQ-xg4">
  <link rel="canonical" href="https://phg1024.github.io/gallery/">
  <link rel="alternate" type="application/atom+xml" title="Peihong Guo: writing" href="https://phg1024.github.io/feed.xml">
  <meta property="og:site_name" content="Peihong Guo">
  <meta property="og:type" content="website">
+ <meta property="og:locale" content="en_US">
  <meta property="og:title" content="Photo Gallery | Peihong Guo">
  <meta property="og:description" content="Photographic studies from Alaska, California, Texas and the UK, presented as tabbed carousels with location context.">
  <meta property="og:url" content="https://phg1024.github.io/gallery/">
@@ -113,43 +135,46 @@
 </head><body class="proto proto--gallery">
 <canvas class="theme-backdrop" aria-hidden="true"></canvas>
 <canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
-<a class="skip-to-content" href="#main-content">Skip to content</a>
+<a class="skip-to-content" href="#main-content"><span data-l="en">Skip to content</span><span data-l="zh" lang="zh-Hans">跳到正文</span></a>
 <div class="site-shell">
  <header class="site-header">
   <div class="site-header__inner">
    <a class="site-brand" href="/">
     <span class="site-brand__name">Peihong Guo</span>
-    <span class="site-brand__tag">AI · Graphics · Doodling</span>
+    <span class="site-brand__tag"><span data-l="en">AI · Graphics · Doodling</span><span data-l="zh" lang="zh-Hans">AI · 图形学 · 折腾</span></span>
    </a>
-   <nav class="site-nav" aria-label="Primary navigation">
-    <a class="site-nav__link" href="/writing/">Writing</a>
-    <a class="site-nav__link" href="/projects/">Projects</a>
-    <a class="site-nav__link is-active" href="/gallery/">Photos</a>
-    <a class="site-nav__link" href="/about/">About</a>
-   </nav><ul class="proto-rail__tags" aria-label="Browse by area">
+   <nav class="site-nav" aria-label="Primary navigation" data-zh-aria-label="主导航">
+    <a class="site-nav__link" href="/writing/"><span data-l="en">Writing</span><span data-l="zh" lang="zh-Hans">文章</span></a>
+    <a class="site-nav__link" href="/projects/"><span data-l="en">Projects</span><span data-l="zh" lang="zh-Hans">项目</span></a>
+    <a class="site-nav__link is-active" href="/gallery/"><span data-l="en">Photos</span><span data-l="zh" lang="zh-Hans">照片</span></a>
+    <a class="site-nav__link" href="/about/"><span data-l="en">About</span><span data-l="zh" lang="zh-Hans">关于</span></a>
+   </nav><ul class="proto-rail__tags" aria-label="Browse by area" data-zh-aria-label="按领域浏览">
     <li><a class="proto-rail__tag" href="/tag/ai/">AI <span class="proto-rail__count">25</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/graphics/">Graphics <span class="proto-rail__count">6</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/doodling/">Doodling <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/graphics/"><span data-l="en">Graphics</span><span data-l="zh" lang="zh-Hans">图形学</span> <span class="proto-rail__count">6</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span> <span class="proto-rail__count">12</span></a></li>
    </ul>
-   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic">
-    <li><a class="proto-rail__tag" href="/tag/home-lab/">Home lab <span class="proto-rail__count">14</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/agents/">Agents <span class="proto-rail__count">12</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/hardware/">Hardware <span class="proto-rail__count">12</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/local-inference/">Local inference <span class="proto-rail__count">11</span></a></li>
+   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic" data-zh-aria-label="按主题浏览">
+    <li><a class="proto-rail__tag" href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span> <span class="proto-rail__count">14</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/agents/"><span data-l="en">Agents</span><span data-l="zh" lang="zh-Hans">Agent</span> <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/hardware/"><span data-l="en">Hardware</span><span data-l="zh" lang="zh-Hans">硬件</span> <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/local-inference/"><span data-l="en">Local inference</span><span data-l="zh" lang="zh-Hans">本地推理</span> <span class="proto-rail__count">11</span></a></li>
     <li><a class="proto-rail__tag" href="/tag/web/">Web <span class="proto-rail__count">9</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/image-processing/">Image processing <span class="proto-rail__count">5</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/rendering/">Rendering <span class="proto-rail__count">4</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/ml-research/">ML research <span class="proto-rail__count">3</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/">Wukong &amp; Friends <span class="proto-rail__count">2</span></a></li>
-   </ul><div class="proto-rail__theme">
+    <li><a class="proto-rail__tag" href="/tag/image-processing/"><span data-l="en">Image processing</span><span data-l="zh" lang="zh-Hans">图像处理</span> <span class="proto-rail__count">5</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/rendering/"><span data-l="en">Rendering</span><span data-l="zh" lang="zh-Hans">渲染</span> <span class="proto-rail__count">4</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/ml-research/"><span data-l="en">ML research</span><span data-l="zh" lang="zh-Hans">机器学习研究</span> <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/"><span data-l="en">Wukong &amp; Friends</span><span data-l="zh" lang="zh-Hans">悟空和朋友们</span> <span class="proto-rail__count">2</span></a></li>
+   </ul><div class="proto-rail__theme"><div class="lang-switch" role="group" aria-label="Language" data-zh-aria-label="语言">
+       <button class="lang-switch__btn" type="button" data-lang="en" lang="en">EN</button>
+       <button class="lang-switch__btn" type="button" data-lang="zh" lang="zh-Hans">中文</button>
+     </div>
      <label class="theme-toggle" for="theme-toggle">
-       <span class="theme-toggle__label">Theme</span>
-       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
-     <option value="minimalist">Ink</option>
-     <option value="cyberpunk">Cyberpunk</option>
-     <option value="matrix">Matrix</option>
-     <option value="industrial">Industrial</option>
-     <option value="win31">Windows 3.1</option>
+       <span class="theme-toggle__label"><span data-l="en">Theme</span><span data-l="zh" lang="zh-Hans">主题</span></span>
+       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme" data-zh-aria-label="选择主题">
+     <option value="minimalist" data-zh="水墨">Ink</option>
+     <option value="cyberpunk" data-zh="赛博朋克">Cyberpunk</option>
+     <option value="matrix" data-zh="黑客帝国">Matrix</option>
+     <option value="industrial" data-zh="工业">Industrial</option>
+     <option value="win31" data-zh="Windows 3.1">Windows 3.1</option>
      </select>
      </label>
    </div>
@@ -162,23 +187,23 @@
 
 <div class="content-page gallery-page text-left">
    <div class="section-heading">
-     <p class="section-heading__eyebrow">Photography</p>
-     <h1 class="section-heading__title">Ground truth</h1>
+     <p class="section-heading__eyebrow"><span data-l="en">Photography</span><span data-l="zh" lang="zh-Hans">摄影</span></p>
+     <h1 class="section-heading__title"><span data-l="en">Ground truth</span><span data-l="zh" lang="zh-Hans">真值</span></h1>
    </div>
-   <p class="gallery-intro">Real-world samples, no denoiser applied:</p>
+   <p class="gallery-intro"><span data-l="en">Real-world samples, no denoiser applied:</span><span data-l="zh" lang="zh-Hans">真实世界的采样，没开降噪：</span></p>
 
    <ul class="gallery-tabs" role="tablist">
      <li role="presentation">
-       <button class="gallery-tabs__tab" id="alaska-tab" role="tab" aria-controls="alaska-panel" aria-selected="true">Alaska</button>
+       <button class="gallery-tabs__tab" id="alaska-tab" role="tab" aria-controls="alaska-panel" aria-selected="true"><span data-l="en">Alaska</span><span data-l="zh" lang="zh-Hans">阿拉斯加</span></button>
      </li>
      <li role="presentation">
-       <button class="gallery-tabs__tab" id="california-tab" role="tab" aria-controls="california-panel" aria-selected="false">California</button>
+       <button class="gallery-tabs__tab" id="california-tab" role="tab" aria-controls="california-panel" aria-selected="false"><span data-l="en">California</span><span data-l="zh" lang="zh-Hans">加州</span></button>
      </li>
      <li role="presentation">
-       <button class="gallery-tabs__tab" id="texas-tab" role="tab" aria-controls="texas-panel" aria-selected="false">Texas</button>
+       <button class="gallery-tabs__tab" id="texas-tab" role="tab" aria-controls="texas-panel" aria-selected="false"><span data-l="en">Texas</span><span data-l="zh" lang="zh-Hans">得州</span></button>
      </li>
      <li role="presentation">
-       <button class="gallery-tabs__tab" id="uk-tab" role="tab" aria-controls="uk-panel" aria-selected="false">UK</button>
+       <button class="gallery-tabs__tab" id="uk-tab" role="tab" aria-controls="uk-panel" aria-selected="false"><span data-l="en">UK</span><span data-l="zh" lang="zh-Hans">英国</span></button>
      </li>
    </ul>
 
@@ -190,235 +215,235 @@
      
      <li class="carousel__indicator is-active"
       data-index="0"
-      aria-label="Go to slide 1">
+      aria-label="Go to slide 1" data-zh-aria-label="第 1 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="1"
-      aria-label="Go to slide 2">
+      aria-label="Go to slide 2" data-zh-aria-label="第 2 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="2"
-      aria-label="Go to slide 3">
+      aria-label="Go to slide 3" data-zh-aria-label="第 3 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="3"
-      aria-label="Go to slide 4">
+      aria-label="Go to slide 4" data-zh-aria-label="第 4 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="4"
-      aria-label="Go to slide 5">
+      aria-label="Go to slide 5" data-zh-aria-label="第 5 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="5"
-      aria-label="Go to slide 6">
+      aria-label="Go to slide 6" data-zh-aria-label="第 6 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="6"
-      aria-label="Go to slide 7">
+      aria-label="Go to slide 7" data-zh-aria-label="第 7 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="7"
-      aria-label="Go to slide 8">
+      aria-label="Go to slide 8" data-zh-aria-label="第 8 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="8"
-      aria-label="Go to slide 9">
+      aria-label="Go to slide 9" data-zh-aria-label="第 9 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="9"
-      aria-label="Go to slide 10">
+      aria-label="Go to slide 10" data-zh-aria-label="第 10 张">
      </li>
      
    </ol>
    <div class="carousel__inner">
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/alaska/DSC_8329.jpg" alt="Snow Mountain" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/alaska/DSC_8329.jpg" alt="Snow Mountain" data-zh-alt="雪山" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Snow Mountain"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Snow Mountain" data-zh-aria-label="雪山的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Glenn%20Highway%20Alaska"
             data-title="Map showing location for Snow Mountain"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Snow Mountain</h5>
-             A mountain covered in snow near Matanuska glacier.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_8329.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Snow Mountain</span><span data-l="zh" lang="zh-Hans">雪山</span></h5>
+             <span data-l="en">A mountain covered in snow near Matanuska glacier.</span><span data-l="zh" lang="zh-Hans">Matanuska 冰川附近一座被雪覆盖的山。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_8329.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/alaska/DSC_8356.jpg" alt="Matanuska Glacier" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/alaska/DSC_8356.jpg" alt="Matanuska Glacier" data-zh-alt="Matanuska 冰川" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Matanuska Glacier"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Matanuska Glacier" data-zh-aria-label="Matanuska 冰川的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Matanuska%20glacier"
             data-title="Map showing location for Matanuska Glacier"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Matanuska Glacier</h5>
-             An overview of Matanuska glacier.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_8356.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Matanuska Glacier</span><span data-l="zh" lang="zh-Hans">Matanuska 冰川</span></h5>
+             <span data-l="en">An overview of Matanuska glacier.</span><span data-l="zh" lang="zh-Hans">Matanuska 冰川全景。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_8356.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/alaska/DSC_8554.jpg" alt="Sled dogs" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/alaska/DSC_8554.jpg" alt="Sled dogs" data-zh-alt="雪橇犬" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Sled dogs"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Sled dogs" data-zh-aria-label="雪橇犬的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Denali+Sled+Dog+Kennels"
             data-title="Map showing location for Sled dogs"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Sled dogs</h5>
-             Two sled dogs playing with each other at Denali nation park.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_8554.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Sled dogs</span><span data-l="zh" lang="zh-Hans">雪橇犬</span></h5>
+             <span data-l="en">Two sled dogs playing with each other at Denali nation park.</span><span data-l="zh" lang="zh-Hans">Denali 国家公园里两只正在打闹的雪橇犬。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_8554.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/alaska/DSC_8688.jpg" alt="Icy trees" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/alaska/DSC_8688.jpg" alt="Icy trees" data-zh-alt="结冰的树" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Icy trees"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Icy trees" data-zh-aria-label="结冰的树的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Chena%20Hot%20Spring%20Resort"
             data-title="Map showing location for Icy trees"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Icy trees</h5>
-             An icy tree inside Chena sprint resort.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_8688.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Icy trees</span><span data-l="zh" lang="zh-Hans">结冰的树</span></h5>
+             <span data-l="en">An icy tree inside Chena sprint resort.</span><span data-l="zh" lang="zh-Hans">Chena 温泉度假村里一棵挂满冰的树。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_8688.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/alaska/DSC_8847.jpg" alt="Surprise Glacier" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/alaska/DSC_8847.jpg" alt="Surprise Glacier" data-zh-alt="Surprise 冰川" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Surprise Glacier"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Surprise Glacier" data-zh-aria-label="Surprise 冰川的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Surprise%20Glacier"
             data-title="Map showing location for Surprise Glacier"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Surprise Glacier</h5>
-             An overview of Surprise glacier.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_8847.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Surprise Glacier</span><span data-l="zh" lang="zh-Hans">Surprise 冰川</span></h5>
+             <span data-l="en">An overview of Surprise glacier.</span><span data-l="zh" lang="zh-Hans">Surprise 冰川全景。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_8847.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/alaska/DSC_8912.jpg" alt="Surprise Glacier" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/alaska/DSC_8912.jpg" alt="Surprise Glacier" data-zh-alt="Surprise 冰川" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Surprise Glacier"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Surprise Glacier" data-zh-aria-label="Surprise 冰川的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Surprise%20Glacier"
             data-title="Map showing location for Surprise Glacier"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Surprise Glacier</h5>
-             A close-up view of Surprise glacier.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_8912.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Surprise Glacier</span><span data-l="zh" lang="zh-Hans">Surprise 冰川</span></h5>
+             <span data-l="en">A close-up view of Surprise glacier.</span><span data-l="zh" lang="zh-Hans">Surprise 冰川近景。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_8912.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/alaska/DSC_9044.jpg" alt="Caribou" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/alaska/DSC_9044.jpg" alt="Caribou" data-zh-alt="驯鹿" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Caribou"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Caribou" data-zh-aria-label="驯鹿的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Denali%20National%20Park"
             data-title="Map showing location for Caribou"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Caribou</h5>
-             A caribou walking by inside Denali nation park.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_9044.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Caribou</span><span data-l="zh" lang="zh-Hans">驯鹿</span></h5>
+             <span data-l="en">A caribou walking by inside Denali nation park.</span><span data-l="zh" lang="zh-Hans">Denali 国家公园里一头路过的驯鹿。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_9044.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/alaska/DSC_9268.jpg" alt="Beaver" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/alaska/DSC_9268.jpg" alt="Beaver" data-zh-alt="河狸" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Beaver"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Beaver" data-zh-aria-label="河狸的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Denali%20National%20Park"
             data-title="Map showing location for Beaver"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Beaver</h5>
-             A beaver seeking for construction material at Denali nation park.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_9268.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Beaver</span><span data-l="zh" lang="zh-Hans">河狸</span></h5>
+             <span data-l="en">A beaver seeking for construction material at Denali nation park.</span><span data-l="zh" lang="zh-Hans">Denali 国家公园里一只正在找建筑材料的河狸。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_9268.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/alaska/DSC_9368.jpg" alt="Rabbit" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/alaska/DSC_9368.jpg" alt="Rabbit" data-zh-alt="兔子" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Rabbit"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Rabbit" data-zh-aria-label="兔子的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Denali%20National%20Park"
             data-title="Map showing location for Rabbit"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Rabbit</h5>
-             A rabbit standing still, thinking about the meaning of life inside Denali nation park.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_9368.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Rabbit</span><span data-l="zh" lang="zh-Hans">兔子</span></h5>
+             <span data-l="en">A rabbit standing still, thinking about the meaning of life inside Denali nation park.</span><span data-l="zh" lang="zh-Hans">Denali 国家公园里一只一动不动、思考人生意义的兔子。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_9368.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/alaska/DSC_9440.jpg" alt="Potter Marsh Bird Sanctuary" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/alaska/DSC_9440.jpg" alt="Potter Marsh Bird Sanctuary" data-zh-alt="Potter Marsh 鸟类保护区" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Potter Marsh Bird Sanctuary"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Potter Marsh Bird Sanctuary" data-zh-aria-label="Potter Marsh 鸟类保护区的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Potter%20Marsh%20Bird%20Sanctuary"
             data-title="Map showing location for Potter Marsh Bird Sanctuary"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Potter Marsh Bird Sanctuary</h5>
-             Potter marsh bird sanctuary near Anchorage, AK.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_9440.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Potter Marsh Bird Sanctuary</span><span data-l="zh" lang="zh-Hans">Potter Marsh 鸟类保护区</span></h5>
+             <span data-l="en">Potter marsh bird sanctuary near Anchorage, AK.</span><span data-l="zh" lang="zh-Hans">阿拉斯加安克雷奇附近的 Potter Marsh 鸟类保护区。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/alaska/DSC_9440.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
    </div>
-   <button class="carousel__btn carousel__btn--prev" aria-label="Previous slide">
+   <button class="carousel__btn carousel__btn--prev" aria-label="Previous slide" data-zh-aria-label="上一张">
      <span aria-hidden="true">&#9664;</span>
-     <span class="sr-only">Previous</span>
+     <span class="sr-only"><span data-l="en">Previous</span><span data-l="zh" lang="zh-Hans">上一张</span></span>
    </button>
-   <button class="carousel__btn carousel__btn--next" aria-label="Next slide">
+   <button class="carousel__btn carousel__btn--next" aria-label="Next slide" data-zh-aria-label="下一张">
      <span aria-hidden="true">&#9654;</span>
-     <span class="sr-only">Next</span>
+     <span class="sr-only"><span data-l="en">Next</span><span data-l="zh" lang="zh-Hans">下一张</span></span>
    </button>
 </div>
 
@@ -430,323 +455,323 @@
      
      <li class="carousel__indicator is-active"
       data-index="0"
-      aria-label="Go to slide 1">
+      aria-label="Go to slide 1" data-zh-aria-label="第 1 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="1"
-      aria-label="Go to slide 2">
+      aria-label="Go to slide 2" data-zh-aria-label="第 2 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="2"
-      aria-label="Go to slide 3">
+      aria-label="Go to slide 3" data-zh-aria-label="第 3 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="3"
-      aria-label="Go to slide 4">
+      aria-label="Go to slide 4" data-zh-aria-label="第 4 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="4"
-      aria-label="Go to slide 5">
+      aria-label="Go to slide 5" data-zh-aria-label="第 5 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="5"
-      aria-label="Go to slide 6">
+      aria-label="Go to slide 6" data-zh-aria-label="第 6 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="6"
-      aria-label="Go to slide 7">
+      aria-label="Go to slide 7" data-zh-aria-label="第 7 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="7"
-      aria-label="Go to slide 8">
+      aria-label="Go to slide 8" data-zh-aria-label="第 8 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="8"
-      aria-label="Go to slide 9">
+      aria-label="Go to slide 9" data-zh-aria-label="第 9 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="9"
-      aria-label="Go to slide 10">
+      aria-label="Go to slide 10" data-zh-aria-label="第 10 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="10"
-      aria-label="Go to slide 11">
+      aria-label="Go to slide 11" data-zh-aria-label="第 11 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="11"
-      aria-label="Go to slide 12">
+      aria-label="Go to slide 12" data-zh-aria-label="第 12 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="12"
-      aria-label="Go to slide 13">
+      aria-label="Go to slide 13" data-zh-aria-label="第 13 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="13"
-      aria-label="Go to slide 14">
+      aria-label="Go to slide 14" data-zh-aria-label="第 14 张">
      </li>
      
    </ol>
    <div class="carousel__inner">
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_3756.jpg" alt="Half Dome" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_3756.jpg" alt="Half Dome" data-zh-alt="半穹顶" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Half Dome"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Half Dome" data-zh-aria-label="半穹顶的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Glacier%20point%20Yosemite"
             data-title="Map showing location for Half Dome"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Half Dome</h5>
-             Half dome from glacier point.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_3756.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Half Dome</span><span data-l="zh" lang="zh-Hans">半穹顶</span></h5>
+             <span data-l="en">Half dome from glacier point.</span><span data-l="zh" lang="zh-Hans">从 Glacier Point 看半穹顶。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_3756.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_3764.jpg" alt="Glacier point" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_3764.jpg" alt="Glacier point" data-zh-alt="Glacier Point" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Glacier point"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Glacier point" data-zh-aria-label="Glacier Point的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Glacier%20point%20Yosemite"
             data-title="Map showing location for Glacier point"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Glacier point</h5>
-             An overview of glacier point.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_3764.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Glacier point</span><span data-l="zh" lang="zh-Hans">Glacier Point</span></h5>
+             <span data-l="en">An overview of glacier point.</span><span data-l="zh" lang="zh-Hans">Glacier Point 全景。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_3764.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_3915.jpg" alt="El Capitan" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_3915.jpg" alt="El Capitan" data-zh-alt="酋长岩" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for El Capitan"
+           <span class="gallery-map" role="img" aria-label="Map showing location for El Capitan" data-zh-aria-label="酋长岩的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=El%20capitan%20Yosemite"
             data-title="Map showing location for El Capitan"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">El Capitan</h5>
-             Iconic view of El Capitan.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_3915.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">El Capitan</span><span data-l="zh" lang="zh-Hans">酋长岩</span></h5>
+             <span data-l="en">Iconic view of El Capitan.</span><span data-l="zh" lang="zh-Hans">酋长岩的经典视角。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_3915.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_3918.jpg" alt="Tunnel View" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_3918.jpg" alt="Tunnel View" data-zh-alt="隧道观景点" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Tunnel View"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Tunnel View" data-zh-aria-label="隧道观景点的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=El%20capitan%20Yosemite"
             data-title="Map showing location for Tunnel View"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Tunnel View</h5>
-             Iconic view of tunnel view in Yosemite national park.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_3918.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Tunnel View</span><span data-l="zh" lang="zh-Hans">隧道观景点</span></h5>
+             <span data-l="en">Iconic view of tunnel view in Yosemite national park.</span><span data-l="zh" lang="zh-Hans">优胜美地国家公园隧道观景点的经典视角。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_3918.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_3937.jpg" alt="Tunnel View 2" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_3937.jpg" alt="Tunnel View 2" data-zh-alt="隧道观景点 2" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Tunnel View 2"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Tunnel View 2" data-zh-aria-label="隧道观景点 2的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Tunnel%20%view%20Yosemite"
             data-title="Map showing location for Tunnel View 2"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Tunnel View 2</h5>
-             Iconic view of tunnel view in Yosemite national park.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_3937.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Tunnel View 2</span><span data-l="zh" lang="zh-Hans">隧道观景点 2</span></h5>
+             <span data-l="en">Iconic view of tunnel view in Yosemite national park.</span><span data-l="zh" lang="zh-Hans">优胜美地国家公园隧道观景点的经典视角。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_3937.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_7761.jpg" alt="Vikingshome" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_7761.jpg" alt="Vikingshome" data-zh-alt="Vikingsholm" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Vikingshome"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Vikingshome" data-zh-aria-label="Vikingsholm的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Vikingshome%20%lake%20tahoe"
             data-title="Map showing location for Vikingshome"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Vikingshome</h5>
-             Vikingshome at Lake Tahoe.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_7761.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Vikingshome</span><span data-l="zh" lang="zh-Hans">Vikingsholm</span></h5>
+             <span data-l="en">Vikingshome at Lake Tahoe.</span><span data-l="zh" lang="zh-Hans">太浩湖边的 Vikingsholm。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_7761.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_7792.jpg" alt="Lake Tahoe" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_7792.jpg" alt="Lake Tahoe" data-zh-alt="太浩湖" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Lake Tahoe"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Lake Tahoe" data-zh-aria-label="太浩湖的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=lake%20tahoe"
             data-title="Map showing location for Lake Tahoe"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Lake Tahoe</h5>
-             A overview of Lake Tahoe.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_7792.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Lake Tahoe</span><span data-l="zh" lang="zh-Hans">太浩湖</span></h5>
+             <span data-l="en">A overview of Lake Tahoe.</span><span data-l="zh" lang="zh-Hans">太浩湖全景。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_7792.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_7821.jpg" alt="Lake Tahoe 2" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_7821.jpg" alt="Lake Tahoe 2" data-zh-alt="太浩湖 2" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Lake Tahoe 2"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Lake Tahoe 2" data-zh-aria-label="太浩湖 2的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=lake%20tahoe"
             data-title="Map showing location for Lake Tahoe 2"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Lake Tahoe 2</h5>
-             A overview of Lake Tahoe from east coast.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_7821.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Lake Tahoe 2</span><span data-l="zh" lang="zh-Hans">太浩湖 2</span></h5>
+             <span data-l="en">A overview of Lake Tahoe from east coast.</span><span data-l="zh" lang="zh-Hans">从东岸看太浩湖全景。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_7821.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_7981.jpg" alt="Sunset at Lake Tahoe" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_7981.jpg" alt="Sunset at Lake Tahoe" data-zh-alt="太浩湖日落" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Sunset at Lake Tahoe"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Sunset at Lake Tahoe" data-zh-aria-label="太浩湖日落的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=lake%20tahoe"
             data-title="Map showing location for Sunset at Lake Tahoe"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Sunset at Lake Tahoe</h5>
-             Stunning sun set view at Lake Tahoe.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_7981.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Sunset at Lake Tahoe</span><span data-l="zh" lang="zh-Hans">太浩湖日落</span></h5>
+             <span data-l="en">Stunning sun set view at Lake Tahoe.</span><span data-l="zh" lang="zh-Hans">太浩湖的日落。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_7981.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_8004.jpg" alt="Railway at Lake Tahoe" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_8004.jpg" alt="Railway at Lake Tahoe" data-zh-alt="太浩湖边的铁路" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Railway at Lake Tahoe"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Railway at Lake Tahoe" data-zh-aria-label="太浩湖边的铁路的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=lake%20tahoe"
             data-title="Map showing location for Railway at Lake Tahoe"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Railway at Lake Tahoe</h5>
-             Railway at Lake Tahoe.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_8004.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Railway at Lake Tahoe</span><span data-l="zh" lang="zh-Hans">太浩湖边的铁路</span></h5>
+             <span data-l="en">Railway at Lake Tahoe.</span><span data-l="zh" lang="zh-Hans">太浩湖边的铁路。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_8004.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_8064.jpg" alt="Giraffe" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_8064.jpg" alt="Giraffe" data-zh-alt="长颈鹿" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Giraffe"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Giraffe" data-zh-aria-label="长颈鹿的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=san%20francisco%20zoo"
             data-title="Map showing location for Giraffe"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Giraffe</h5>
-             Giraffe bending her neck at San Francisco Zoo.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_8064.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Giraffe</span><span data-l="zh" lang="zh-Hans">长颈鹿</span></h5>
+             <span data-l="en">Giraffe bending her neck at San Francisco Zoo.</span><span data-l="zh" lang="zh-Hans">旧金山动物园里一只弯着脖子的长颈鹿。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_8064.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_8108.jpg" alt="Tiger" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_8108.jpg" alt="Tiger" data-zh-alt="老虎" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Tiger"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Tiger" data-zh-aria-label="老虎的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=san%20francisco%20zoo"
             data-title="Map showing location for Tiger"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Tiger</h5>
-             Tiger walking at San Francisco Zoo.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_8108.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Tiger</span><span data-l="zh" lang="zh-Hans">老虎</span></h5>
+             <span data-l="en">Tiger walking at San Francisco Zoo.</span><span data-l="zh" lang="zh-Hans">旧金山动物园里一只正在踱步的老虎。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_8108.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_8165.jpg" alt="Goat" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_8165.jpg" alt="Goat" data-zh-alt="山羊" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Goat"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Goat" data-zh-aria-label="山羊的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=san%20francisco%20zoo"
             data-title="Map showing location for Goat"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Goat</h5>
-             Goat resting at San Francisco Zoo.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_8165.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Goat</span><span data-l="zh" lang="zh-Hans">山羊</span></h5>
+             <span data-l="en">Goat resting at San Francisco Zoo.</span><span data-l="zh" lang="zh-Hans">旧金山动物园里一只正在休息的山羊。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_8165.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/california/DSC_8196.jpg" alt="Japanese Garden" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/california/DSC_8196.jpg" alt="Japanese Garden" data-zh-alt="日本庭园" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Japanese Garden"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Japanese Garden" data-zh-aria-label="日本庭园的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=japanese%20garden%20san%20francisco"
             data-title="Map showing location for Japanese Garden"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Japanese Garden</h5>
-             Japanese garden in San Francisco.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_8196.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Japanese Garden</span><span data-l="zh" lang="zh-Hans">日本庭园</span></h5>
+             <span data-l="en">Japanese garden in San Francisco.</span><span data-l="zh" lang="zh-Hans">旧金山的日本庭园。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/california/DSC_8196.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
    </div>
-   <button class="carousel__btn carousel__btn--prev" aria-label="Previous slide">
+   <button class="carousel__btn carousel__btn--prev" aria-label="Previous slide" data-zh-aria-label="上一张">
      <span aria-hidden="true">&#9664;</span>
-     <span class="sr-only">Previous</span>
+     <span class="sr-only"><span data-l="en">Previous</span><span data-l="zh" lang="zh-Hans">上一张</span></span>
    </button>
-   <button class="carousel__btn carousel__btn--next" aria-label="Next slide">
+   <button class="carousel__btn carousel__btn--next" aria-label="Next slide" data-zh-aria-label="下一张">
      <span aria-hidden="true">&#9654;</span>
-     <span class="sr-only">Next</span>
+     <span class="sr-only"><span data-l="en">Next</span><span data-l="zh" lang="zh-Hans">下一张</span></span>
    </button>
 </div>
 
@@ -758,147 +783,147 @@
      
      <li class="carousel__indicator is-active"
       data-index="0"
-      aria-label="Go to slide 1">
+      aria-label="Go to slide 1" data-zh-aria-label="第 1 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="1"
-      aria-label="Go to slide 2">
+      aria-label="Go to slide 2" data-zh-aria-label="第 2 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="2"
-      aria-label="Go to slide 3">
+      aria-label="Go to slide 3" data-zh-aria-label="第 3 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="3"
-      aria-label="Go to slide 4">
+      aria-label="Go to slide 4" data-zh-aria-label="第 4 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="4"
-      aria-label="Go to slide 5">
+      aria-label="Go to slide 5" data-zh-aria-label="第 5 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="5"
-      aria-label="Go to slide 6">
+      aria-label="Go to slide 6" data-zh-aria-label="第 6 张">
      </li>
      
    </ol>
    <div class="carousel__inner">
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/texas/DSC_3409.jpg" alt="Colorful Cave" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/texas/DSC_3409.jpg" alt="Colorful Cave" data-zh-alt="彩色洞穴" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Colorful Cave"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Colorful Cave" data-zh-aria-label="彩色洞穴的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Longhorn%20Cavern"
             data-title="Map showing location for Colorful Cave"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Colorful Cave</h5>
-             Cave illuminated by colorful lights in Longhorn Cavern near Austin, TX.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/texas/DSC_3409.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Colorful Cave</span><span data-l="zh" lang="zh-Hans">彩色洞穴</span></h5>
+             <span data-l="en">Cave illuminated by colorful lights in Longhorn Cavern near Austin, TX.</span><span data-l="zh" lang="zh-Hans">得州奥斯汀附近 Longhorn Cavern 里被彩灯照亮的洞穴。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/texas/DSC_3409.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/texas/DSC_3463.jpg" alt="Space Shuttle" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/texas/DSC_3463.jpg" alt="Space Shuttle" data-zh-alt="航天飞机" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Space Shuttle"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Space Shuttle" data-zh-aria-label="航天飞机的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Johnson%20Space%20Center"
             data-title="Map showing location for Space Shuttle"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Space Shuttle</h5>
-             Space shuttle in Houston NASA campus.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/texas/DSC_3463.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Space Shuttle</span><span data-l="zh" lang="zh-Hans">航天飞机</span></h5>
+             <span data-l="en">Space shuttle in Houston NASA campus.</span><span data-l="zh" lang="zh-Hans">休斯敦 NASA 园区里的航天飞机。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/texas/DSC_3463.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/texas/DSC_4183.jpg" alt="Fishes &amp; Duck" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/texas/DSC_4183.jpg" alt="Fishes &amp; Duck" data-zh-alt="鱼和鸭子" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Fishes &amp; Duck"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Fishes &amp; Duck" data-zh-aria-label="鱼和鸭子的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Japanese%20Tea%20Garden%20San%Antonio"
             data-title="Map showing location for Fishes &amp; Duck"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Fishes &amp; Duck</h5>
-             Fishes and duck in Japanese garden in San Antonio, TX.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/texas/DSC_4183.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Fishes &amp; Duck</span><span data-l="zh" lang="zh-Hans">鱼和鸭子</span></h5>
+             <span data-l="en">Fishes and duck in Japanese garden in San Antonio, TX.</span><span data-l="zh" lang="zh-Hans">得州圣安东尼奥日本庭园里的鱼和鸭子。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/texas/DSC_4183.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/texas/DSC_4210.jpg" alt="Japanese Garden" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/texas/DSC_4210.jpg" alt="Japanese Garden" data-zh-alt="日本庭园" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Japanese Garden"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Japanese Garden" data-zh-aria-label="日本庭园的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Japanese%20Tea%20Garden%20San%Antonio"
             data-title="Map showing location for Japanese Garden"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Japanese Garden</h5>
-             The Japanese garden in San Antonio, TX.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/texas/DSC_4210.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Japanese Garden</span><span data-l="zh" lang="zh-Hans">日本庭园</span></h5>
+             <span data-l="en">The Japanese garden in San Antonio, TX.</span><span data-l="zh" lang="zh-Hans">得州圣安东尼奥的日本庭园。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/texas/DSC_4210.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/texas/DSC_4215.jpg" alt="Japanese Garden" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/texas/DSC_4215.jpg" alt="Japanese Garden" data-zh-alt="日本庭园" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Japanese Garden"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Japanese Garden" data-zh-aria-label="日本庭园的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Japanese%20Tea%20Garden%20San%Antonio"
             data-title="Map showing location for Japanese Garden"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Japanese Garden</h5>
-             The Japanese garden in San Antonio, TX.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/texas/DSC_4215.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Japanese Garden</span><span data-l="zh" lang="zh-Hans">日本庭园</span></h5>
+             <span data-l="en">The Japanese garden in San Antonio, TX.</span><span data-l="zh" lang="zh-Hans">得州圣安东尼奥的日本庭园。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/texas/DSC_4215.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/texas/DSC_6862.jpg" alt="New year light show" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/texas/DSC_6862.jpg" alt="New year light show" data-zh-alt="新年灯光秀" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for New year light show"
+           <span class="gallery-map" role="img" aria-label="Map showing location for New year light show" data-zh-aria-label="新年灯光秀的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Houston"
             data-title="Map showing location for New year light show"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">New year light show</h5>
-             New year light show in Houston, TX.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/texas/DSC_6862.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">New year light show</span><span data-l="zh" lang="zh-Hans">新年灯光秀</span></h5>
+             <span data-l="en">New year light show in Houston, TX.</span><span data-l="zh" lang="zh-Hans">得州休斯敦的新年灯光秀。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/texas/DSC_6862.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
    </div>
-   <button class="carousel__btn carousel__btn--prev" aria-label="Previous slide">
+   <button class="carousel__btn carousel__btn--prev" aria-label="Previous slide" data-zh-aria-label="上一张">
      <span aria-hidden="true">&#9664;</span>
-     <span class="sr-only">Previous</span>
+     <span class="sr-only"><span data-l="en">Previous</span><span data-l="zh" lang="zh-Hans">上一张</span></span>
    </button>
-   <button class="carousel__btn carousel__btn--next" aria-label="Next slide">
+   <button class="carousel__btn carousel__btn--next" aria-label="Next slide" data-zh-aria-label="下一张">
      <span aria-hidden="true">&#9654;</span>
-     <span class="sr-only">Next</span>
+     <span class="sr-only"><span data-l="en">Next</span><span data-l="zh" lang="zh-Hans">下一张</span></span>
    </button>
 </div>
 
@@ -910,147 +935,147 @@
      
      <li class="carousel__indicator is-active"
       data-index="0"
-      aria-label="Go to slide 1">
+      aria-label="Go to slide 1" data-zh-aria-label="第 1 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="1"
-      aria-label="Go to slide 2">
+      aria-label="Go to slide 2" data-zh-aria-label="第 2 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="2"
-      aria-label="Go to slide 3">
+      aria-label="Go to slide 3" data-zh-aria-label="第 3 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="3"
-      aria-label="Go to slide 4">
+      aria-label="Go to slide 4" data-zh-aria-label="第 4 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="4"
-      aria-label="Go to slide 5">
+      aria-label="Go to slide 5" data-zh-aria-label="第 5 张">
      </li>
      
      <li class="carousel__indicator"
       data-index="5"
-      aria-label="Go to slide 6">
+      aria-label="Go to slide 6" data-zh-aria-label="第 6 张">
      </li>
      
    </ol>
    <div class="carousel__inner">
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/uk/IMG_20190914_1827.jpg" alt="Dover Train Station" width="2048" height="1536" loading="lazy">
+       <img class="d-block w-100" src="/photos/uk/IMG_20190914_1827.jpg" alt="Dover Train Station" data-zh-alt="多佛火车站" width="2048" height="1536" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Dover Train Station"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Dover Train Station" data-zh-aria-label="多佛火车站的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Dover%20Priory"
             data-title="Map showing location for Dover Train Station"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Dover Train Station</h5>
-             The train station at Dover.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/uk/IMG_20190914_1827.jpg">Original</a>
+             <h5 class="mt-0"><span data-l="en">Dover Train Station</span><span data-l="zh" lang="zh-Hans">多佛火车站</span></h5>
+             <span data-l="en">The train station at Dover.</span><span data-l="zh" lang="zh-Hans">多佛的火车站。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/uk/IMG_20190914_1827.jpg"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/uk/IMG_20190914_1430.jpg" alt="National Trust The White Cliffs of Dover" width="1536" height="2048" loading="lazy">
+       <img class="d-block w-100" src="/photos/uk/IMG_20190914_1430.jpg" alt="National Trust The White Cliffs of Dover" data-zh-alt="多佛白崖（国民信托）" width="1536" height="2048" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for National Trust The White Cliffs of Dover"
+           <span class="gallery-map" role="img" aria-label="Map showing location for National Trust The White Cliffs of Dover" data-zh-aria-label="多佛白崖（国民信托）的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Dover%20Langdon%20Hole%20Park"
             data-title="Map showing location for National Trust The White Cliffs of Dover"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">National Trust The White Cliffs of Dover</h5>
-             The White Cliffs of Dover.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/uk/IMG_20190914_1430.jpg">Original</a>
+             <h5 class="mt-0"><span data-l="en">National Trust The White Cliffs of Dover</span><span data-l="zh" lang="zh-Hans">多佛白崖（国民信托）</span></h5>
+             <span data-l="en">The White Cliffs of Dover.</span><span data-l="zh" lang="zh-Hans">多佛白崖。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/uk/IMG_20190914_1430.jpg"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/uk/DSC_9493.jpg" alt="Tower Bridge" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/uk/DSC_9493.jpg" alt="Tower Bridge" data-zh-alt="塔桥" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Tower Bridge"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Tower Bridge" data-zh-aria-label="塔桥的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Tower%20Bridge"
             data-title="Map showing location for Tower Bridge"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Tower Bridge</h5>
-             The Tower bridge over Thames.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/uk/DSC_9493.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Tower Bridge</span><span data-l="zh" lang="zh-Hans">塔桥</span></h5>
+             <span data-l="en">The Tower bridge over Thames.</span><span data-l="zh" lang="zh-Hans">泰晤士河上的塔桥。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/uk/DSC_9493.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/uk/DSC_9569.jpg" alt="Thinking King?" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/uk/DSC_9569.jpg" alt="Thinking King?" data-zh-alt="沉思的国王？" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Thinking King?"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Thinking King?" data-zh-aria-label="沉思的国王？的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=British%20Museum"
             data-title="Map showing location for Thinking King?"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Thinking King?</h5>
-             A chess piece in British Museum. Not sure if it is a King or a Bishop
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/uk/DSC_9569.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Thinking King?</span><span data-l="zh" lang="zh-Hans">沉思的国王？</span></h5>
+             <span data-l="en">A chess piece in British Museum. Not sure if it is a King or a Bishop</span><span data-l="zh" lang="zh-Hans">大英博物馆里的一枚棋子，不确定是国王还是主教。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/uk/DSC_9569.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/uk/DSC_9662.jpg" alt="London Eye" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/uk/DSC_9662.jpg" alt="London Eye" data-zh-alt="伦敦眼" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for London Eye"
+           <span class="gallery-map" role="img" aria-label="Map showing location for London Eye" data-zh-aria-label="伦敦眼的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=London%20Eye"
             data-title="Map showing location for London Eye"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">London Eye</h5>
-             London eye on the Thames.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/uk/DSC_9662.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">London Eye</span><span data-l="zh" lang="zh-Hans">伦敦眼</span></h5>
+             <span data-l="en">London eye on the Thames.</span><span data-l="zh" lang="zh-Hans">泰晤士河边的伦敦眼。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/uk/DSC_9662.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
      <div class="carousel__slide">
-       <img class="d-block w-100" src="/photos/uk/DSC_9688.jpg" alt="Victoria Memorial" width="2048" height="1356" loading="lazy">
+       <img class="d-block w-100" src="/photos/uk/DSC_9688.jpg" alt="Victoria Memorial" data-zh-alt="维多利亚纪念碑" width="2048" height="1356" loading="lazy">
        <div class="carousel__caption rounded">
          <div class="gallery-caption-media">
-           <span class="gallery-map" role="img" aria-label="Map showing location for Victoria Memorial"
+           <span class="gallery-map" role="img" aria-label="Map showing location for Victoria Memorial" data-zh-aria-label="维多利亚纪念碑的位置地图"
             data-src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCGbKfu45uoLF7Kd-og1LxPutiEAx_45Q8&q=Buckingham%20Palace"
             data-title="Map showing location for Victoria Memorial"></span>
            
            <div class="align-self-center">
-             <h5 class="mt-0">Victoria Memorial</h5>
-             Victoria Memorial in front of Buckingham Palace.
-             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/uk/DSC_9688.JPG">Original</a>
+             <h5 class="mt-0"><span data-l="en">Victoria Memorial</span><span data-l="zh" lang="zh-Hans">维多利亚纪念碑</span></h5>
+             <span data-l="en">Victoria Memorial in front of Buckingham Palace.</span><span data-l="zh" lang="zh-Hans">白金汉宫前的维多利亚纪念碑。</span>
+             <a class="gallery-original" href="https://github.com/phg1024/photos/releases/download/uk/DSC_9688.JPG"><span data-l="en">Original</span><span data-l="zh" lang="zh-Hans">原图</span></a>
            </div>
          </div>
        </div>
      </div>
      
    </div>
-   <button class="carousel__btn carousel__btn--prev" aria-label="Previous slide">
+   <button class="carousel__btn carousel__btn--prev" aria-label="Previous slide" data-zh-aria-label="上一张">
      <span aria-hidden="true">&#9664;</span>
-     <span class="sr-only">Previous</span>
+     <span class="sr-only"><span data-l="en">Previous</span><span data-l="zh" lang="zh-Hans">上一张</span></span>
    </button>
-   <button class="carousel__btn carousel__btn--next" aria-label="Next slide">
+   <button class="carousel__btn carousel__btn--next" aria-label="Next slide" data-zh-aria-label="下一张">
      <span aria-hidden="true">&#9654;</span>
-     <span class="sr-only">Next</span>
+     <span class="sr-only"><span data-l="en">Next</span><span data-l="zh" lang="zh-Hans">下一张</span></span>
    </button>
 </div>
 
@@ -1103,15 +1128,16 @@
 
  <footer class="site-footer">
   <div class="site-footer__inner">
-   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2026</span> Peihong Guo</p>
-   <nav class="site-footer__links" aria-label="Footer navigation">
-    <a class="site-footer__link" href="/privacy/">Privacy</a>
+   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2027</span> Peihong Guo</p>
+   <nav class="site-footer__links" aria-label="Footer navigation" data-zh-aria-label="页脚导航">
+    <a class="site-footer__link" href="/privacy/"><span data-l="en">Privacy</span><span data-l="zh" lang="zh-Hans">隐私</span></a>
    </nav>
   </div>
  </footer>
 </div>
 
 
+<script src="/js/lang.js"></script>
 <script src="/js/main.js"></script>
 <span id="scripts-ready" hidden></span>
 

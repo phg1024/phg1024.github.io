@@ -1,0 +1,24 @@
+/* giscus in the matrix theme. Matrix: green on black, one monospace face, square corners.
+   The colours are the theme's own (src/styles/themes/); base.css explains the rest. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import url("syntax-dark.css");
+@import url("base.css");
+main {
+  --site-text: #d8ffd8;
+  --site-muted: #84d184;
+  --site-soft: #58a658;
+  --site-border: rgba(96, 255, 128, 0.28);
+  --site-tint: rgba(96, 255, 128, 0.07);
+  --site-solid: #08160a;
+  --site-accent: #7cff9d;
+  --site-link: #7cff9d;
+  --site-on-accent: #020703;
+  --site-ok: #7cff9d;
+  --site-warn: #e6ff7c;
+  --site-bad: #ff8a7c;
+  --site-radius: 0;
+  --site-font: "IBM Plex Mono", "Courier New", "PingFang SC", monospace;
+  --site-mono: "IBM Plex Mono", "Courier New", monospace;
+  --site-avatar-radius: 0;
+  --site-size: 14px;
+}

@@ -87,9 +87,29 @@
      document.documentElement.setAttribute('data-theme', savedTheme);
   })();
  </script>
+ <script>
+  // The interface language (see "The interface in two languages" in eleventy.config.js): the
+  // reader's choice from the Language menu, else the browser's language. It is set here, before
+  // the first paint, so the page never shows in the wrong language first.
+  //  - A post's Chinese version (<html lang="zh-Hans">) is a Chinese page whatever the setting.
+  //  - A post that has a Chinese version (data-alt) hands a Chinese reader over to it.
+  (function () {
+    var root = document.documentElement;
+    var pageIsChinese = root.lang.indexOf('zh') === 0;
+    var saved = null;
+    try { saved = localStorage.getItem('site-lang'); } catch (e) {}
+    var want = (saved === 'zh' || saved === 'en') ? saved : (/^zh\b/i.test(navigator.language || '') ? 'zh' : 'en');
+    var alt = root.getAttribute('data-alt');
+    if (pageIsChinese) want = 'zh';
+    else if (want === 'zh' && alt) location.replace(alt + location.hash);
+    root.setAttribute('data-ui', want);
+    // Chinese text needs its own font in the Ink theme; only readers who see Chinese load it.
+    if (want === 'zh' && !pageIsChinese) document.write('<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..700&display=swap" rel="stylesheet">');
+  })();
+ </script>
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Klee+One:wght@400;600&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
  <title>Making Bread (6): Banana Bun | Peihong Guo</title>
  <meta name="description" content="Making banana bun using a youtube recipe.">
  <meta name="google-site-verification" content="3k8_xv-LO6SEP4WByxUQi_u4AAJXbmzHqbrOnKQ-xg4">
@@ -97,6 +117,7 @@
  <link rel="alternate" type="application/atom+xml" title="Peihong Guo: writing" href="https://phg1024.github.io/feed.xml">
  <meta property="og:site_name" content="Peihong Guo">
  <meta property="og:type" content="article">
+ <meta property="og:locale" content="en_US">
  <meta property="og:title" content="Making Bread (6): Banana Bun | Peihong Guo">
  <meta property="og:description" content="Making banana bun using a youtube recipe.">
  <meta property="og:url" content="https://phg1024.github.io/bread/banana-bun/">
@@ -114,43 +135,46 @@
 </head><body class="proto">
 <canvas class="theme-backdrop" aria-hidden="true"></canvas>
 <canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
-<a class="skip-to-content" href="#main-content">Skip to content</a>
+<a class="skip-to-content" href="#main-content"><span data-l="en">Skip to content</span><span data-l="zh" lang="zh-Hans">跳到正文</span></a>
 <div class="site-shell">
  <header class="site-header">
   <div class="site-header__inner">
    <a class="site-brand" href="/">
     <span class="site-brand__name">Peihong Guo</span>
-    <span class="site-brand__tag">AI · Graphics · Doodling</span>
+    <span class="site-brand__tag"><span data-l="en">AI · Graphics · Doodling</span><span data-l="zh" lang="zh-Hans">AI · 图形学 · 折腾</span></span>
    </a>
-   <nav class="site-nav" aria-label="Primary navigation">
-    <a class="site-nav__link" href="/writing/">Writing</a>
-    <a class="site-nav__link is-active" href="/projects/">Projects</a>
-    <a class="site-nav__link" href="/gallery/">Photos</a>
-    <a class="site-nav__link" href="/about/">About</a>
-   </nav><ul class="proto-rail__tags" aria-label="Browse by area">
+   <nav class="site-nav" aria-label="Primary navigation" data-zh-aria-label="主导航">
+    <a class="site-nav__link" href="/writing/"><span data-l="en">Writing</span><span data-l="zh" lang="zh-Hans">文章</span></a>
+    <a class="site-nav__link is-active" href="/projects/"><span data-l="en">Projects</span><span data-l="zh" lang="zh-Hans">项目</span></a>
+    <a class="site-nav__link" href="/gallery/"><span data-l="en">Photos</span><span data-l="zh" lang="zh-Hans">照片</span></a>
+    <a class="site-nav__link" href="/about/"><span data-l="en">About</span><span data-l="zh" lang="zh-Hans">关于</span></a>
+   </nav><ul class="proto-rail__tags" aria-label="Browse by area" data-zh-aria-label="按领域浏览">
     <li><a class="proto-rail__tag" href="/tag/ai/">AI <span class="proto-rail__count">25</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/graphics/">Graphics <span class="proto-rail__count">6</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/doodling/">Doodling <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/graphics/"><span data-l="en">Graphics</span><span data-l="zh" lang="zh-Hans">图形学</span> <span class="proto-rail__count">6</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span> <span class="proto-rail__count">12</span></a></li>
    </ul>
-   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic">
-    <li><a class="proto-rail__tag" href="/tag/home-lab/">Home lab <span class="proto-rail__count">14</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/agents/">Agents <span class="proto-rail__count">12</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/hardware/">Hardware <span class="proto-rail__count">12</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/local-inference/">Local inference <span class="proto-rail__count">11</span></a></li>
+   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic" data-zh-aria-label="按主题浏览">
+    <li><a class="proto-rail__tag" href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span> <span class="proto-rail__count">14</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/agents/"><span data-l="en">Agents</span><span data-l="zh" lang="zh-Hans">Agent</span> <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/hardware/"><span data-l="en">Hardware</span><span data-l="zh" lang="zh-Hans">硬件</span> <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/local-inference/"><span data-l="en">Local inference</span><span data-l="zh" lang="zh-Hans">本地推理</span> <span class="proto-rail__count">11</span></a></li>
     <li><a class="proto-rail__tag" href="/tag/web/">Web <span class="proto-rail__count">9</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/image-processing/">Image processing <span class="proto-rail__count">5</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/rendering/">Rendering <span class="proto-rail__count">4</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/ml-research/">ML research <span class="proto-rail__count">3</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/">Wukong &amp; Friends <span class="proto-rail__count">2</span></a></li>
-   </ul><div class="proto-rail__theme">
+    <li><a class="proto-rail__tag" href="/tag/image-processing/"><span data-l="en">Image processing</span><span data-l="zh" lang="zh-Hans">图像处理</span> <span class="proto-rail__count">5</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/rendering/"><span data-l="en">Rendering</span><span data-l="zh" lang="zh-Hans">渲染</span> <span class="proto-rail__count">4</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/ml-research/"><span data-l="en">ML research</span><span data-l="zh" lang="zh-Hans">机器学习研究</span> <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/"><span data-l="en">Wukong &amp; Friends</span><span data-l="zh" lang="zh-Hans">悟空和朋友们</span> <span class="proto-rail__count">2</span></a></li>
+   </ul><div class="proto-rail__theme"><div class="lang-switch" role="group" aria-label="Language" data-zh-aria-label="语言">
+       <button class="lang-switch__btn" type="button" data-lang="en" lang="en">EN</button>
+       <button class="lang-switch__btn" type="button" data-lang="zh" lang="zh-Hans">中文</button>
+     </div>
      <label class="theme-toggle" for="theme-toggle">
-       <span class="theme-toggle__label">Theme</span>
-       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
-     <option value="minimalist">Ink</option>
-     <option value="cyberpunk">Cyberpunk</option>
-     <option value="matrix">Matrix</option>
-     <option value="industrial">Industrial</option>
-     <option value="win31">Windows 3.1</option>
+       <span class="theme-toggle__label"><span data-l="en">Theme</span><span data-l="zh" lang="zh-Hans">主题</span></span>
+       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme" data-zh-aria-label="选择主题">
+     <option value="minimalist" data-zh="水墨">Ink</option>
+     <option value="cyberpunk" data-zh="赛博朋克">Cyberpunk</option>
+     <option value="matrix" data-zh="黑客帝国">Matrix</option>
+     <option value="industrial" data-zh="工业">Industrial</option>
+     <option value="win31" data-zh="Windows 3.1">Windows 3.1</option>
      </select>
      </label>
    </div>
@@ -190,7 +214,7 @@
             }
          }
       </style>
-      <div class="blog-content__inner"><h1>Making Bread (6): Banana Bun</h1><p class="blog-post__date">Jan 6, 2024</p>
+      <div class="blog-content__inner"><h1>Making Bread (6): Banana Bun</h1><p class="blog-post__date"><span data-l="en">Jan 6, 2024</span><span data-l="zh" lang="zh-Hans">2024年1月6日</span></p>
 <h2>Ingredients</h2>
 <table>
 <thead>
@@ -263,32 +287,47 @@
 
       <footer class="post-meta">
         <div class="post-box post-meta__series">
-          <p class="post-meta__label">Loaf 6 of 6 in <a href="/bread/">Bread</a></p>
-          <nav class="post-pager" aria-label="Previous and next in Bread"><a class="post-pager__prev" href="/bread/rye-bread/" rel="prev"><span class="post-pager__label">← Loaf 5</span>Rye Bread</a>
+          <p class="post-meta__label"><span data-l="en">Loaf 6 of 6 in</span><span data-l="zh" lang="zh-Hans">共 6 个，这是第 6 个 ·</span> <a href="/bread/"><span data-l="en">Bread</span><span data-l="zh" lang="zh-Hans">面包</span></a></p>
+          <nav class="post-pager" aria-label="Previous and next in this series" data-zh-aria-label="本系列的上一篇和下一篇"><a class="post-pager__prev" href="/bread/rye-bread/" rel="prev"><span class="post-pager__label">← <span data-l="en">Loaf 5</span><span data-l="zh" lang="zh-Hans">第 5 个面包</span></span>Rye Bread</a>
           </nav>
         </div>
-      </footer></div>
+      </footer><section class="post-comments" id="comments" aria-label="Comments" data-zh-aria-label="评论">
+        <div class="giscus"></div>
+        <noscript><p class="post-comments__note"><span data-l="en">Comments need JavaScript. They are GitHub Discussions, shown here by giscus.</span><span data-l="zh" lang="zh-Hans">评论需要 JavaScript。评论放在 GitHub Discussions 里，由 giscus 显示在这里。</span></p></noscript>
+      </section>
+      <script>
+        (function () {
+          var root = document.documentElement;
+          var files = { minimalist: 'ink', cyberpunk: 'cyberpunk', matrix: 'matrix', industrial: 'industrial', win31: 'win31' };
+          // giscus fetches the stylesheet itself, from its own https page, so it needs an https
+          // address: this site when it is served that way, else (a preview on the LAN or on
+          // this machine) the live site's copy, which shows a change only once it is deployed.
+          var here = location.protocol === 'https:';
+          var look = function () {
+            return (here ? location.origin : "https://phg1024.github.io") + '/styles/giscus/' + (files[root.getAttribute('data-theme')] || 'ink') + '.css';
+          };
+          var s = document.createElement('script');
+          s.src = 'https://giscus.app/client.js';
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          var set = {
+            repo: 'phg1024/phg1024.github.io', 'repo-id': 'MDEwOlJlcG9zaXRvcnkxMjkzMTI4Mg==',
+            category: 'Announcements', 'category-id': 'DIC_kwDOAMVQ0s4C7kuQ',
+            mapping: 'specific', term: "/bread/banana-bun/", strict: '1',
+            'reactions-enabled': '1', 'emit-metadata': '0', 'input-position': 'top', loading: 'lazy',
+            theme: look(), lang: root.getAttribute('data-ui') === 'zh' ? 'zh-CN' : 'en'
+          };
+          Object.keys(set).forEach(function (k) { s.setAttribute('data-' + k, set[k]); });
+          document.querySelector('.post-comments .giscus').after(s);
+          // Follow the Theme menu without reloading the thread.
+          new MutationObserver(function () {
+            var frame = document.querySelector('iframe.giscus-frame');
+            if (frame && frame.contentWindow) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: look() } } }, 'https://giscus.app');
+          }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script></div>
 </div>
 
-<div id="disqus_thread"></div>
-<script>
-     var disqus_config = function () {
-        this.page.identifier = "/bread/banana-bun/";
-      };
-
-      (function () {
-        var d = document, s = d.createElement('script');
-        s.src = 'https://pgh1024.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-         (d.head || d.body).appendChild(s);
-      })();
-</script>
-<noscript>
-    Please enable JavaScript to view the
-     <a href="https://disqus.com/?ref_noscript" rel="nofollow">
-        comments powered by Disqus.
-     </a>
-</noscript>
 
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <script>
@@ -306,15 +345,16 @@
 
  <footer class="site-footer">
   <div class="site-footer__inner">
-   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2026</span> Peihong Guo</p>
-   <nav class="site-footer__links" aria-label="Footer navigation">
-    <a class="site-footer__link" href="/privacy/">Privacy</a>
+   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2027</span> Peihong Guo</p>
+   <nav class="site-footer__links" aria-label="Footer navigation" data-zh-aria-label="页脚导航">
+    <a class="site-footer__link" href="/privacy/"><span data-l="en">Privacy</span><span data-l="zh" lang="zh-Hans">隐私</span></a>
    </nav>
   </div>
  </footer>
 </div>
 
 
+<script src="/js/lang.js"></script>
 <script src="/js/main.js"></script>
 <span id="scripts-ready" hidden></span>
 

@@ -87,16 +87,38 @@
      document.documentElement.setAttribute('data-theme', savedTheme);
   })();
  </script>
+ <script>
+  // The interface language (see "The interface in two languages" in eleventy.config.js): the
+  // reader's choice from the Language menu, else the browser's language. It is set here, before
+  // the first paint, so the page never shows in the wrong language first.
+  //  - A post's Chinese version (<html lang="zh-Hans">) is a Chinese page whatever the setting.
+  //  - A post that has a Chinese version (data-alt) hands a Chinese reader over to it.
+  (function () {
+    var root = document.documentElement;
+    var pageIsChinese = root.lang.indexOf('zh') === 0;
+    var saved = null;
+    try { saved = localStorage.getItem('site-lang'); } catch (e) {}
+    var want = (saved === 'zh' || saved === 'en') ? saved : (/^zh\b/i.test(navigator.language || '') ? 'zh' : 'en');
+    var alt = root.getAttribute('data-alt');
+    if (pageIsChinese) want = 'zh';
+    else if (want === 'zh' && alt) location.replace(alt + location.hash);
+    root.setAttribute('data-ui', want);
+    // Chinese text needs its own font in the Ink theme; only readers who see Chinese load it.
+    if (want === 'zh' && !pageIsChinese) document.write('<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..700&display=swap" rel="stylesheet">');
+  })();
+ </script>
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Klee+One:wght@400;600&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
  <title>Doodling | Peihong Guo</title>
+ <script>if (document.documentElement.getAttribute('data-ui') === 'zh') document.title = "折腾 | Peihong Guo";</script>
  <meta name="description" content="Doodling: Everything else I build for fun: this site, home gadgets, programming notes.">
  <meta name="google-site-verification" content="3k8_xv-LO6SEP4WByxUQi_u4AAJXbmzHqbrOnKQ-xg4">
  <link rel="canonical" href="https://phg1024.github.io/tag/doodling/">
  <link rel="alternate" type="application/atom+xml" title="Peihong Guo: writing" href="https://phg1024.github.io/feed.xml">
  <meta property="og:site_name" content="Peihong Guo">
  <meta property="og:type" content="website">
+ <meta property="og:locale" content="en_US">
  <meta property="og:title" content="Doodling | Peihong Guo">
  <meta property="og:description" content="Doodling: Everything else I build for fun: this site, home gadgets, programming notes.">
  <meta property="og:url" content="https://phg1024.github.io/tag/doodling/">
@@ -113,43 +135,46 @@
 </head><body class="proto">
 <canvas class="theme-backdrop" aria-hidden="true"></canvas>
 <canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
-<a class="skip-to-content" href="#main-content">Skip to content</a>
+<a class="skip-to-content" href="#main-content"><span data-l="en">Skip to content</span><span data-l="zh" lang="zh-Hans">跳到正文</span></a>
 <div class="site-shell">
  <header class="site-header">
   <div class="site-header__inner">
    <a class="site-brand" href="/">
     <span class="site-brand__name">Peihong Guo</span>
-    <span class="site-brand__tag">AI · Graphics · Doodling</span>
+    <span class="site-brand__tag"><span data-l="en">AI · Graphics · Doodling</span><span data-l="zh" lang="zh-Hans">AI · 图形学 · 折腾</span></span>
    </a>
-   <nav class="site-nav" aria-label="Primary navigation">
-    <a class="site-nav__link is-active" href="/writing/">Writing</a>
-    <a class="site-nav__link" href="/projects/">Projects</a>
-    <a class="site-nav__link" href="/gallery/">Photos</a>
-    <a class="site-nav__link" href="/about/">About</a>
-   </nav><ul class="proto-rail__tags" aria-label="Browse by area">
+   <nav class="site-nav" aria-label="Primary navigation" data-zh-aria-label="主导航">
+    <a class="site-nav__link is-active" href="/writing/"><span data-l="en">Writing</span><span data-l="zh" lang="zh-Hans">文章</span></a>
+    <a class="site-nav__link" href="/projects/"><span data-l="en">Projects</span><span data-l="zh" lang="zh-Hans">项目</span></a>
+    <a class="site-nav__link" href="/gallery/"><span data-l="en">Photos</span><span data-l="zh" lang="zh-Hans">照片</span></a>
+    <a class="site-nav__link" href="/about/"><span data-l="en">About</span><span data-l="zh" lang="zh-Hans">关于</span></a>
+   </nav><ul class="proto-rail__tags" aria-label="Browse by area" data-zh-aria-label="按领域浏览">
     <li><a class="proto-rail__tag" href="/tag/ai/">AI <span class="proto-rail__count">25</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/graphics/">Graphics <span class="proto-rail__count">6</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/doodling/" aria-current="page">Doodling <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/graphics/"><span data-l="en">Graphics</span><span data-l="zh" lang="zh-Hans">图形学</span> <span class="proto-rail__count">6</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/doodling/" aria-current="page"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span> <span class="proto-rail__count">12</span></a></li>
    </ul>
-   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic">
-    <li><a class="proto-rail__tag" href="/tag/home-lab/">Home lab <span class="proto-rail__count">14</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/agents/">Agents <span class="proto-rail__count">12</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/hardware/">Hardware <span class="proto-rail__count">12</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/local-inference/">Local inference <span class="proto-rail__count">11</span></a></li>
+   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic" data-zh-aria-label="按主题浏览">
+    <li><a class="proto-rail__tag" href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span> <span class="proto-rail__count">14</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/agents/"><span data-l="en">Agents</span><span data-l="zh" lang="zh-Hans">Agent</span> <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/hardware/"><span data-l="en">Hardware</span><span data-l="zh" lang="zh-Hans">硬件</span> <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/local-inference/"><span data-l="en">Local inference</span><span data-l="zh" lang="zh-Hans">本地推理</span> <span class="proto-rail__count">11</span></a></li>
     <li><a class="proto-rail__tag" href="/tag/web/">Web <span class="proto-rail__count">9</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/image-processing/">Image processing <span class="proto-rail__count">5</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/rendering/">Rendering <span class="proto-rail__count">4</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/ml-research/">ML research <span class="proto-rail__count">3</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/">Wukong &amp; Friends <span class="proto-rail__count">2</span></a></li>
-   </ul><div class="proto-rail__theme">
+    <li><a class="proto-rail__tag" href="/tag/image-processing/"><span data-l="en">Image processing</span><span data-l="zh" lang="zh-Hans">图像处理</span> <span class="proto-rail__count">5</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/rendering/"><span data-l="en">Rendering</span><span data-l="zh" lang="zh-Hans">渲染</span> <span class="proto-rail__count">4</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/ml-research/"><span data-l="en">ML research</span><span data-l="zh" lang="zh-Hans">机器学习研究</span> <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/"><span data-l="en">Wukong &amp; Friends</span><span data-l="zh" lang="zh-Hans">悟空和朋友们</span> <span class="proto-rail__count">2</span></a></li>
+   </ul><div class="proto-rail__theme"><div class="lang-switch" role="group" aria-label="Language" data-zh-aria-label="语言">
+       <button class="lang-switch__btn" type="button" data-lang="en" lang="en">EN</button>
+       <button class="lang-switch__btn" type="button" data-lang="zh" lang="zh-Hans">中文</button>
+     </div>
      <label class="theme-toggle" for="theme-toggle">
-       <span class="theme-toggle__label">Theme</span>
-       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
-     <option value="minimalist">Ink</option>
-     <option value="cyberpunk">Cyberpunk</option>
-     <option value="matrix">Matrix</option>
-     <option value="industrial">Industrial</option>
-     <option value="win31">Windows 3.1</option>
+       <span class="theme-toggle__label"><span data-l="en">Theme</span><span data-l="zh" lang="zh-Hans">主题</span></span>
+       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme" data-zh-aria-label="选择主题">
+     <option value="minimalist" data-zh="水墨">Ink</option>
+     <option value="cyberpunk" data-zh="赛博朋克">Cyberpunk</option>
+     <option value="matrix" data-zh="黑客帝国">Matrix</option>
+     <option value="industrial" data-zh="工业">Industrial</option>
+     <option value="win31" data-zh="Windows 3.1">Windows 3.1</option>
      </select>
      </label>
    </div>
@@ -159,112 +184,113 @@
  <main class="site-main" id="main-content" role="main">
   <section class="content-page">
     <div class="section-heading">
-        <p class="section-heading__eyebrow">Area</p>
-        <h1 class="section-heading__title">Doodling</h1>
-        <p class="section-heading__lede">Everything else I build for fun: this site, home gadgets, programming notes. 12 of 43 pieces.</p>
+        <p class="section-heading__eyebrow"><span data-l="en">Area</span><span data-l="zh" lang="zh-Hans">领域</span></p>
+        <h1 class="section-heading__title"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span></h1>
+        <p class="section-heading__lede"><span data-l="en">Everything else I build for fun: this site, home gadgets, programming notes.</span><span data-l="zh" lang="zh-Hans">其他做着玩的东西：这个网站、家里的小装置、编程笔记。</span> <span data-l="en">12 of 43 pieces.</span><span data-l="zh" lang="zh-Hans">43 篇文章里的 12 篇。</span></p>
     </div>
 <ul class="writing-list">
     <li class="writing-item writing-item--cover"><a class="writing-item__thumb cover-art" href="/blog/programming/air-quality/" tabindex="-1" aria-hidden="true" style="--cover: url(/images/covers/thumb/air-quality.jpg); --cover-cyberpunk: url(/images/covers/thumb/cyberpunk/air-quality.jpg); --cover-matrix: url(/images/covers/thumb/matrix/air-quality.jpg); --cover-industrial: url(/images/covers/thumb/industrial/air-quality.jpg); --cover-win31: url(/images/covers/thumb/win31/air-quality.jpg)"></a>
         <div class="writing-item__main">
             <h2 class="writing-item__title"><a href="/blog/programming/air-quality/">Who Is Making the Evening Air Worse?</a></h2>
-            <p class="writing-item__tags"><a href="/tag/doodling/">Doodling</a> · <a href="/tag/home-lab/">Home lab</a> · <a href="/tag/hardware/">Hardware</a></p>
+            <p class="writing-item__tags"><a href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span></a> · <a href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span></a> · <a href="/tag/hardware/"><span data-l="en">Hardware</span><span data-l="zh" lang="zh-Hans">硬件</span></a></p>
         </div>
-        <p class="writing-item__when">Dec 9, 2026</p>
+        <p class="writing-item__when"><span data-l="en">Dec 9, 2026</span><span data-l="zh" lang="zh-Hans">2026年12月9日</span></p>
     </li>
     <li class="writing-item writing-item--cover"><a class="writing-item__thumb cover-art" href="/blog/programming/rower-watch/" tabindex="-1" aria-hidden="true" style="--cover: url(/images/covers/thumb/rower-watch.jpg); --cover-cyberpunk: url(/images/covers/thumb/cyberpunk/rower-watch.jpg); --cover-matrix: url(/images/covers/thumb/matrix/rower-watch.jpg); --cover-industrial: url(/images/covers/thumb/industrial/rower-watch.jpg); --cover-win31: url(/images/covers/thumb/win31/rower-watch.jpg)"></a>
         <div class="writing-item__main">
             <h2 class="writing-item__title"><a href="/blog/programming/rower-watch/">My Rowing Machine Makes Up Its Watts</a></h2>
-            <p class="writing-item__tags"><a href="/tag/doodling/">Doodling</a> · <a href="/tag/home-lab/">Home lab</a> · <a href="/tag/hardware/">Hardware</a></p>
+            <p class="writing-item__tags"><a href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span></a> · <a href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span></a> · <a href="/tag/hardware/"><span data-l="en">Hardware</span><span data-l="zh" lang="zh-Hans">硬件</span></a></p>
         </div>
-        <p class="writing-item__when">Dec 7, 2026</p>
+        <p class="writing-item__when"><span data-l="en">Dec 7, 2026</span><span data-l="zh" lang="zh-Hans">2026年12月7日</span></p>
     </li>
     <li class="writing-item writing-item--cover"><a class="writing-item__thumb cover-art" href="/blog/programming/bose-airplay/" tabindex="-1" aria-hidden="true" style="--cover: url(/images/covers/thumb/bose-airplay.jpg); --cover-cyberpunk: url(/images/covers/thumb/cyberpunk/bose-airplay.jpg); --cover-matrix: url(/images/covers/thumb/matrix/bose-airplay.jpg); --cover-industrial: url(/images/covers/thumb/industrial/bose-airplay.jpg); --cover-win31: url(/images/covers/thumb/win31/bose-airplay.jpg)"></a>
         <div class="writing-item__main">
-            <h2 class="writing-item__title"><a href="/blog/programming/bose-airplay/">A Speaker That Won&#39;t Listen While You Hold Its Music</a></h2>
-            <p class="writing-item__tags"><a href="/tag/doodling/">Doodling</a> · <a href="/tag/home-lab/">Home lab</a> · <a href="/tag/hardware/">Hardware</a></p>
+            <h2 class="writing-item__title"><a href="/blog/programming/bose-airplay/">A Speaker That Won't Listen While You Hold Its Music</a></h2>
+            <p class="writing-item__tags"><a href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span></a> · <a href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span></a> · <a href="/tag/hardware/"><span data-l="en">Hardware</span><span data-l="zh" lang="zh-Hans">硬件</span></a></p>
         </div>
-        <p class="writing-item__when">Dec 6, 2026</p>
+        <p class="writing-item__when"><span data-l="en">Dec 6, 2026</span><span data-l="zh" lang="zh-Hans">2026年12月6日</span></p>
     </li>
     <li class="writing-item writing-item--cover"><a class="writing-item__thumb cover-art" href="/blog/programming/ender-klipper/" tabindex="-1" aria-hidden="true" style="--cover: url(/images/covers/thumb/ender-klipper.jpg); --cover-cyberpunk: url(/images/covers/thumb/cyberpunk/ender-klipper.jpg); --cover-matrix: url(/images/covers/thumb/matrix/ender-klipper.jpg); --cover-industrial: url(/images/covers/thumb/industrial/ender-klipper.jpg); --cover-win31: url(/images/covers/thumb/win31/ender-klipper.jpg)"></a>
         <div class="writing-item__main">
             <h2 class="writing-item__title"><a href="/blog/programming/ender-klipper/">Teaching an Old Ender 3 New Speeds</a></h2>
-            <p class="writing-item__tags"><a href="/tag/doodling/">Doodling</a> · <a href="/tag/home-lab/">Home lab</a> · <a href="/tag/hardware/">Hardware</a></p>
+            <p class="writing-item__tags"><a href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span></a> · <a href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span></a> · <a href="/tag/hardware/"><span data-l="en">Hardware</span><span data-l="zh" lang="zh-Hans">硬件</span></a></p>
         </div>
-        <p class="writing-item__when">Nov 12, 2026</p>
+        <p class="writing-item__when"><span data-l="en">Nov 12, 2026</span><span data-l="zh" lang="zh-Hans">2026年11月12日</span></p>
     </li>
     <li class="writing-item writing-item--cover"><a class="writing-item__thumb cover-art" href="/blog/programming/pynq-kvm-fpga/" tabindex="-1" aria-hidden="true" style="--cover: url(/images/covers/thumb/pynq-kvm-fpga.jpg); --cover-cyberpunk: url(/images/covers/thumb/cyberpunk/pynq-kvm-fpga.jpg); --cover-matrix: url(/images/covers/thumb/matrix/pynq-kvm-fpga.jpg); --cover-industrial: url(/images/covers/thumb/industrial/pynq-kvm-fpga.jpg); --cover-win31: url(/images/covers/thumb/win31/pynq-kvm-fpga.jpg)"></a>
         <div class="writing-item__main">
             <h2 class="writing-item__title"><a href="/blog/programming/pynq-kvm-fpga/">The FPGA Finally Earns Its Keep</a></h2>
-            <p class="writing-item__tags"><a href="/tag/doodling/">Doodling</a> · <a href="/tag/hardware/">Hardware</a> · <a href="/tag/home-lab/">Home lab</a></p>
+            <p class="writing-item__tags"><a href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span></a> · <a href="/tag/hardware/"><span data-l="en">Hardware</span><span data-l="zh" lang="zh-Hans">硬件</span></a> · <a href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span></a></p>
         </div>
-        <p class="writing-item__when">Nov 3, 2026</p>
+        <p class="writing-item__when"><span data-l="en">Nov 3, 2026</span><span data-l="zh" lang="zh-Hans">2026年11月3日</span></p>
     </li>
     <li class="writing-item writing-item--cover"><a class="writing-item__thumb cover-art" href="/blog/programming/pynq-kvm/" tabindex="-1" aria-hidden="true" style="--cover: url(/images/covers/thumb/pynq-kvm.jpg); --cover-cyberpunk: url(/images/covers/thumb/cyberpunk/pynq-kvm.jpg); --cover-matrix: url(/images/covers/thumb/matrix/pynq-kvm.jpg); --cover-industrial: url(/images/covers/thumb/industrial/pynq-kvm.jpg); --cover-win31: url(/images/covers/thumb/win31/pynq-kvm.jpg)"></a>
         <div class="writing-item__main">
             <h2 class="writing-item__title"><a href="/blog/programming/pynq-kvm/">A KVM From the Spare-Board Drawer</a></h2>
-            <p class="writing-item__tags"><a href="/tag/doodling/">Doodling</a> · <a href="/tag/home-lab/">Home lab</a> · <a href="/tag/hardware/">Hardware</a></p>
+            <p class="writing-item__tags"><a href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span></a> · <a href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span></a> · <a href="/tag/hardware/"><span data-l="en">Hardware</span><span data-l="zh" lang="zh-Hans">硬件</span></a></p>
         </div>
-        <p class="writing-item__when">Nov 2, 2026</p>
+        <p class="writing-item__when"><span data-l="en">Nov 2, 2026</span><span data-l="zh" lang="zh-Hans">2026年11月2日</span></p>
     </li>
     <li class="writing-item writing-item--cover"><a class="writing-item__thumb cover-art" href="/blog/programming/print-color-proxy/" tabindex="-1" aria-hidden="true" style="--cover: url(/images/covers/thumb/print-color-proxy.jpg); --cover-cyberpunk: url(/images/covers/thumb/cyberpunk/print-color-proxy.jpg); --cover-matrix: url(/images/covers/thumb/matrix/print-color-proxy.jpg); --cover-industrial: url(/images/covers/thumb/industrial/print-color-proxy.jpg); --cover-win31: url(/images/covers/thumb/win31/print-color-proxy.jpg)"></a>
         <div class="writing-item__main">
             <h2 class="writing-item__title"><a href="/blog/programming/print-color-proxy/">You Get What You Pay For, Plus Extra Yellow</a></h2>
-            <p class="writing-item__tags"><a href="/tag/doodling/">Doodling</a> · <a href="/tag/home-lab/">Home lab</a> · <a href="/tag/image-processing/">Image processing</a></p>
+            <p class="writing-item__tags"><a href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span></a> · <a href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span></a> · <a href="/tag/image-processing/"><span data-l="en">Image processing</span><span data-l="zh" lang="zh-Hans">图像处理</span></a></p>
         </div>
-        <p class="writing-item__when">Nov 1, 2026</p>
+        <p class="writing-item__when"><span data-l="en">Nov 1, 2026</span><span data-l="zh" lang="zh-Hans">2026年11月1日</span></p>
     </li>
     <li class="writing-item writing-item--cover"><a class="writing-item__thumb cover-art" href="/blog/programming/home-automation/" tabindex="-1" aria-hidden="true" style="--cover: url(/images/covers/thumb/home-automation.jpg); --cover-cyberpunk: url(/images/covers/thumb/cyberpunk/home-automation.jpg); --cover-matrix: url(/images/covers/thumb/matrix/home-automation.jpg); --cover-industrial: url(/images/covers/thumb/industrial/home-automation.jpg); --cover-win31: url(/images/covers/thumb/win31/home-automation.jpg)"></a>
         <div class="writing-item__main">
             <h2 class="writing-item__title"><a href="/blog/programming/home-automation/">A Local-Only Garage Door Opener for Apple Home</a></h2>
-            <p class="writing-item__tags"><a href="/tag/doodling/">Doodling</a> · <a href="/tag/home-lab/">Home lab</a> · <a href="/tag/hardware/">Hardware</a></p>
+            <p class="writing-item__tags"><a href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span></a> · <a href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span></a> · <a href="/tag/hardware/"><span data-l="en">Hardware</span><span data-l="zh" lang="zh-Hans">硬件</span></a></p>
         </div>
-        <p class="writing-item__when">Oct 18, 2026</p>
+        <p class="writing-item__when"><span data-l="en">Oct 18, 2026</span><span data-l="zh" lang="zh-Hans">2026年10月18日</span></p>
     </li>
     <li class="writing-item writing-item--cover"><a class="writing-item__thumb cover-art" href="/programming/2026/04/22/site-redesign.html" tabindex="-1" aria-hidden="true" style="--cover: url(/images/covers/thumb/site-redesign.jpg); --cover-cyberpunk: url(/images/covers/thumb/cyberpunk/site-redesign.jpg); --cover-matrix: url(/images/covers/thumb/matrix/site-redesign.jpg); --cover-industrial: url(/images/covers/thumb/industrial/site-redesign.jpg); --cover-win31: url(/images/covers/thumb/win31/site-redesign.jpg)"></a>
         <div class="writing-item__main">
             <h2 class="writing-item__title"><a href="/programming/2026/04/22/site-redesign.html">Refactoring My Personal Site</a></h2>
-            <p class="writing-item__tags"><a href="/tag/doodling/">Doodling</a> · <a href="/tag/web/">Web</a></p>
+            <p class="writing-item__tags"><a href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span></a> · <a href="/tag/web/">Web</a></p>
         </div>
-        <p class="writing-item__when">Apr 22, 2026</p>
+        <p class="writing-item__when"><span data-l="en">Apr 22, 2026</span><span data-l="zh" lang="zh-Hans">2026年4月22日</span></p>
     </li>
     <li class="writing-item writing-item--cover"><a class="writing-item__thumb cover-art" href="/blog/programming/async/" tabindex="-1" aria-hidden="true" style="--cover: url(/images/covers/thumb/async.jpg); --cover-cyberpunk: url(/images/covers/thumb/cyberpunk/async.jpg); --cover-matrix: url(/images/covers/thumb/matrix/async.jpg); --cover-industrial: url(/images/covers/thumb/industrial/async.jpg); --cover-win31: url(/images/covers/thumb/win31/async.jpg)"></a>
         <div class="writing-item__main">
             <h2 class="writing-item__title"><a href="/blog/programming/async/">Programming Async (1): Wrapping Functions with Callbacks as Promises</a></h2>
-            <p class="writing-item__tags"><a href="/tag/doodling/">Doodling</a> · <a href="/tag/web/">Web</a></p>
+            <p class="writing-item__tags"><a href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span></a> · <a href="/tag/web/">Web</a></p>
         </div>
-        <p class="writing-item__when">Jan 10, 2024</p>
+        <p class="writing-item__when"><span data-l="en">Jan 10, 2024</span><span data-l="zh" lang="zh-Hans">2024年1月10日</span></p>
     </li>
     <li class="writing-item writing-item--cover"><a class="writing-item__thumb cover-art" href="/boost/2015/11/05/BoostGraph.html" tabindex="-1" aria-hidden="true" style="--cover: url(/images/covers/thumb/boost-graph-library-primer.jpg); --cover-cyberpunk: url(/images/covers/thumb/cyberpunk/boost-graph-library-primer.jpg); --cover-matrix: url(/images/covers/thumb/matrix/boost-graph-library-primer.jpg); --cover-industrial: url(/images/covers/thumb/industrial/boost-graph-library-primer.jpg); --cover-win31: url(/images/covers/thumb/win31/boost-graph-library-primer.jpg)"></a>
         <div class="writing-item__main">
             <h2 class="writing-item__title"><a href="/boost/2015/11/05/BoostGraph.html">Boost Graph Library - A Primer</a></h2>
-            <p class="writing-item__tags"><a href="/tag/doodling/">Doodling</a></p>
+            <p class="writing-item__tags"><a href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span></a></p>
         </div>
-        <p class="writing-item__when">Nov 5, 2015</p>
+        <p class="writing-item__when"><span data-l="en">Nov 5, 2015</span><span data-l="zh" lang="zh-Hans">2015年11月5日</span></p>
     </li>
     <li class="writing-item writing-item--cover"><a class="writing-item__thumb cover-art" href="/test/2013/12/04/Migrating.html" tabindex="-1" aria-hidden="true" style="--cover: url(/images/covers/thumb/migrating-to-github-io.jpg); --cover-cyberpunk: url(/images/covers/thumb/cyberpunk/migrating-to-github-io.jpg); --cover-matrix: url(/images/covers/thumb/matrix/migrating-to-github-io.jpg); --cover-industrial: url(/images/covers/thumb/industrial/migrating-to-github-io.jpg); --cover-win31: url(/images/covers/thumb/win31/migrating-to-github-io.jpg)"></a>
         <div class="writing-item__main">
             <h2 class="writing-item__title"><a href="/test/2013/12/04/Migrating.html">Migrating to github.io</a></h2>
-            <p class="writing-item__tags"><a href="/tag/doodling/">Doodling</a> · <a href="/tag/web/">Web</a></p>
+            <p class="writing-item__tags"><a href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span></a> · <a href="/tag/web/">Web</a></p>
         </div>
-        <p class="writing-item__when">Dec 4, 2013</p>
+        <p class="writing-item__when"><span data-l="en">Dec 4, 2013</span><span data-l="zh" lang="zh-Hans">2013年12月4日</span></p>
     </li>
 </ul>
-<p><p class="section-heading__lede"><a href="/writing/">All writing</a></p></p>
+<p><p class="section-heading__lede"><a href="/writing/"><span data-l="en">All writing</span><span data-l="zh" lang="zh-Hans">全部文章</span></a></p></p>
 </section>
 
  </main>
 
  <footer class="site-footer">
   <div class="site-footer__inner">
-   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2026</span> Peihong Guo</p>
-   <nav class="site-footer__links" aria-label="Footer navigation">
-    <a class="site-footer__link" href="/privacy/">Privacy</a>
+   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2027</span> Peihong Guo</p>
+   <nav class="site-footer__links" aria-label="Footer navigation" data-zh-aria-label="页脚导航">
+    <a class="site-footer__link" href="/privacy/"><span data-l="en">Privacy</span><span data-l="zh" lang="zh-Hans">隐私</span></a>
    </nav>
   </div>
  </footer>
 </div>
 
 
+<script src="/js/lang.js"></script>
 <script src="/js/main.js"></script>
 <span id="scripts-ready" hidden></span>
 

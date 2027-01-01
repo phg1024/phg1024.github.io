@@ -1,0 +1,39 @@
+/* giscus in the win31 theme. Windows 3.1: grey panel, black text, navy title-bar blue, white fields, square everything.
+   The colours are the theme's own (src/styles/themes/); base.css explains the rest. */
+@import url("syntax-light.css");
+@import url("base.css");
+main {
+  --site-text: #000000;
+  --site-muted: #333333;
+  --site-soft: #555555;
+  --site-border: #7b7b7b;
+  --site-tint: #ffffff;
+  --site-solid: #c0c0c0;
+  --site-accent: #000080;
+  --site-link: #000080;
+  --site-on-accent: #ffffff;
+  --site-ok: #006000;
+  --site-warn: #806000;
+  --site-bad: #800000;
+  --site-radius: 0;
+  --site-font: "MS Sans Serif", "Microsoft Sans Serif", "Chicago", "Geneva", "Tahoma", "PingFang SC", sans-serif;
+  --site-avatar-radius: 0;
+  --site-size: 14px;
+}
+/* Raised buttons and sunken fields, as on the page. */
+main .btn {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  color: #000000;
+}
+main .btn-primary {
+  background: #c0c0c0;
+  color: #000000;
+  outline: 1px solid #000000;
+}
+main .gsc-comment-box-textarea,
+main .gsc-reply-box textarea {
+  border: 2px solid;
+  border-color: #7b7b7b #ffffff #ffffff #7b7b7b;
+}

@@ -1,0 +1,25 @@
+/* giscus in the industrial theme. Industrial: cool greys, a safety-orange accent, Barlow.
+   The colours are the theme's own (src/styles/themes/); base.css explains the rest. */
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap");
+@import url("syntax-light.css");
+@import url("base.css");
+main {
+  --site-text: #202831;
+  --site-muted: #566474;
+  --site-soft: #778391;
+  --site-border: rgba(97, 113, 127, 0.36);
+  --site-tint: rgba(97, 113, 127, 0.09);
+  --site-solid: #eef1f4;
+  --site-accent: #c2410c;
+  --site-link: #c2410c;
+  --site-on-accent: #ffffff;
+  --site-ok: #2f6b3a;
+  --site-warn: #8a5a00;
+  --site-bad: #b42318;
+  --site-radius: 0.15rem;
+  --site-font: "Barlow", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --site-heading: "Barlow Condensed", "Arial Narrow", Arial, "PingFang SC", sans-serif;
+  --site-heading-case: uppercase;
+  --site-heading-spacing: 0.04em;
+  --site-avatar-radius: 0.15rem;
+}

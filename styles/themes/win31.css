@@ -525,3 +525,11 @@
     padding-right: 4px;
   }
 }
+
+/* Chinese pages, and any page while the interface is in Chinese: the system's Han glyphs turn
+   into heavy blocks without smoothing. */
+html[lang^="zh"][data-theme="win31"] body,
+html[data-ui="zh"][data-theme="win31"] body {
+  -webkit-font-smoothing: auto;
+  text-rendering: auto;
+}

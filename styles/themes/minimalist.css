@@ -23,8 +23,14 @@
     --radius-md: 0;
     --button-radius: 2px;
     --button-radius-tight: 2px;
-    --sans: "Klee One", "Kaiti SC", "STKaiti", "Songti SC", Georgia, serif;
-    --serif: "Klee One", "Kaiti SC", "STKaiti", "Songti SC", Georgia, serif;
+    /* Latin in Source Serif 4, Chinese in Noto Serif SC (the same design family, Source Han
+       Serif, drawn to sit beside it). Source Serif has no Han characters, so every Chinese
+       character on a page comes from the one Chinese font after it, whichever page it is on;
+       the earlier face, Klee One, is Japanese and had only part of them, so lines mixed two
+       hands. Noto Serif SC is loaded only where Chinese is shown (base.njk); elsewhere a stray
+       Chinese word falls to the system's Song face. */
+    --sans: "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --serif: "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
     --brush: "Ma Shan Zheng", "Kaiti SC", "STKaiti", serif;
 }
 

@@ -1,4 +1,7 @@
 :root {
+  /* A chart or figure embedded in a post asks for these generic names; hand it the theme's ink,
+     so its text is readable in every theme (it otherwise falls back to black). */
+  --foreground: var(--text);
   --bg: #05030d;
   --bg-accent: #12081f;
   --surface: rgba(13, 10, 24, 0.78);

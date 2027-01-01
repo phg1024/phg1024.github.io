@@ -87,16 +87,38 @@
      document.documentElement.setAttribute('data-theme', savedTheme);
   })();
  </script>
+ <script>
+  // The interface language (see "The interface in two languages" in eleventy.config.js): the
+  // reader's choice from the Language menu, else the browser's language. It is set here, before
+  // the first paint, so the page never shows in the wrong language first.
+  //  - A post's Chinese version (<html lang="zh-Hans">) is a Chinese page whatever the setting.
+  //  - A post that has a Chinese version (data-alt) hands a Chinese reader over to it.
+  (function () {
+    var root = document.documentElement;
+    var pageIsChinese = root.lang.indexOf('zh') === 0;
+    var saved = null;
+    try { saved = localStorage.getItem('site-lang'); } catch (e) {}
+    var want = (saved === 'zh' || saved === 'en') ? saved : (/^zh\b/i.test(navigator.language || '') ? 'zh' : 'en');
+    var alt = root.getAttribute('data-alt');
+    if (pageIsChinese) want = 'zh';
+    else if (want === 'zh' && alt) location.replace(alt + location.hash);
+    root.setAttribute('data-ui', want);
+    // Chinese text needs its own font in the Ink theme; only readers who see Chinese load it.
+    if (want === 'zh' && !pageIsChinese) document.write('<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..700&display=swap" rel="stylesheet">');
+  })();
+ </script>
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Klee+One:wght@400;600&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
  <title>About | Peihong Guo</title>
+ <script>if (document.documentElement.getAttribute('data-ui') === 'zh') document.title = "关于 | Peihong Guo";</script>
  <meta name="description" content="Peihong Guo is a Senior Staff Research Engineer at Meta Reality Labs, working across graphics, AI and visual computing.">
  <meta name="google-site-verification" content="3k8_xv-LO6SEP4WByxUQi_u4AAJXbmzHqbrOnKQ-xg4">
  <link rel="canonical" href="https://phg1024.github.io/about/">
  <link rel="alternate" type="application/atom+xml" title="Peihong Guo: writing" href="https://phg1024.github.io/feed.xml">
  <meta property="og:site_name" content="Peihong Guo">
  <meta property="og:type" content="website">
+ <meta property="og:locale" content="en_US">
  <meta property="og:title" content="About | Peihong Guo">
  <meta property="og:description" content="Peihong Guo is a Senior Staff Research Engineer at Meta Reality Labs, working across graphics, AI and visual computing.">
  <meta property="og:url" content="https://phg1024.github.io/about/">
@@ -113,43 +135,46 @@
 </head><body class="proto">
 <canvas class="theme-backdrop" aria-hidden="true"></canvas>
 <canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
-<a class="skip-to-content" href="#main-content">Skip to content</a>
+<a class="skip-to-content" href="#main-content"><span data-l="en">Skip to content</span><span data-l="zh" lang="zh-Hans">跳到正文</span></a>
 <div class="site-shell">
  <header class="site-header">
   <div class="site-header__inner">
    <a class="site-brand" href="/">
     <span class="site-brand__name">Peihong Guo</span>
-    <span class="site-brand__tag">AI · Graphics · Doodling</span>
+    <span class="site-brand__tag"><span data-l="en">AI · Graphics · Doodling</span><span data-l="zh" lang="zh-Hans">AI · 图形学 · 折腾</span></span>
    </a>
-   <nav class="site-nav" aria-label="Primary navigation">
-    <a class="site-nav__link" href="/writing/">Writing</a>
-    <a class="site-nav__link" href="/projects/">Projects</a>
-    <a class="site-nav__link" href="/gallery/">Photos</a>
-    <a class="site-nav__link is-active" href="/about/">About</a>
-   </nav><ul class="proto-rail__tags" aria-label="Browse by area">
+   <nav class="site-nav" aria-label="Primary navigation" data-zh-aria-label="主导航">
+    <a class="site-nav__link" href="/writing/"><span data-l="en">Writing</span><span data-l="zh" lang="zh-Hans">文章</span></a>
+    <a class="site-nav__link" href="/projects/"><span data-l="en">Projects</span><span data-l="zh" lang="zh-Hans">项目</span></a>
+    <a class="site-nav__link" href="/gallery/"><span data-l="en">Photos</span><span data-l="zh" lang="zh-Hans">照片</span></a>
+    <a class="site-nav__link is-active" href="/about/"><span data-l="en">About</span><span data-l="zh" lang="zh-Hans">关于</span></a>
+   </nav><ul class="proto-rail__tags" aria-label="Browse by area" data-zh-aria-label="按领域浏览">
     <li><a class="proto-rail__tag" href="/tag/ai/">AI <span class="proto-rail__count">25</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/graphics/">Graphics <span class="proto-rail__count">6</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/doodling/">Doodling <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/graphics/"><span data-l="en">Graphics</span><span data-l="zh" lang="zh-Hans">图形学</span> <span class="proto-rail__count">6</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span> <span class="proto-rail__count">12</span></a></li>
    </ul>
-   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic">
-    <li><a class="proto-rail__tag" href="/tag/home-lab/">Home lab <span class="proto-rail__count">14</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/agents/">Agents <span class="proto-rail__count">12</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/hardware/">Hardware <span class="proto-rail__count">12</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/local-inference/">Local inference <span class="proto-rail__count">11</span></a></li>
+   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic" data-zh-aria-label="按主题浏览">
+    <li><a class="proto-rail__tag" href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span> <span class="proto-rail__count">14</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/agents/"><span data-l="en">Agents</span><span data-l="zh" lang="zh-Hans">Agent</span> <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/hardware/"><span data-l="en">Hardware</span><span data-l="zh" lang="zh-Hans">硬件</span> <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/local-inference/"><span data-l="en">Local inference</span><span data-l="zh" lang="zh-Hans">本地推理</span> <span class="proto-rail__count">11</span></a></li>
     <li><a class="proto-rail__tag" href="/tag/web/">Web <span class="proto-rail__count">9</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/image-processing/">Image processing <span class="proto-rail__count">5</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/rendering/">Rendering <span class="proto-rail__count">4</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/ml-research/">ML research <span class="proto-rail__count">3</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/">Wukong &amp; Friends <span class="proto-rail__count">2</span></a></li>
-   </ul><div class="proto-rail__theme">
+    <li><a class="proto-rail__tag" href="/tag/image-processing/"><span data-l="en">Image processing</span><span data-l="zh" lang="zh-Hans">图像处理</span> <span class="proto-rail__count">5</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/rendering/"><span data-l="en">Rendering</span><span data-l="zh" lang="zh-Hans">渲染</span> <span class="proto-rail__count">4</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/ml-research/"><span data-l="en">ML research</span><span data-l="zh" lang="zh-Hans">机器学习研究</span> <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/"><span data-l="en">Wukong &amp; Friends</span><span data-l="zh" lang="zh-Hans">悟空和朋友们</span> <span class="proto-rail__count">2</span></a></li>
+   </ul><div class="proto-rail__theme"><div class="lang-switch" role="group" aria-label="Language" data-zh-aria-label="语言">
+       <button class="lang-switch__btn" type="button" data-lang="en" lang="en">EN</button>
+       <button class="lang-switch__btn" type="button" data-lang="zh" lang="zh-Hans">中文</button>
+     </div>
      <label class="theme-toggle" for="theme-toggle">
-       <span class="theme-toggle__label">Theme</span>
-       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
-     <option value="minimalist">Ink</option>
-     <option value="cyberpunk">Cyberpunk</option>
-     <option value="matrix">Matrix</option>
-     <option value="industrial">Industrial</option>
-     <option value="win31">Windows 3.1</option>
+       <span class="theme-toggle__label"><span data-l="en">Theme</span><span data-l="zh" lang="zh-Hans">主题</span></span>
+       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme" data-zh-aria-label="选择主题">
+     <option value="minimalist" data-zh="水墨">Ink</option>
+     <option value="cyberpunk" data-zh="赛博朋克">Cyberpunk</option>
+     <option value="matrix" data-zh="黑客帝国">Matrix</option>
+     <option value="industrial" data-zh="工业">Industrial</option>
+     <option value="win31" data-zh="Windows 3.1">Windows 3.1</option>
      </select>
      </label>
    </div>
@@ -160,31 +185,19 @@
   
 <section class="content-page">
           <div class="section-heading">
-              <p class="section-heading__eyebrow">Profile</p>
+              <p class="section-heading__eyebrow"><span data-l="en">Profile</span><span data-l="zh" lang="zh-Hans">简介</span></p>
               <h1 class="section-heading__title">whoami</h1>
           </div>
 
           <div class="about-panel">
               <div class="row">
                   <div class="col-md-4 text-center mb-4">
-                      <img src="/images/profile.jpg" alt="Portrait of Peihong Guo" class="about-portrait" loading="lazy">
+                      <img src="/images/profile.jpg" alt="Portrait of Peihong Guo" data-zh-alt="Peihong Guo 的照片" class="about-portrait" loading="lazy">
                   </div>
                   <div class="col-md-8">
-                      <p class="lead">
-                    Peihong is currently a Senior Staff Research Engineer at
-                         <a href="https://www.meta.com">Meta Reality Labs</a>.
-                      </p>
-                      <p class="lead">
-                    Before joining Meta, he completed a PhD in Computer Science at
-                         <a href="https://www.tamu.edu/">Texas A&amp;M University</a>.
-                    He received a B.S. in Physics from
-                         <a href="https://www.pku.edu.cn">Peking University</a> in 2010.
-                      </p>
-                      <p class="about-copy">
-                    The work collected here moves between machine learning, graphics and drawing —
-                    renderers and models, embedded gadgets and crayon picture books — with an emphasis on
-                    clean presentation and durable ideas.
-                      </p>
+                      <p class="lead"><span data-l="en">Peihong is currently a Senior Staff Research Engineer at <a href="https://www.meta.com">Meta Reality Labs</a>.</span><span data-l="zh" lang="zh-Hans">Peihong 目前是 <a href="https://www.meta.com">Meta Reality Labs</a> 的 Senior Staff Research Engineer。</span></p>
+                      <p class="lead"><span data-l="en">Before joining Meta, he completed a PhD in Computer Science at <a href="https://www.tamu.edu/">Texas A&amp;M University</a>. He received a B.S. in Physics from <a href="https://www.pku.edu.cn">Peking University</a> in 2010.</span><span data-l="zh" lang="zh-Hans">加入 Meta 之前，他在 <a href="https://www.tamu.edu/">Texas A&amp;M University</a> 取得计算机科学博士学位；2010 年在<a href="https://www.pku.edu.cn">北京大学</a>获得物理学学士学位。</span></p>
+                      <p class="about-copy"><span data-l="en">The work collected here moves between machine learning, graphics and drawing — renderers and models, embedded gadgets and crayon picture books — with an emphasis on clean presentation and durable ideas.</span><span data-l="zh" lang="zh-Hans">这个网站上的东西横跨机器学习、图形学和画画：有渲染器和模型，也有嵌入式小装置和蜡笔绘本。我在意的是把事情讲清楚，还有那些过几年依然站得住的想法。</span></p>
                       <a class="button-link button-link--in" href="https://www.linkedin.com/in/peihongguo" aria-label="LinkedIn">
                           <img class="btn-icon" src="/images/linked-in-logo.png" alt="LinkedIn">
                       </a>
@@ -200,15 +213,16 @@
 
  <footer class="site-footer">
   <div class="site-footer__inner">
-   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2026</span> Peihong Guo</p>
-   <nav class="site-footer__links" aria-label="Footer navigation">
-    <a class="site-footer__link" href="/privacy/">Privacy</a>
+   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2027</span> Peihong Guo</p>
+   <nav class="site-footer__links" aria-label="Footer navigation" data-zh-aria-label="页脚导航">
+    <a class="site-footer__link" href="/privacy/"><span data-l="en">Privacy</span><span data-l="zh" lang="zh-Hans">隐私</span></a>
    </nav>
   </div>
  </footer>
 </div>
 
 
+<script src="/js/lang.js"></script>
 <script src="/js/main.js"></script>
 <span id="scripts-ready" hidden></span>
 

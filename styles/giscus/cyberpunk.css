@@ -1,0 +1,23 @@
+/* giscus in the cyberpunk theme. Cyberpunk: near-black violet, cyan hairlines, magenta for the one button.
+   The colours are the theme's own (src/styles/themes/); base.css explains the rest. */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import url("syntax-dark.css");
+@import url("base.css");
+main {
+  --site-text: #f7f4ff;
+  --site-muted: #b5a9d6;
+  --site-soft: #8f82b3;
+  --site-border: rgba(114, 231, 255, 0.28);
+  --site-tint: rgba(78, 246, 255, 0.07);
+  --site-solid: #130d22;
+  --site-accent: #ff4fd8;
+  --site-link: #4ef6ff;
+  --site-on-accent: #05030d;
+  --site-ok: #6dffb0;
+  --site-warn: #ffd166;
+  --site-bad: #ff6b8a;
+  --site-radius: 0.4rem;
+  --site-font: "Plus Jakarta Sans", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --site-heading: "Outfit", "Helvetica Neue", "PingFang SC", sans-serif;
+  --site-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+}

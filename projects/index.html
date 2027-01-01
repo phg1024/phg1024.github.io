@@ -87,16 +87,38 @@
      document.documentElement.setAttribute('data-theme', savedTheme);
   })();
  </script>
+ <script>
+  // The interface language (see "The interface in two languages" in eleventy.config.js): the
+  // reader's choice from the Language menu, else the browser's language. It is set here, before
+  // the first paint, so the page never shows in the wrong language first.
+  //  - A post's Chinese version (<html lang="zh-Hans">) is a Chinese page whatever the setting.
+  //  - A post that has a Chinese version (data-alt) hands a Chinese reader over to it.
+  (function () {
+    var root = document.documentElement;
+    var pageIsChinese = root.lang.indexOf('zh') === 0;
+    var saved = null;
+    try { saved = localStorage.getItem('site-lang'); } catch (e) {}
+    var want = (saved === 'zh' || saved === 'en') ? saved : (/^zh\b/i.test(navigator.language || '') ? 'zh' : 'en');
+    var alt = root.getAttribute('data-alt');
+    if (pageIsChinese) want = 'zh';
+    else if (want === 'zh' && alt) location.replace(alt + location.hash);
+    root.setAttribute('data-ui', want);
+    // Chinese text needs its own font in the Ink theme; only readers who see Chinese load it.
+    if (want === 'zh' && !pageIsChinese) document.write('<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..700&display=swap" rel="stylesheet">');
+  })();
+ </script>
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Klee+One:wght@400;600&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Barlow+Condensed:wght@600;700&amp;family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
  <title>Projects | Peihong Guo</title>
+ <script>if (document.documentElement.getAttribute('data-ui') === 'zh') document.title = "项目 | Peihong Guo";</script>
  <meta name="description" content="Things built and shipped: a bedtime picture book publishing pipeline, agent prototypes, a local voice assistant, generative facial landmarks, and browser…">
  <meta name="google-site-verification" content="3k8_xv-LO6SEP4WByxUQi_u4AAJXbmzHqbrOnKQ-xg4">
  <link rel="canonical" href="https://phg1024.github.io/projects/">
  <link rel="alternate" type="application/atom+xml" title="Peihong Guo: writing" href="https://phg1024.github.io/feed.xml">
  <meta property="og:site_name" content="Peihong Guo">
  <meta property="og:type" content="website">
+ <meta property="og:locale" content="en_US">
  <meta property="og:title" content="Projects | Peihong Guo">
  <meta property="og:description" content="Things built and shipped: a bedtime picture book publishing pipeline, agent prototypes, a local voice assistant, generative facial landmarks, and browser…">
  <meta property="og:url" content="https://phg1024.github.io/projects/">
@@ -113,43 +135,46 @@
 </head><body class="proto">
 <canvas class="theme-backdrop" aria-hidden="true"></canvas>
 <canvas class="pointer-reactive-overlay" aria-hidden="true"></canvas>
-<a class="skip-to-content" href="#main-content">Skip to content</a>
+<a class="skip-to-content" href="#main-content"><span data-l="en">Skip to content</span><span data-l="zh" lang="zh-Hans">跳到正文</span></a>
 <div class="site-shell">
  <header class="site-header">
   <div class="site-header__inner">
    <a class="site-brand" href="/">
     <span class="site-brand__name">Peihong Guo</span>
-    <span class="site-brand__tag">AI · Graphics · Doodling</span>
+    <span class="site-brand__tag"><span data-l="en">AI · Graphics · Doodling</span><span data-l="zh" lang="zh-Hans">AI · 图形学 · 折腾</span></span>
    </a>
-   <nav class="site-nav" aria-label="Primary navigation">
-    <a class="site-nav__link" href="/writing/">Writing</a>
-    <a class="site-nav__link is-active" href="/projects/">Projects</a>
-    <a class="site-nav__link" href="/gallery/">Photos</a>
-    <a class="site-nav__link" href="/about/">About</a>
-   </nav><ul class="proto-rail__tags" aria-label="Browse by area">
+   <nav class="site-nav" aria-label="Primary navigation" data-zh-aria-label="主导航">
+    <a class="site-nav__link" href="/writing/"><span data-l="en">Writing</span><span data-l="zh" lang="zh-Hans">文章</span></a>
+    <a class="site-nav__link is-active" href="/projects/"><span data-l="en">Projects</span><span data-l="zh" lang="zh-Hans">项目</span></a>
+    <a class="site-nav__link" href="/gallery/"><span data-l="en">Photos</span><span data-l="zh" lang="zh-Hans">照片</span></a>
+    <a class="site-nav__link" href="/about/"><span data-l="en">About</span><span data-l="zh" lang="zh-Hans">关于</span></a>
+   </nav><ul class="proto-rail__tags" aria-label="Browse by area" data-zh-aria-label="按领域浏览">
     <li><a class="proto-rail__tag" href="/tag/ai/">AI <span class="proto-rail__count">25</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/graphics/">Graphics <span class="proto-rail__count">6</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/doodling/">Doodling <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/graphics/"><span data-l="en">Graphics</span><span data-l="zh" lang="zh-Hans">图形学</span> <span class="proto-rail__count">6</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/doodling/"><span data-l="en">Doodling</span><span data-l="zh" lang="zh-Hans">折腾</span> <span class="proto-rail__count">12</span></a></li>
    </ul>
-   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic">
-    <li><a class="proto-rail__tag" href="/tag/home-lab/">Home lab <span class="proto-rail__count">14</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/agents/">Agents <span class="proto-rail__count">12</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/hardware/">Hardware <span class="proto-rail__count">12</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/local-inference/">Local inference <span class="proto-rail__count">11</span></a></li>
+   <ul class="proto-rail__tags proto-rail__tags--topics" aria-label="Browse by topic" data-zh-aria-label="按主题浏览">
+    <li><a class="proto-rail__tag" href="/tag/home-lab/"><span data-l="en">Home lab</span><span data-l="zh" lang="zh-Hans">家庭实验室</span> <span class="proto-rail__count">14</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/agents/"><span data-l="en">Agents</span><span data-l="zh" lang="zh-Hans">Agent</span> <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/hardware/"><span data-l="en">Hardware</span><span data-l="zh" lang="zh-Hans">硬件</span> <span class="proto-rail__count">12</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/local-inference/"><span data-l="en">Local inference</span><span data-l="zh" lang="zh-Hans">本地推理</span> <span class="proto-rail__count">11</span></a></li>
     <li><a class="proto-rail__tag" href="/tag/web/">Web <span class="proto-rail__count">9</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/image-processing/">Image processing <span class="proto-rail__count">5</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/rendering/">Rendering <span class="proto-rail__count">4</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/ml-research/">ML research <span class="proto-rail__count">3</span></a></li>
-    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/">Wukong &amp; Friends <span class="proto-rail__count">2</span></a></li>
-   </ul><div class="proto-rail__theme">
+    <li><a class="proto-rail__tag" href="/tag/image-processing/"><span data-l="en">Image processing</span><span data-l="zh" lang="zh-Hans">图像处理</span> <span class="proto-rail__count">5</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/rendering/"><span data-l="en">Rendering</span><span data-l="zh" lang="zh-Hans">渲染</span> <span class="proto-rail__count">4</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/ml-research/"><span data-l="en">ML research</span><span data-l="zh" lang="zh-Hans">机器学习研究</span> <span class="proto-rail__count">3</span></a></li>
+    <li><a class="proto-rail__tag" href="/tag/wukong-and-friends/"><span data-l="en">Wukong &amp; Friends</span><span data-l="zh" lang="zh-Hans">悟空和朋友们</span> <span class="proto-rail__count">2</span></a></li>
+   </ul><div class="proto-rail__theme"><div class="lang-switch" role="group" aria-label="Language" data-zh-aria-label="语言">
+       <button class="lang-switch__btn" type="button" data-lang="en" lang="en">EN</button>
+       <button class="lang-switch__btn" type="button" data-lang="zh" lang="zh-Hans">中文</button>
+     </div>
      <label class="theme-toggle" for="theme-toggle">
-       <span class="theme-toggle__label">Theme</span>
-       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme">
-     <option value="minimalist">Ink</option>
-     <option value="cyberpunk">Cyberpunk</option>
-     <option value="matrix">Matrix</option>
-     <option value="industrial">Industrial</option>
-     <option value="win31">Windows 3.1</option>
+       <span class="theme-toggle__label"><span data-l="en">Theme</span><span data-l="zh" lang="zh-Hans">主题</span></span>
+       <select class="theme-toggle__select" id="theme-toggle" aria-label="Choose theme" data-zh-aria-label="选择主题">
+     <option value="minimalist" data-zh="水墨">Ink</option>
+     <option value="cyberpunk" data-zh="赛博朋克">Cyberpunk</option>
+     <option value="matrix" data-zh="黑客帝国">Matrix</option>
+     <option value="industrial" data-zh="工业">Industrial</option>
+     <option value="win31" data-zh="Windows 3.1">Windows 3.1</option>
      </select>
      </label>
    </div>
@@ -160,12 +185,9 @@
   
 <section class="content-page">
     <div class="section-heading">
-        <p class="section-heading__eyebrow">Projects</p>
-        <h1 class="section-heading__title">Shipped</h1>
-        <p class="section-heading__lede">
-            The index of things that compile, boot, or at least render. Long-form writeups live
-            in <a href="/writing/">Writing</a>; anything that runs in a browser is linked below it.
-        </p>
+        <p class="section-heading__eyebrow"><span data-l="en">Projects</span><span data-l="zh" lang="zh-Hans">项目</span></p>
+        <h1 class="section-heading__title"><span data-l="en">Shipped</span><span data-l="zh" lang="zh-Hans">已交付</span></h1>
+        <p class="section-heading__lede"><span data-l="en">The index of things that compile, boot, or at least render. Long-form writeups live in <a href="/writing/">Writing</a>; anything that runs in a browser is linked below it.</span><span data-l="zh" lang="zh-Hans">这里列的是做出来的东西：能编译，能开机，至少也能渲染出画面。详细的过程写在<a href="/writing/">文章</a>里；能直接在浏览器里跑的，列在下面。</span></p>
     </div>
 
     <div class="row">
@@ -176,7 +198,7 @@
                 </a>
                 <div class="card-body">
                     <h5 class="card-title"><a href="/book/">The Agent Runtime</a></h5>
-                    <p class="card-text">The model can be rented, or held as open weights. The record around it can be yours: what an agent did, what it could touch, what it spent, what survives a crash, and who decides whether its result counts.</p>
+                    <p class="card-text"><span data-l="en">The model can be rented, or held as open weights. The record around it can be yours: what an agent did, what it could touch, what it spent, what survives a crash, and who decides whether its result counts.</span><span data-l="zh" lang="zh-Hans">模型可以租，也可以用开放权重自己跑。模型之外的那本账却可以握在你自己手里：agent 做过什么、能碰什么、花了多少、崩溃之后还剩什么，它的结果算不算数又由谁说了算。</span></p>
                 </div>
             </div>
         </div>
@@ -187,18 +209,18 @@
                 </a>
                 <div class="card-body">
                     <h5 class="card-title"><a href="/book/aos/">AOS</a></h5>
-                    <p class="card-text">The source-available agent runtime behind the book <em>The Agent Runtime</em>: process records, least-privilege grants, budgets, recovery and verification outside the worker.</p>
+                    <p class="card-text"><span data-l="en">The source-available agent runtime behind the book <em>The Agent Runtime</em>: process records, least-privilege grants, budgets, recovery and verification outside the worker.</span><span data-l="zh" lang="zh-Hans"><em>The Agent Runtime</em> 这本书背后的源码可见 agent 运行时：进程记录、最小权限授权、预算、恢复，以及放在 worker 之外的验证。</span></p>
                 </div>
             </div>
         </div>
         <div class="col-md-6 mb-4">
             <div class="card h-100 text-left">
                 <a class="personal-project-image-link" href="/blog/ai/jarvis-architecture/">
-                    <img class="card-img-top personal-project-image" src="/images/blog/jarvis-architecture/demo-thumbnail.jpg" alt="Jarvis Voice Assistant" loading="lazy">
+                    <img class="card-img-top personal-project-image" src="/images/blog/jarvis-architecture/demo-thumbnail.jpg" alt="Jarvis Voice Assistant" data-zh-alt="Jarvis 语音助手" loading="lazy">
                 </a>
                 <div class="card-body">
-                    <h5 class="card-title"><a href="/blog/ai/jarvis-architecture/">Jarvis Voice Assistant</a></h5>
-                    <p class="card-text">An Android voice assistant with local Qwen inference, speech models, home-control tools, and a background update pipeline.</p>
+                    <h5 class="card-title"><a href="/blog/ai/jarvis-architecture/"><span data-l="en">Jarvis Voice Assistant</span><span data-l="zh" lang="zh-Hans">Jarvis 语音助手</span></a></h5>
+                    <p class="card-text"><span data-l="en">An Android voice assistant with local Qwen inference, speech models, home-control tools, and a background update pipeline.</span><span data-l="zh" lang="zh-Hans">Android 上的语音助手：Qwen 在本地推理，配上语音模型和家居控制工具，后台还有一条自动更新的流水线。</span></p>
                 </div>
             </div>
         </div>
@@ -209,7 +231,7 @@
                 </a>
                 <div class="card-body">
                     <h5 class="card-title"><a href="https://phg1024.github.io/abra/">Abra</a></h5>
-                    <p class="card-text">A desk keypad for Claude Code and Codex sessions, now on its own circuit board: a light for every session, eight sessions on one screen, a real key and a big knob to answer, and its own microphone with a physical switch.</p>
+                    <p class="card-text"><span data-l="en">A desk keypad for Claude Code and Codex sessions, now on its own circuit board: a light for every session, eight sessions on one screen, a real key and a big knob to answer, and its own microphone with a physical switch.</span><span data-l="zh" lang="zh-Hans">给 Claude Code 和 Codex 会话用的桌面小键盘，现在有了自己的电路板：每个会话一盏灯，一屏八个会话，一个真按键和一个大旋钮用来回应，还有一支带物理开关的麦克风。</span></p>
                 </div>
             </div>
         </div>
@@ -220,79 +242,79 @@
                 </a>
                 <div class="card-body">
                     <h5 class="card-title"><a href="https://phg1024.github.io/Cadabra/">Cadabra</a></h5>
-                    <p class="card-text">A Mac dictation app: hold a key, talk, and the text lands at the cursor. Speech recognition and an optional language-model correction both run on the Mac, and it learns the words I fix.</p>
+                    <p class="card-text"><span data-l="en">A Mac dictation app: hold a key, talk, and the text lands at the cursor. Speech recognition and an optional language-model correction both run on the Mac, and it learns the words I fix.</span><span data-l="zh" lang="zh-Hans">Mac 上的听写应用：按住一个键说话，文字就出现在光标处。语音识别在本机跑，可选的语言模型纠错也在本机跑；我改过的词它会记住。</span></p>
                 </div>
             </div>
         </div>
         <div class="col-md-6 mb-4">
             <div class="card h-100 text-left">
                 <a class="personal-project-image-link" href="/blog/ai/facial-keypoint-diffusion/">
-                    <img class="card-img-top personal-project-image" src="/images/blog/facial-keypoint-diffusion/dit-cropped-landmark-sampling.gif" alt="Generative Facial Keypoints" loading="lazy">
+                    <img class="card-img-top personal-project-image" src="/images/blog/facial-keypoint-diffusion/dit-cropped-landmark-sampling.gif" alt="Generative Facial Keypoints" data-zh-alt="生成式人脸关键点" loading="lazy">
                 </a>
                 <div class="card-body">
-                    <h5 class="card-title"><a href="/blog/ai/facial-keypoint-diffusion/">Generative Facial Keypoints</a></h5>
-                    <p class="card-text">Exploring image-conditioned diffusion and flow matching for facial landmarks with frozen DINO features and transformer coordinate models.</p>
+                    <h5 class="card-title"><a href="/blog/ai/facial-keypoint-diffusion/"><span data-l="en">Generative Facial Keypoints</span><span data-l="zh" lang="zh-Hans">生成式人脸关键点</span></a></h5>
+                    <p class="card-text"><span data-l="en">Exploring image-conditioned diffusion and flow matching for facial landmarks with frozen DINO features and transformer coordinate models.</span><span data-l="zh" lang="zh-Hans">用扩散模型和 flow matching 从图像生成人脸关键点的一次探索：图像特征来自冻结的 DINO，坐标由 transformer 预测。</span></p>
                 </div>
             </div>
         </div>
         <div class="col-md-6 mb-4">
             <div class="card h-100 text-left">
                 <a class="personal-project-image-link" href="/wukong-and-friends/">
-                    <img class="card-img-top personal-project-image" src="/images/story-garden/story-garden.jpg" alt="Wukong &amp; Friends" loading="lazy">
+                    <img class="card-img-top personal-project-image" src="/images/story-garden/story-garden.jpg" alt="Wukong &amp; Friends" data-zh-alt="悟空和朋友们" loading="lazy">
                 </a>
                 <div class="card-body">
-                    <h5 class="card-title"><a href="/wukong-and-friends/">Wukong &amp; Friends</a></h5>
-                    <p class="card-text">Crayon-doodle bedtime picture books for young readers, with free reading and two-up booklet PDFs, published from a private repository against an Ed25519-signed manifest.</p>
+                    <h5 class="card-title"><a href="/wukong-and-friends/"><span data-l="en">Wukong &amp; Friends</span><span data-l="zh" lang="zh-Hans">悟空和朋友们</span></a></h5>
+                    <p class="card-text"><span data-l="en">Crayon-doodle bedtime picture books for young readers, with free reading and two-up booklet PDFs, published from a private repository against an Ed25519-signed manifest.</span><span data-l="zh" lang="zh-Hans">给小朋友的蜡笔睡前绘本，免费在线读，也可以下载能对折成小册子的 PDF。书稿放在私有仓库里，发布时用 Ed25519 签名的清单校验。</span></p>
                 </div>
             </div>
         </div>
         <div class="col-md-6 mb-4">
             <div class="card h-100 text-left">
                 <a class="personal-project-image-link" href="/bread/">
-                    <img class="card-img-top personal-project-image" src="/images/blog/banana_bread/after-web.jpg" alt="Bread" loading="lazy">
+                    <img class="card-img-top personal-project-image" src="/images/blog/banana_bread/after-web.jpg" alt="Bread" data-zh-alt="面包" loading="lazy">
                 </a>
                 <div class="card-body">
-                    <h5 class="card-title"><a href="/bread/">Bread</a></h5>
-                    <p class="card-text">Six loaves, from a basic white bread to rye: recipes with before-and-after photos, in the order they were baked.</p>
+                    <h5 class="card-title"><a href="/bread/"><span data-l="en">Bread</span><span data-l="zh" lang="zh-Hans">面包</span></a></h5>
+                    <p class="card-text"><span data-l="en">Six loaves, from a basic white bread to rye: recipes with before-and-after photos, in the order they were baked.</span><span data-l="zh" lang="zh-Hans">六个面包，从基础白面包到黑麦面包：配方和烤前烤后的照片，按烘焙的先后排列。</span></p>
                 </div>
             </div>
         </div>
     </div>
 
     <div class="about-panel">
-        <p class="section-heading__eyebrow">Runs in the browser</p>
-        <h2 class="proto-subheading">Open one and poke at it</h2>
+        <p class="section-heading__eyebrow"><span data-l="en">Runs in the browser</span><span data-l="zh" lang="zh-Hans">在浏览器里跑</span></p>
+        <h2 class="proto-subheading"><span data-l="en">Open one and poke at it</span><span data-l="zh" lang="zh-Hans">点开一个玩玩</span></h2>
         <ul class="writing-list">
             <li class="writing-item">
-                <h3 class="writing-item__title"><a href="/projects/raytracer/index.html">Ray tracer</a></h3>
+                <h3 class="writing-item__title"><a href="/projects/raytracer/index.html"><span data-l="en">Ray tracer</span><span data-l="zh" lang="zh-Hans">光线追踪器</span></a></h3>
                 <p class="writing-item__brief">
-                    Browser path tracer: refraction, dispersion and photon mapping
-                    &middot; <a href="/blog/programming/raytracer-caustics/">writeup</a>
+                    <span data-l="en">Browser path tracer: refraction, dispersion and photon mapping</span><span data-l="zh" lang="zh-Hans">浏览器里的路径追踪器：折射、色散和光子映射</span>
+                    &middot; <a href="/blog/programming/raytracer-caustics/"><span data-l="en">writeup</span><span data-l="zh" lang="zh-Hans">文章</span></a>
                 </p>
             </li>
             <li class="writing-item">
                 <h3 class="writing-item__title"><a href="/projects/imageprocjs/index.html">ImageProcJS</a></h3>
                 <p class="writing-item__brief">
-                    Image processing workbench
-                    &middot; <a href="/image/processing/2014/01/04/ImageProcJS1.html">writeup</a>
+                    <span data-l="en">Image processing workbench</span><span data-l="zh" lang="zh-Hans">图像处理工作台</span>
+                    &middot; <a href="/image/processing/2014/01/04/ImageProcJS1.html"><span data-l="en">writeup</span><span data-l="zh" lang="zh-Hans">文章</span></a>
                 </p>
             </li>
             <li class="writing-item">
-                <h3 class="writing-item__title"><a href="/projects/fractal/index.html">Fractal explorer</a></h3>
+                <h3 class="writing-item__title"><a href="/projects/fractal/index.html"><span data-l="en">Fractal explorer</span><span data-l="zh" lang="zh-Hans">分形浏览器</span></a></h3>
                 <p class="writing-item__brief">
-                    WebGL Julia and Mandelbrot sets
+                    <span data-l="en">WebGL Julia and Mandelbrot sets</span><span data-l="zh" lang="zh-Hans">WebGL 绘制的 Julia 集和 Mandelbrot 集</span>
                 </p>
             </li>
             <li class="writing-item">
-                <h3 class="writing-item__title"><a href="/projects/minesweeper/index.html">MineSweeper</a></h3>
+                <h3 class="writing-item__title"><a href="/projects/minesweeper/index.html"><span data-l="en">MineSweeper</span><span data-l="zh" lang="zh-Hans">扫雷</span></a></h3>
                 <p class="writing-item__brief">
-                    Playable in the browser
+                    <span data-l="en">Playable in the browser</span><span data-l="zh" lang="zh-Hans">可以直接在浏览器里玩</span>
                 </p>
             </li>
             <li class="writing-item">
                 <h3 class="writing-item__title"><a href="https://phg1024.github.io/MultilinearReconstruction/">Multilinear Reconstruction</a></h3>
                 <p class="writing-item__brief">
-                    Realtime facial performance capture from RGBD
+                    <span data-l="en">Realtime facial performance capture from RGBD</span><span data-l="zh" lang="zh-Hans">用 RGBD 做实时人脸表演捕捉</span>
                 </p>
             </li>
         </ul>
@@ -303,15 +325,16 @@
 
  <footer class="site-footer">
   <div class="site-footer__inner">
-   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2026</span> Peihong Guo</p>
-   <nav class="site-footer__links" aria-label="Footer navigation">
-    <a class="site-footer__link" href="/privacy/">Privacy</a>
+   <p class="site-footer__copy">&copy; 2009<span id="footer-year"> &ndash; 2027</span> Peihong Guo</p>
+   <nav class="site-footer__links" aria-label="Footer navigation" data-zh-aria-label="页脚导航">
+    <a class="site-footer__link" href="/privacy/"><span data-l="en">Privacy</span><span data-l="zh" lang="zh-Hans">隐私</span></a>
    </nav>
   </div>
  </footer>
 </div>
 
 
+<script src="/js/lang.js"></script>
 <script src="/js/main.js"></script>
 <span id="scripts-ready" hidden></span>
 
