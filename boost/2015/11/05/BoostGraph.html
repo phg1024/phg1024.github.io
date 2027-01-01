@@ -217,12 +217,12 @@
       <div class="blog-content__inner"><h1>Boost Graph Library - A Primer</h1><p class="blog-post__date"><span data-l="en">Nov 5, 2015</span><span data-l="zh" lang="zh-Hans">2015年11月5日</span></p><div class="post-cover cover-art" style="--cover: url(/images/covers/boost-graph-library-primer.jpg); --cover-cyberpunk: url(/images/covers/cyberpunk/boost-graph-library-primer.jpg); --cover-matrix: url(/images/covers/matrix/boost-graph-library-primer.jpg); --cover-industrial: url(/images/covers/industrial/boost-graph-library-primer.jpg); --cover-win31: url(/images/covers/win31/boost-graph-library-primer.jpg)" aria-hidden="true"></div>
 <p>So I have been taking a course on generic programming lately. It's pretty fun,
 and I have got a chance to refresh my knowledge in C++ as well as learn some
-new stuff. Boost graph library (BGL) is one of the cool things I came across
-recently. I have heard about it long time ago, although I don't remember why.
-However, I never really get a chance to try it out. Well, I got the chance finally.</p>
+new stuff. Boost Graph Library (BGL) is one of the cool things I came across
+recently. I heard about it a long time ago, although I don't remember why.
+However, I never really got a chance to try it out. Well, I got the chance finally.</p>
 <h4>Graph Data Structure</h4>
 <p>BGL supports two graph data structures: <code>adjacency_list</code> and <code>adjacency_matrix</code>,
-where <code>adjacency_list</code> graph is intended as a <em>panacea</em> for application involving
+where <code>adjacency_list</code> graph is intended as a <em>panacea</em> for applications involving
 graphs and <code>adjacency_matrix</code> is more about pushing the performance limit for small
 dense graphs.</p>
 <p>These two data structures are pretty easy to use. For example, the use of <code>adjacency_list</code> can be as simple as</p>
@@ -232,7 +232,7 @@ dense graphs.</p>
 <span class="token keyword">using</span> Graph <span class="token operator">=</span> adjacency_list<span class="token operator">&lt;</span>listS<span class="token punctuation">,</span> vecS<span class="token operator">></span><span class="token punctuation">;</span>
 
 Graph g<span class="token punctuation">;</span></code></pre>
-<p>That's it. Three lines of code and you just create an adjacency list graph using list
+<p>That's it. Three lines of code and you have just created an adjacency list graph using list
 as the container for per-vertex adjacency relationship and vector for the outer container
 of all adjacency lists. By default, the graph is a directed graph, but you can make it
 undirected by specifying it with a template parameter</p>
@@ -264,7 +264,7 @@ interesting. Let's add some vertices and edges to the graph to make it a bit mor
 0 -> 2
 1 -> 2</code></pre>
 <p>That's right, we've made a (very simple) graph!</p>
-<p>What about remove vertices or edges? Well, BGL has those for you already:</p>
+<p>What about removing vertices or edges? Well, BGL has those for you already:</p>
 <pre class="language-cpp"><code class="language-cpp"><span class="token function">clear_vertex</span><span class="token punctuation">(</span>v2<span class="token punctuation">,</span> g<span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token function">remove_vertex</span><span class="token punctuation">(</span>v2<span class="token punctuation">,</span> g<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>After this, the graph looks like:</p>
@@ -291,7 +291,7 @@ discover vertex 1
 discover vertex 2</code></pre>
 <p>How awesome is that!</p>
 <h4>Final Words</h4>
-<p>Well, this is really a 5 minutes <em>primer</em> for BGL. Anyway, these are pretty much
+<p>Well, this is really a 5-minute <em>primer</em> for BGL. Anyway, these are pretty much
 everything one needs to get started with BGL. Have fun exploring the scary world!
 Just remember, whenever you need to handle a graph, <a href="http://www.boost.org/doc/libs/1_59_0/libs/graph">BGL</a>
 is always there for you ;)</p>

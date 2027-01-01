@@ -234,12 +234,12 @@
 <td>2 h 08 min</td>
 </tr>
 <tr>
-<td>Same firmware, faster profile: 1000 mm/s², walls 40–60</td>
+<td>Same firmware, faster profile: 1,000 mm/s², walls 40–60</td>
 <td>2 h 05 min</td>
 <td>1 h 32 min</td>
 </tr>
 <tr>
-<td>Klipper with resonance compensation: 3000 mm/s², walls 80–120</td>
+<td>Klipper with resonance compensation: 3,000 mm/s², walls 80–120</td>
 <td>1 h 25 min</td>
 <td>1 h 02 min</td>
 </tr>
@@ -257,7 +257,7 @@
 <h2>Flashing the board</h2>
 <p>The firmware build depends on the board, so I turned the printer on its side and opened the bottom: a v4.2.2 board with an STM32 chip, the combination Klipper's own Ender 3 V2 config is written for. The session built the firmware on my Mac in a Debian container, with the settings from the top of that config file, and gave it a name the board had never seen. The board's bootloader skips a file whose name it has already flashed, which catches a lot of people.</p>
 <p>The old Pi card, formatted as FAT32, became the flashing card, and the board took the firmware on the first try. The stock screen now stays dark: Klipper doesn't drive it, so from here on everything happens in the browser.</p>
-<p>On the Pi, the session set up Klipper's host program at the same commit as the firmware, as a service that starts at boot. The printer config started from Klipper's official Ender 3 V2 file, with acceleration capped at 1000 for now. Then OctoPrint was pointed at Klipper's port, and the temperatures came back.</p>
+<p>On the Pi, the session set up Klipper's host program at the same commit as the firmware, as a service that starts at boot. The printer config started from Klipper's official Ender 3 V2 file, with acceleration capped at 1,000 for now. Then OctoPrint was pointed at Klipper's port, and the temperatures came back.</p>
 <p>One annoyance stays: every time Klipper restarts, for example after saving a setting, OctoPrint drops to &quot;Offline&quot; and has to be reconnected by hand.</p>
 <h2>Checking the basics</h2>
 <p>Each step that heats or moves the printer started only after I confirmed I was standing next to it.</p>
@@ -279,7 +279,7 @@
 <p>The first Y measurement showed a single peak around 33 Hz, but recommended a shaper tuned to 51 Hz. That didn't look right to me, so we ran it again. The peak was in the same place, and this time the recommendation matched it: MZV at 32.6 Hz.</p>
 <p><img src="/images/blog/ender-klipper/shaper-y.png" alt="Klipper's frequency response chart for the Y axis: one sharp peak near 33 Hz, with MZV at 32.6 Hz recommended."></p>
 <p><em>Y axis, second run: one sharp peak at 33 Hz. MZV at 32.6 Hz leaves 0.5% of the vibration, at up to 3,100 mm/s². The bed is the heavier moving part, which is probably why it resonates lower than the head.</em></p>
-<p>One acceleration setting covers both axes, so it has to respect X's lower limit: the printer's maximum went from 1000 to 2,800 mm/s², close to six times the old profile's 500.</p>
+<p>One acceleration setting covers both axes, so it has to respect X's lower limit: the printer's maximum went from 1,000 to 2,800 mm/s², close to six times the old profile's 500.</p>
 <h2>Pressure advance</h2>
 <p>The holes and bulges on the test cube have the same cause. The Ender pushes filament through a long Bowden tube to the hot end, so the pressure in the nozzle lags behind the extruder motor. When the head slows down for a corner, the nozzle keeps oozing and the corner bulges; when it speeds up again, it comes out short. Pressure advance makes the extruder push a little extra while the head accelerates and back off while it slows down, in proportion to how fast the speed changes.</p>
 <p>The right amount depends on the machine, so Klipper measures it with a tuning tower: a hollow square, 66 by 66 mm and 50 mm tall, with two walls, no infill and no top, printed at 100 mm/s. For the test, acceleration drops to 500 and corners are taken almost at a stop, so the only thing changing up the tower is the pressure advance setting. It starts at 0 at the bed and rises by 0.02 per millimeter, reaching 1.0 at the top. You then look for the height where the corners are sharpest without the walls next to them going thin.</p>

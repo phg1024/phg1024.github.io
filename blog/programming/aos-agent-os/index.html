@@ -322,7 +322,7 @@
 <li><strong>Model-mediated task quality</strong> - plan usefulness, output correctness, evaluator reliability, multi-agent collaboration quality under real inference</li>
 </ol>
 <p>These should not be collapsed into one test suite. Runtime behavior should mostly be tested with deterministic fakes.</p>
-<h2>Multi-Agent Mini Projects</h2>
+<h2>Multi-Agent Mini-Projects</h2>
 <p>To verify real collaboration, I've built a suite of mini-projects that run against local <code>vllm</code>:</p>
 <h3>Project 1: Live Docs Merge</h3>
 <p>A simple collaborative publishing flow with three agents:</p>
@@ -475,8 +475,8 @@ go run ./cmd/aos run <span class="token parameter variable">--workflow</span> ./
 <div id="chart-embed" style="width:100%;height:520px;margin:0 auto;"></div>
 <h3>The Full Story: Rounds 4-14</h3>
 <p><strong>Round 4: Fixed Monochrome Output</strong><br>
-After discovering the discriminant formula was wrong (<code>b*b - 4*c</code> instead of <code>b*b - 4*a*c</code>), the writer corrected it. The rasterizer now shows proper color variation with rendered times around <strong>14ms</strong>.</p>
-<p><strong>Rounds 5: Safety First</strong><br>
+After discovering the discriminant formula was wrong (<code>b*b - 4*c</code> instead of <code>b*b - 4*a*c</code>), the writer corrected it. The rasterizer now shows proper color variation with render times around <strong>14ms</strong>.</p>
+<p><strong>Round 5: Safety First</strong><br>
 The agent produced a version that matched the baseline output exactly—99.5% black with 1,687 colored pixels. Performance: <strong>15.103ms</strong> (1.41x speedup). The team was now on the right track: correct, but not yet fast.</p>
 <p><strong>Rounds 6-8: The Fast-but-Wrong Phase</strong><br>
 The writer made bold optimizations that slashed runtime to <strong>5-7ms</strong> but broke correctness:</p>
@@ -494,7 +494,7 @@ By Round 10, the agents discovered even more aggressive optimizations:</p>
 <li>Expected: ~1,687 non-black pixels</li>
 <li><strong>Result</strong>: The verifier caught it again.</li>
 </ul>
-<p><strong>Round 11-12: Failed Unrolling</strong></p>
+<p><strong>Rounds 11-12: Failed Unrolling</strong></p>
 <ul>
 <li>Strategy: Unroll sphere loop, precompute constants</li>
 <li>Result: <strong>5.267ms</strong>, <strong>WRONG</strong> pixels again</li>
@@ -612,7 +612,7 @@ Building on the correct foundation with targeted performance improvements:</p>
 </tr>
 </tbody>
 </table>
-<p>The full code and documentation is at <a href="https://github.com/phg1024/aos">github.com/phg1024/aos</a>.</p>
+<p>The full code and documentation are at <a href="https://github.com/phg1024/aos">github.com/phg1024/aos</a>.</p>
 
       <footer class="post-meta">
         <p class="post-box post-meta__tags"><span data-l="en">Filed under</span><span data-l="zh" lang="zh-Hans">归类于</span> <a href="/tag/ai/">AI</a> · <a href="/tag/agents/"><span data-l="en">Agents</span><span data-l="zh" lang="zh-Hans">Agent</span></a></p>

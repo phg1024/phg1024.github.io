@@ -307,7 +307,7 @@
 <tbody>
 <tr>
 <td><code>--pcie-frac</code> forced to 0 / 0.40 / 0.55</td>
-<td>3–8% <strong>slower</strong> than the automatic 0.20</td>
+<td>3–8% <strong>slower</strong> than the automatic 0.19</td>
 </tr>
 <tr>
 <td><code>EnableRecoverablePageFaults=0</code></td>
@@ -363,7 +363,7 @@
 </tbody>
 </table>
 <p>The mechanism is prefix matching: a resumed request restores the longest matching prefix — either the live state or a checkpoint taken every 8K tokens — and computes only the remainder. Which also tells you when it <em>doesn't</em> help: a client that compacts the <strong>beginning</strong> of its history leaves only the system prompt matching, and you pay full price again.</p>
-<p>Two operational notes I'd want written down before deploying this myself. An 180K-token conversation costs about 5.5 GB on disk, so a 32 GiB budget holds roughly five conversations with the oldest dropped first. And with persistence enabled the engine <strong>ignores <code>SIGTERM</code></strong>, saving conversations only when the server sends an explicit quit — so <code>kill -9</code> on the engine silently loses whatever was only in RAM.</p>
+<p>Two operational notes I'd want written down before deploying this myself. A 180K-token conversation costs about 5.5 GB on disk, so a 32 GiB budget holds roughly five conversations with the oldest dropped first. And with persistence enabled the engine <strong>ignores <code>SIGTERM</code></strong>, saving conversations only when the server sends an explicit quit — so <code>kill -9</code> on the engine silently loses whatever was only in RAM.</p>
 <h2>Upstream</h2>
 <ul>
 <li><strong>Issue</strong> — mirror bandwidth depends on memory state at engine start: <a href="https://github.com/Niko1221/Strata/issues/3681">Niko1221/Strata#3681</a></li>

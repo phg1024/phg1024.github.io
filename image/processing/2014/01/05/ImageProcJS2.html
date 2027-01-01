@@ -216,7 +216,7 @@
       </style>
       <div class="blog-content__inner"><h1>JavaScript Image Processing (2) - The Image Class</h1><p class="blog-post__date"><span data-l="en">Jan 5, 2014</span><span data-l="zh" lang="zh-Hans">2014年1月5日</span></p><div class="post-cover cover-art" style="--cover: url(/images/covers/imageprocjs-2.jpg); --cover-cyberpunk: url(/images/covers/cyberpunk/imageprocjs-2.jpg); --cover-matrix: url(/images/covers/matrix/imageprocjs-2.jpg); --cover-industrial: url(/images/covers/industrial/imageprocjs-2.jpg); --cover-win31: url(/images/covers/win31/imageprocjs-2.jpg)" aria-hidden="true"></div>
 <p>The next essential thing we need for the image processing webapp is <em>the image class</em>. We need a handy class
-to facilitate all kinds of operations we are going to apply on the images.</p>
+to facilitate all kinds of operations we are going to apply to the images.</p>
 <p>First and as always, the constructor. Nothing special, just specify the width and height, and maybe pass in the pixel map too.</p>
 <pre class="language-javascript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">RGBAImage</span><span class="token punctuation">(</span> <span class="token parameter">w<span class="token punctuation">,</span> h<span class="token punctuation">,</span> data</span> <span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
@@ -226,7 +226,7 @@ to facilitate all kinds of operations we are going to apply on the images.</p>
     <span class="token keyword">this</span><span class="token punctuation">.</span>data <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Uint8Array</span><span class="token punctuation">(</span>w<span class="token operator">*</span>h<span class="token operator">*</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  
     data <span class="token operator">&amp;&amp;</span> <span class="token keyword">this</span><span class="token punctuation">.</span>data<span class="token punctuation">.</span><span class="token function">set</span><span class="token punctuation">(</span>data<span class="token punctuation">)</span><span class="token punctuation">;</span>  
 <span class="token punctuation">}</span></code></pre>
-<p>The most basic operation to alter an image is to do it pixel wise, and we need a way to access the pixels in the image.
+<p>The most basic operation to alter an image is to do it pixel-wise, and we need a way to access the pixels in the image.
 Here we go, the getter and setter.</p>
 <pre class="language-javascript"><code class="language-javascript"><span class="token comment">// get a pixel from the image</span>
 <span class="token class-name">RGBAImage</span><span class="token punctuation">.</span>prototype<span class="token punctuation">.</span><span class="token function-variable function">getPixel</span> <span class="token operator">=</span> <span class="token keyword">function</span><span class="token punctuation">(</span><span class="token parameter">x<span class="token punctuation">,</span> y</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
@@ -247,13 +247,13 @@ Here we go, the getter and setter.</p>
     <span class="token keyword">this</span><span class="token punctuation">.</span>data<span class="token punctuation">[</span>idx<span class="token operator">+</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> c<span class="token punctuation">.</span>b<span class="token punctuation">;</span>
     <span class="token keyword">this</span><span class="token punctuation">.</span>data<span class="token punctuation">[</span>idx<span class="token operator">+</span><span class="token number">3</span><span class="token punctuation">]</span> <span class="token operator">=</span> c<span class="token punctuation">.</span>a<span class="token punctuation">;</span>
 <span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
-<p>For many operations, accessing single pixel does not meet our requirement. We probably need to go to sub-pixel level.
-Bilinear sampling allows us to obtain image data on subpixel level. Suppose we need to get the color information at position
+<p>For many operations, accessing a single pixel does not meet our requirement. We probably need to go to sub-pixel level.
+Bilinear sampling allows us to obtain image data on sub-pixel level. Suppose we need to get the color information at position
 $(x, y)$, where $x$ and $y$ are floating point numbers. We are not going to hit exactly on a single pixel, but somewhere among
 4 adjacent pixels. Apparently the color we get should be a combination of the 4 neighboring pixels, and the color should be
 determined by the spatial relationship between the position and the 4 pixels. The closer the position is to a pixel, the closer should
 the color be to that pixel. This can be achieved with bilinear sampling - linearly interpolating the pixel value in both $x$ and $y$
-directions. Suppose the 4 neighbor pixels are $(x_0, y_0)$, $(x_1, y_0)$, $(x_0, y_1)$ and $(x_1, y_1)$ (where$x_1=x_0+1,y_1=y_0+1$), the color at $(x, y)$ is given by:
+directions. Suppose the 4 neighbor pixels are $(x_0, y_0)$, $(x_1, y_0)$, $(x_0, y_1)$ and $(x_1, y_1)$ (where $x_1=x_0+1,y_1=y_0+1$), the color at $(x, y)$ is given by:
 $$c(x,y) = (1-r)(1-t)\times c(x_0,y_0) + r(1-t)\times c(x_1,y_0) + (1-r)t\times c(x_0,y_1) + rt\times c(x_1,y_1)$$
 Here $r$ and $t$ are interpolation weights given by:
 $$r = x - x_0$$
@@ -280,9 +280,9 @@ $$t = y - y_0$$</p>
 
     <span class="token keyword">return</span> c<span class="token punctuation">;</span>
 <span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
-<p>With the functions we have so far, we are ready to perform per-pixel operation with the following functions. The first
+<p>With the functions we have so far, we are ready to perform per-pixel operations with the following functions. The first
 one, <em>apply</em>, alters every single pixel in the image and stores the result back to the source image. The operation is
-unspecified - it is passed in as an argument which produce a new color given an input color.</p>
+unspecified - it is passed in as an argument which produces a new color given an input color.</p>
 <pre class="language-javascript"><code class="language-javascript"><span class="token class-name">RGBAImage</span><span class="token punctuation">.</span>prototype<span class="token punctuation">.</span><span class="token function-variable function">apply</span> <span class="token operator">=</span> <span class="token keyword">function</span><span class="token punctuation">(</span> <span class="token parameter">f</span> <span class="token punctuation">)</span> <span class="token punctuation">{</span>
     <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">var</span> y<span class="token operator">=</span><span class="token number">0</span><span class="token punctuation">;</span>y<span class="token operator">&lt;</span><span class="token keyword">this</span><span class="token punctuation">.</span>h<span class="token punctuation">;</span>y<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
         <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">var</span> x<span class="token operator">=</span><span class="token number">0</span><span class="token punctuation">;</span>x<span class="token operator">&lt;</span><span class="token keyword">this</span><span class="token punctuation">.</span>w<span class="token punctuation">;</span>x<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>

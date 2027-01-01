@@ -219,11 +219,11 @@
 to what we have done so far. Histogram equalization. It is a commonly used technique to save many many many poorly
 exposed images.</p>
 <h3>Histogram and Cumulative Distribution Function</h3>
-<p>First of all, what exactly is a <a href="http://en.wikipedia.org/wiki/Histogram">histogram</a>? Basically it is a statistics
-telling us about the distribution of the pixels values in a given image - how many pixels are bright, how many are dark, etc.</p>
+<p>First of all, what exactly is a <a href="http://en.wikipedia.org/wiki/Histogram">histogram</a>? Basically it is a statistic
+telling us about the distribution of the pixel values in a given image - how many pixels are bright, how many are dark, etc.</p>
 <p>Let's consider a grayscale image for the moment. We know that there are typically 256 gray scales (i.e. pixel values) in such images. It
-is not very hard to come up with a histogram for such kind of image - we can simply count the number of pixels having different
-pixels values. Say we find $n_0$ pixels have gray scale 0, $n_1$ pixels have value 1, ..., $n_i$ pixels have value $i$, and so on and so on.
+is not very hard to come up with a histogram for this kind of image - we can simply count the number of pixels having different
+pixel values. Say we find $n_0$ pixels have gray scale 0, $n_1$ pixels have value 1, ..., $n_i$ pixels have value $i$, and so on and so on.
 After counting the pixels of all 256 possible gray scales, we get ourselves a histogram! Easy huh?</p>
 <p>We can also think of the creation of a histogram as a classification of pixels according to their values, and the histogram
 is nothing more than a table recording the number of the pixels in each of the 256 groups (or more commonly, 'bins'). Therefore,
@@ -261,8 +261,8 @@ $$ l = 0.299 \times r + 0.587 \times g + 0.114 \times b $$</p>
 </tr>
 </table>
 </div>
-<p>A conversion using the above equation works just fine, and we are ready to get compute a histogram for any image!
-The computation of histogram is pretty straightforward:</p>
+<p>A conversion using the above equation works just fine, and we are ready to compute a histogram for any image!
+The computation of a histogram is pretty straightforward:</p>
 <pre class="language-javascript"><code class="language-javascript"><span class="token comment">// build histogram of specified image region</span>
 <span class="token keyword">function</span> <span class="token function">histogram</span><span class="token punctuation">(</span><span class="token parameter">img<span class="token punctuation">,</span> x1<span class="token punctuation">,</span> y1<span class="token punctuation">,</span> x2<span class="token punctuation">,</span> y2<span class="token punctuation">,</span> num_bins</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
     <span class="token keyword">if</span><span class="token punctuation">(</span> num_bins <span class="token operator">==</span> <span class="token keyword">undefined</span> <span class="token punctuation">)</span>
@@ -289,17 +289,17 @@ The computation of histogram is pretty straightforward:</p>
 <tr><td class="post caption">Seal and its histogram</td></tr>
 </table>
 </div>
-<p>Yes, the jagged blue area is the histogram. The horizontal axis represents the pixel values, and the vertical axis is their frequency. Not so shabby, right? You may ask what on earth is the red curve in the plot, we will get to that in a bit.</p>
+<p>Yes, the jagged blue area is the histogram. The horizontal axis represents the pixel values, and the vertical axis is their frequency. Not so shabby, right? You may ask what on earth is the red curve in the plot. We will get to that in a bit.</p>
 <p>Let's first formalize the definition of the histogram. The histogram can be viewed as a function of pixel values $h(p): R \to R$.
 This function maps a given pixel value $p$ to its frequency, $\frac{n(p)}{N}$, in the entire image. Here we use
-$n(p)$ for as the number of pixels having a brightness value $p$, and $N$ as the total number of pixels in an image. Since
+$n(p)$ as the number of pixels having a brightness value $p$, and $N$ as the total number of pixels in an image. Since
 the number of pixels in an image is a normalizing factor, we can also just use $n(p)$ as the frequency as well.</p>
-<p>Now what exactly is the red curve? It is the so-call <a href="http://en.wikipedia.org/wiki/Cumulative_distribution_function">cumulative distribution function</a>(CDF).
-Don't be scared away by its long name, it is just a partial sum of the histogram we just build:
+<p>Now what exactly is the red curve? It is the so-called <a href="http://en.wikipedia.org/wiki/Cumulative_distribution_function">cumulative distribution function</a> (CDF).
+Don't be scared away by its long name, it is just a partial sum of the histogram we just built:
 $$c(p) = \sum_{i=0}^p n(i)$$
-Yes, $c(p)$ means the number of pixels with a value smaller or equal than $p$. So $c(0)$ means the number of the pure black (0, 0, 0) pixels, while $c(255)$ equals to the total number of pixels. If we are using a normalized version of histogram, we will have</p>
+Yes, $c(p)$ means the number of pixels with a value smaller than or equal to $p$. So $c(0)$ means the number of the pure black (0, 0, 0) pixels, while $c(255)$ equals the total number of pixels. If we are using a normalized version of histogram, we will have</p>
 <p>$$c(p) = \frac{1}{N} \sum_{i=0}^p n(i) = \sum_{i=0}^p h(i)$$</p>
-<p>In this case, we have $c(256)=1$. Now let's take a look at the <a href="#histimg">histogram</a> we just build. For display purpose the histogram is scaled slightly differently, but the CDF is normalized with the total pixel number. The vertical axis has a range of [0, 1], while the horizontal axis has a range of [0, 255]. Things look just about right.</p>
+<p>In this case, we have $c(255)=1$. Now let's take a look at the <a href="#histimg">histogram</a> we just built. For display purposes, the histogram is scaled slightly differently, but the CDF is normalized with the total pixel number. The vertical axis has a range of [0, 1], while the horizontal axis has a range of [0, 255]. Things look just about right.</p>
 <h3>Histogram Equalization</h3>
 <p>Now that we have the histogram built and displayed, what then? What can all these vertical bins do? Let's consider the badly exposed image below.</p>
 <div align="center">
@@ -308,15 +308,15 @@ Yes, $c(p)$ means the number of pixels with a value smaller or equal than $p$. S
 <tr><td class="post caption">Badly Exposed Image</td></tr>
 </table>
 </div>
-<p>Not cool. Everything just look so washed. We've got to do something to rescue it.</p>
-<p>And here comes histogram equalization. The histogram of the image above is totally skewed. All the interesting pixel values are well above 128 roughly -- this means about we wasted roughly half of the useful pixel values! That's exactly the reason this image looks so bad. And the way to make it better seems obvious: just distribute the pixel values better, or even better, distribute them evenly across all available levels. That's right, make use of all available levels so that the differences among pixels values are better presented and the details of the image are better visible.</p>
-<p>This is the so called histogram equalization - to make the pixels distributed &quot;equally&quot; to different brightness levels while maintaining the visual appearance of the image. The key to histogram equalization is to maintain visual appearance. We can easily make the histogram any shape we want, but that would not work because the visual appearance of the image would also be completely changed. To preserve visual appearance, we need to keep the relative relationship among pixels unchanged. That is, if a pixel $p_i$ has a larger value than $p_j$, it should still have a larger value after histogram equalization.</p>
-<p>To achieve this, we need to scale each pixel value by some factor. The factor can be determined by applying the equalization condition: after equalization, the total number of pixels with value smaller or equal to $p$ should have a new value $p'$ such that
+<p>Not cool. Everything just looks so washed out. We've got to do something to rescue it.</p>
+<p>And here comes histogram equalization. The histogram of the image above is totally skewed. All the interesting pixel values are well above 128 roughly -- this means we wasted roughly half of the useful pixel values! That's exactly the reason this image looks so bad. And the way to make it better seems obvious: just distribute the pixel values better, or even better, distribute them evenly across all available levels. That's right, make use of all available levels so that the differences among pixel values are better presented and the details of the image are better visible.</p>
+<p>This is the so-called histogram equalization - to make the pixels distributed &quot;equally&quot; to different brightness levels while maintaining the visual appearance of the image. The key to histogram equalization is to maintain visual appearance. We can easily make the histogram any shape we want, but that would not work because the visual appearance of the image would also be completely changed. To preserve visual appearance, we need to keep the relative relationship among pixels unchanged. That is, if a pixel $p_i$ has a larger value than $p_j$, it should still have a larger value after histogram equalization.</p>
+<p>To achieve this, we need to scale each pixel value by some factor. The factor can be determined by applying the equalization condition: after equalization, the total number of pixels with value smaller than or equal to $p$ should have a new value $p'$ such that
 $$\frac{p'}{255} = c(p)$$
-The meaning of this equation is apparent: if the fraction of pixels with value smaller or equal to $p$ is $c(p)$, then all value $p$ pixels should have a new value $p'$ that is proportional to $c(p)$. That is, $p' = const \cdot c(p)$. Considering there are in total 256 levels of brightness and the minimum brightness is 0, the constant must be 255.</p>
-<p>This is a very intuitive solution, because we do want to assign a smaller value to low brightness pixels and larger values to high brightness pixels. This is guaranteed with the equation above since $c(p)$ is monotonic increasing with $p$. The equation also guarantees that the pixel values distribution in the new image is equalized. The reason is that the CDF of the new image satisfies
-$$c(p') = c(p) = 255\cdot p'$$
-$c(p') = c(p)$ because the ratio of pixels smaller or equal than $p'$ in the new image is exactly the same as the ratio of pixels smaller or equal than $p$ in the original image.</p>
+The meaning of this equation is apparent: if the fraction of pixels with value smaller than or equal to $p$ is $c(p)$, then all value $p$ pixels should have a new value $p'$ that is proportional to $c(p)$. That is, $p' = const \cdot c(p)$. Considering there are in total 256 levels of brightness and the minimum brightness is 0, the constant must be 255.</p>
+<p>This is a very intuitive solution, because we do want to assign a smaller value to low brightness pixels and larger values to high brightness pixels. This is guaranteed with the equation above since $c(p)$ is monotonically increasing with $p$. The equation also guarantees that the pixel value distribution in the new image is equalized. The reason is that the CDF of the new image satisfies
+$$c(p') = c(p) = \frac{p'}{255}$$
+$c(p') = c(p)$ because the ratio of pixels smaller than or equal to $p'$ in the new image is exactly the same as the ratio of pixels smaller than or equal to $p$ in the original image.</p>
 <p>A linear relation! We've got an even distribution of pixel values! Well, not exactly even distribution due to the discrete nature of the pixel values, but it is close enough to even distribution. The image below verifies this.</p>
 <div align="center">
 <table>

@@ -217,9 +217,9 @@
       <div class="blog-content__inner"><h1>JavaScript Image Processing (3) - Brightness/Contrast Adjustment</h1><p class="blog-post__date"><span data-l="en">Feb 24, 2014</span><span data-l="zh" lang="zh-Hans">2014年2月24日</span></p><div class="post-cover cover-art" style="--cover: url(/images/covers/imageprocjs-3.jpg); --cover-cyberpunk: url(/images/covers/cyberpunk/imageprocjs-3.jpg); --cover-matrix: url(/images/covers/matrix/imageprocjs-3.jpg); --cover-industrial: url(/images/covers/industrial/imageprocjs-3.jpg); --cover-win31: url(/images/covers/win31/imageprocjs-3.jpg)" aria-hidden="true"></div>
 <p>With the image class we created in previous posts, we are finally ready to have some fun with <em>image processing</em>.
 As a first step, let's try something simple.</p>
-<p>Something simple huh? What can be simpler than linear transformation? I guess that's what we are targeting here:
+<p>Something simple huh? What can be simpler than a linear transformation? I guess that's what we are targeting here:
 $$c_1 = \alpha \times c_0 + \beta$$
-Simple as it is, we can still do something to make our images more appealing. Say we have somehow miscalculate the light and take a dark picture. A quick fix to it would be adjust the brightness of the image.</p>
+Simple as it is, we can still do something to make our images more appealing. Say we have somehow miscalculated the light and taken a dark picture. A quick fix to it would be to adjust the brightness of the image.</p>
 <div align="center">
 <table>
 <tr>
@@ -233,8 +233,8 @@ Simple as it is, we can still do something to make our images more appealing. Sa
 </div>
 <p>Since the brightness of a pixel is proportional to
 its RGB values, it is obvious that we can change the brightness of a pixel by simply changing its RGB value.
-The brightness filter adjust the overall brightness level of an input image by adding to or subtracting from
-every pixel values directly. This corresponds to having $\alpha=1$ and $\beta\ne 0$ in linear transformation equation.
+The brightness filter adjusts the overall brightness level of an input image by adding to or subtracting from
+every pixel value directly. This corresponds to having $\alpha=1$ and $\beta\ne 0$ in the linear transformation equation.
 To maintain the color consistency, the amount of change must be the same for every channel
 in every pixel.</p>
 <pre class="language-javascript"><code class="language-javascript"><span class="token keyword">var</span> filters <span class="token operator">=</span> <span class="token punctuation">{</span>
@@ -253,8 +253,8 @@ in every pixel.</p>
 <span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
 <p>The contrast filter shares a similar idea, while the difference is, in terms of the linear transformation equation,
 $\alpha\ne1$ and $\beta=0$. It is in fact a scaling of the pixel values. To set a boundary of the scaling, we take an input
-of contrast amount $C$ ranging from -128 to 128 and compute $\beta$ with this value
-$$\beta = \max\left(\frac{128+C}{128}, 0\right)$$</p>
+of contrast amount $C$ ranging from -128 to 128 and compute $\alpha$ with this value
+$$\alpha = \max\left(\frac{128+C}{128}, 0\right)$$</p>
 <pre class="language-javascript"><code class="language-javascript"><span class="token keyword">var</span> filters <span class="token operator">=</span> <span class="token punctuation">{</span>
     <span class="token string-property property">'contrast'</span> <span class="token operator">:</span> <span class="token keyword">function</span><span class="token punctuation">(</span> <span class="token parameter">src<span class="token punctuation">,</span> val</span> <span class="token punctuation">)</span> <span class="token punctuation">{</span>
         <span class="token keyword">if</span><span class="token punctuation">(</span> src<span class="token punctuation">.</span>type <span class="token operator">===</span> <span class="token string">'RGBAImage'</span> <span class="token punctuation">)</span> <span class="token punctuation">{</span>

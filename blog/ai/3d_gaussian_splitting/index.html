@@ -228,20 +228,20 @@
 </ul>
 <h2>Core Algorithm</h2>
 <h3>Differentiable 3D Gaussian Splatting</h3>
-<p>3D Guassians are defined as ellipsoids at $ \mathbf x $ with full covariance matrix $ \Sigma $:</p>
+<p>3D Gaussians are defined as ellipsoids at $ \mathbf x $ with full covariance matrix $ \Sigma $:</p>
 <p>$$
-G(\mathbf x) = e^{-\frac{1}{2}\mathbf x^T \Sigma^-1 \mathbf x}
+G(\mathbf x) = e^{-\frac{1}{2}\mathbf x^T \Sigma^{-1} \mathbf x}
 $$
-and this can be alternatively represented with an epplisoid with rotation:
+and this can be alternatively represented with an ellipsoid with rotation:
 $$
 \Sigma = \mathbf R \mathbf S \mathbf S^T \mathbf R^T
 $$
-so it can be efficiently represented with a 7-element vector (3 for scaling and 4 for quaternion). Each 3D Gaussian also uess sphereical harmonics to represent its color component, which can be written as the SH coefficient vector $ \mathbf c $. To summerize, each 3D Gaussian can be represented with the tuple $ (\mathbf x, \mathbf r, \mathbf q, \mathbf c, \alpha) $ where $ \alpha $ is the opacity and $ \mathbf r $ is the rotation vector.</p>
+so it can be efficiently represented with a 7-element vector (3 for scaling and 4 for quaternion). Each 3D Gaussian also uses spherical harmonics to represent its color component, which can be written as the SH coefficient vector $ \mathbf c $. To summarize, each 3D Gaussian can be represented with the tuple $ (\mathbf x, \mathbf r, \mathbf q, \mathbf c, \alpha) $ where $ \alpha $ is the opacity and $ \mathbf r $ is the scaling vector.</p>
 <h3>Adaptive Density Control</h3>
 <ul>
 <li>Initial 3D Gaussians are formed with SfM points;</li>
-<li>Adaptive control focuses on &quot;under reconstruction&quot; (not enough 3D Gaussians for the detailed geometric features) and &quot;over reconstructions&quot; (Gaussians cover too much area?) regions;</li>
-<li>Densify Gaussians based on view-space gradients: clone in &quot;under-reconstruction&quot; regions and split in over reconstruction regions;</li>
+<li>Adaptive control focuses on &quot;under-reconstruction&quot; (not enough 3D Gaussians for the detailed geometric features) and &quot;over-reconstruction&quot; (Gaussians cover too much area?) regions;</li>
+<li>Densify Gaussians based on view-space gradients: clone in &quot;under-reconstruction&quot; regions and split in &quot;over-reconstruction&quot; regions;</li>
 </ul>
 <h3>Fast Differentiable Rasterization</h3>
 <p>Tile-based rendering and pre-sorting all primitives for the entire image:</p>
@@ -258,7 +258,7 @@ so it can be efficiently represented with a 7-element vector (3 for scaling and 
 <ul>
 <li>Very efficient choice for scene representation is key to enabling real-time rendering at 1080p; at the same time the representation may not be the most suitable for digital humans.</li>
 <li>How do we enable it for motion? One recent attempt is <a href="https://dynamic3dgaussians.github.io/">this work</a>.</li>
-<li>The Guassians placement/generation algorithm is still quite empirical. Could we derive that from image features automatically? Maybe even make it trainable?</li>
+<li>The Gaussian placement/generation algorithm is still quite empirical. Could we derive that from image features automatically? Maybe even make it trainable?</li>
 </ul>
 <h2>References</h2>
 <ul>
